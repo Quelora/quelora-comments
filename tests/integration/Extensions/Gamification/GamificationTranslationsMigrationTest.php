@@ -16,7 +16,9 @@ use WP_UnitTestCase;
  * column is added where it is missing, and default levels get the shipped translations.
  *
  * `ALTER TABLE` commits the suite's transaction, so the test writes nothing before it but rows of temporary tables
- * of its own prefix, which it drops; the settings are not written (no currency to translate).
+ * of its own prefix, which it drops; the settings are not written (no currency to translate). The tables are utf8mb4
+ * like the plugin's (DB_CHARSET): the server's default is latin1 on MySQL 5.7 and MariaDB 10.3, where the translated
+ * names would come back as question marks.
  */
 final class GamificationTranslationsMigrationTest extends WP_UnitTestCase
 {
@@ -29,14 +31,19 @@ final class GamificationTranslationsMigrationTest extends WP_UnitTestCase
         $items = $tables->name(GamificationTables::SHOP_ITEMS);
         try {
             $wpdb->query($wpdb->prepare(
-                'CREATE TEMPORARY TABLE %i (_id char(24) NOT NULL, name varchar(64) NOT NULL, PRIMARY KEY (_id))',
+                'CREATE TEMPORARY TABLE %i (_id char(24) NOT NULL, name varchar(64) NOT NULL, PRIMARY KEY (_id))'
+                . ' DEFAULT CHARACTER SET utf8mb4',
                 $levels
             ));
             $wpdb->query($wpdb->prepare(
-                'CREATE TEMPORARY TABLE %i (_id char(24) NOT NULL, translations longtext NULL, PRIMARY KEY (_id))',
+                'CREATE TEMPORARY TABLE %i (_id char(24) NOT NULL, translations longtext NULL, PRIMARY KEY (_id))'
+                . ' DEFAULT CHARACTER SET utf8mb4',
                 $quests
             ));
-            $wpdb->query($wpdb->prepare('CREATE TEMPORARY TABLE %i (_id char(24) NOT NULL)', $items));
+            $wpdb->query($wpdb->prepare(
+                'CREATE TEMPORARY TABLE %i (_id char(24) NOT NULL) DEFAULT CHARACTER SET utf8mb4',
+                $items
+            ));
             $wpdb->insert($levels, ['_id' => '6a0000000000000000007101', 'name' => 'Novice']);
             $wpdb->insert($levels, ['_id' => '6a0000000000000000007102', 'name' => 'Rookie']);
             $this->assertNull(get_option(GamificationConfig::OPTION, null));

@@ -91,7 +91,10 @@ final class ImportCommandTest extends ImportTestCase
     {
         global $wpdb;
         $property = new ReflectionProperty(Plugin::class, 'cloudImport');
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            // Needed for a private property before PHP 8.1; deprecated since 8.5.
+            $property->setAccessible(true);
+        }
         /** @var Closure(): CloudImport $import */
         $import = $property->getValue(Plugin::create(QUELORA_COMMENTS_FILE, $wpdb));
         $printer = fn (string $kind): Closure => function (string $message) use ($kind): void {

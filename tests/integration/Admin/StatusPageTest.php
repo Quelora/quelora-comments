@@ -135,7 +135,11 @@ final class StatusPageTest extends WP_UnitTestCase
             unset($_SERVER['HTTP_X_FORWARDED_FOR'], $_SERVER['HTTP_CF_CONNECTING_IP']);
         }
 
-        $this->assertStringContainsString('Client address</th><td>The connection&#39;s address (REMOTE_ADDR)', $plain);
+        // The apostrophe is &#039; with the legacy wp_kses() parser and &#39; with the HTML API one (WordPress 7.2).
+        $this->assertMatchesRegularExpression(
+            '~Client address</th><td>The connection&#0?39;s address \(REMOTE_ADDR\)~',
+            $plain
+        );
         $this->assertStringNotContainsString('data-qlc-proxy-warning', $plain);
         $this->assertStringContainsString('data-qlc-proxy-warning', $proxied);
         $this->assertStringContainsString('(X-Forwarded-For, CF-Connecting-IP)', $proxied);
