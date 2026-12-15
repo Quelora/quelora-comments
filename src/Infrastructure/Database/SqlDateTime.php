@@ -15,6 +15,14 @@ use InvalidArgumentException;
  */
 final class SqlDateTime
 {
+    /**
+     * Stand-ins for an absent bound in an optional filter such as `(%s = '' OR created_at > %s)`: the switch stays
+     * `''`, the compared value must still be a valid datetime. MySQL 8 refuses `created_at > ''` with "Incorrect
+     * DATETIME value" even in a branch the statement never takes, where MySQL 5.7 and MariaDB only warn.
+     */
+    public const EARLIEST = '1000-01-01 00:00:00.000';
+    public const LATEST = '9999-12-31 23:59:59.999';
+
     private const PATTERN = '/^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})(?:\.(\d{1,6}))?$/D';
 
     /**

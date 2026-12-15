@@ -187,9 +187,12 @@ final class ExtensionAdminScreenTest extends WP_UnitTestCase
                 if (is_array($function) && $function[0] instanceof AdminMenu) {
                     $loaded = $function[0];
                     $page = new ReflectionProperty(AdminMenu::class, 'app');
-                    $page->setAccessible(true);
                     $status = new ReflectionProperty(AdminMenu::class, 'status');
-                    $status->setAccessible(true);
+                    if (PHP_VERSION_ID < 80100) {
+                        // Needed for a private property before PHP 8.1; deprecated since 8.5.
+                        $page->setAccessible(true);
+                        $status->setAccessible(true);
+                    }
 
                     return new AdminMenu(
                         $page->getValue($loaded),

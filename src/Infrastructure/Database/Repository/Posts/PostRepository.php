@@ -276,9 +276,9 @@ final class PostRepository extends Repository
                 $table,
                 $listing->status,
                 $from,
-                $from,
+                '' === $from ? SqlDateTime::EARLIEST : $from,
                 $to,
-                $to
+                '' === $to ? SqlDateTime::LATEST : $to
             )
         );
         $this->failOn(true, $table, 'read from');
@@ -311,9 +311,9 @@ final class PostRepository extends Repository
                 $table,
                 $listing->status,
                 $from,
-                $from,
+                '' === $from ? SqlDateTime::EARLIEST : $from,
                 $to,
-                $to,
+                '' === $to ? SqlDateTime::LATEST : $to,
                 $ascending,
                 $listing->sortColumn,
                 $ascending,
@@ -352,9 +352,9 @@ final class PostRepository extends Repository
                 $table,
                 $listing->status,
                 $from,
-                $from,
+                '' === $from ? SqlDateTime::EARLIEST : $from,
                 $to,
-                $to,
+                '' === $to ? SqlDateTime::LATEST : $to,
                 $ascending,
                 $listing->sortColumn,
                 $ascending,

@@ -68,8 +68,10 @@ final class PageOutputTest extends FrontendTestCase
             $html
         );
         $this->assertSame(1, substr_count($html, 'data-entity-anchor='));
+        // WordPress 6.6 wraps inline scripts in a CDATA comment when the theme does not declare HTML5 scripts.
         $this->assertMatchesRegularExpression(
-            '~<script[^>]* id="quelora-comments-loader-js-before">\s*window\.QUELORA_CONFIG = .*'
+            '~<script[^>]* id="quelora-comments-loader-js-before">\s*(?:/\* <!\[CDATA\[ \*/\s*)?'
+            . 'window\.QUELORA_CONFIG = .*'
             . 'window\.QUELORA_BOOT = .*</script>\s*<script(?=[^>]* id="quelora-comments-loader-js")'
             . '[^>]* src="[^"]*/src/Frontend/loader\.js\?ver=' . preg_quote(self::VERSION, '~') . '"[^>]*></script>~s',
             $html,

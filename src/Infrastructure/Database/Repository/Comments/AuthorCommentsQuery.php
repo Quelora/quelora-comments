@@ -11,6 +11,7 @@ namespace Quelora\Comments\Infrastructure\Database\Repository\Comments;
 use Quelora\Comments\Infrastructure\Database\DatabaseError;
 use Quelora\Comments\Infrastructure\Database\Repository\Repository;
 use Quelora\Comments\Infrastructure\Database\Repository\SearchText;
+use Quelora\Comments\Infrastructure\Database\SqlDateTime;
 use Quelora\Comments\Infrastructure\Database\TableRegistry;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- the plugin's own tables; moderators need the current rows.
@@ -102,8 +103,9 @@ final class AuthorCommentsQuery extends Repository
         $comments = $this->table(TableRegistry::COMMENTS);
         $posts = $this->table(TableRegistry::POSTS);
         $ranged = null !== $from && null !== $to ? 1 : 0;
-        $from ??= '';
-        $to ??= '';
+        // Valid datetimes even when the range does not apply: MySQL 8 refuses to compare created_at with ''.
+        $from ??= SqlDateTime::EARLIEST;
+        $to ??= SqlDateTime::LATEST;
         $wpdb = $this->db;
         $totals = $wpdb->get_row(
             $wpdb->prepare(
