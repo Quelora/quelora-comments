@@ -162,6 +162,8 @@ jobs:
       - name: Download the matching WordPress core
         run: |
           version=$(composer show wp-phpunit/wp-phpunit --format=json | jq -r '.versions[0]')
+          # wp-phpunit 7.2.0 tests WordPress 7.2: the first release of a branch has no ".0" in its archive name.
+          version=$(echo "$version" | sed -E 's/^([0-9]+\.[0-9]+)\.0$/\1/')
           echo "WordPress ${version}"
           mkdir -p "$WP_CORE_DIR"
           curl -fsSL "https://wordpress.org/wordpress-${version}.tar.gz" | tar -xz --strip-components=1 -C "$WP_CORE_DIR"
