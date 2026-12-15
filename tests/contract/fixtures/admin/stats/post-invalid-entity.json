@@ -1,0 +1,24 @@
+{
+  "case": "admin/stats/post-invalid-entity",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/stats/get/post/not-an-entity",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "Invalid entity ID"
+    }
+  }
+}

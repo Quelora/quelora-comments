@@ -1,0 +1,83 @@
+{
+  "case": "admin/client/users-ban",
+  "note": "Body contains the bcrypt password hash (Defect D8), not masked by the normalizer.",
+  "request": {
+    "api": "admin",
+    "method": "PATCH",
+    "path": "/client/users/{{AUTHOR_2}}/ban",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "message": "User banned",
+      "data": {
+        "trust": {
+          "score": 0,
+          "level": 1,
+          "last_calc": "<datetime>"
+        },
+        "settings": {
+          "notifications": {
+            "web": true,
+            "email": true,
+            "push": true,
+            "newFollowers": true,
+            "postLikes": true,
+            "comments": true,
+            "newPost": true
+          },
+          "interface": {
+            "defaultLanguage": "es",
+            "defaultTheme": "system"
+          },
+          "privacy": {
+            "followerApproval": true,
+            "showActivity": "everyone",
+            "_id": "<oid:2>"
+          },
+          "session": {
+            "rememberSession": true,
+            "_id": "<oid:3>"
+          }
+        },
+        "_id": "<oid:1>",
+        "cid": "<cid>",
+        "name": "fixturetwo",
+        "given_name": "Fixture",
+        "family_name": "Second",
+        "email": "<fixture-email-2>",
+        "password": "<bcrypt>",
+        "locale": "en",
+        "bookmarksCount": 0,
+        "commentsCount": 2,
+        "followersCount": 1,
+        "followingCount": 0,
+        "blockedCount": 1,
+        "likesCount": 1,
+        "sharesCount": 0,
+        "isBanned": true,
+        "isDeleted": false,
+        "isVerified": false,
+        "geohash": null,
+        "lastActivityDate": "<datetime>",
+        "pushSubscriptions": [],
+        "geoHistory": [],
+        "lastActivityViewed": "<datetime>",
+        "created_at": "<datetime>",
+        "updated_at": "<datetime>",
+        "author": "<hex:1>",
+        "__v": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/like-removed",
+  "request": {
+    "api": "public",
+    "method": "PUT",
+    "path": "/comments/{{ENTITY}}/comment/{{COMMENT_ID}}/like",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "liked": false,
+      "likesCount": 1,
+      "message": "Like removed on the comment :-)"
+    }
+  }
+}

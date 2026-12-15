@@ -1,0 +1,22 @@
+{
+  "case": "public/comments/likes-without-comment-ids",
+  "note": "Original quirk (public-api Q18): the post entity is looked up as a comment id.",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/comments/likes/{{ENTITY}}",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Comment not found."
+    }
+  }
+}

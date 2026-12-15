@@ -1,0 +1,47 @@
+{
+  "case": "public/profile/search-shares",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/profile/{{AUTHOR}}/search",
+    "query": {
+      "type": "shares",
+      "query": ""
+    },
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "status": "ok",
+      "result": [
+        {
+          "_id": "<oid:1>",
+          "madeAt": "<datetime>",
+          "entity": {
+            "_id": "<oid:2>",
+            "created_at": "<datetime>",
+            "description": "Synthetic post for contract fixtures.",
+            "link": "https://example.test/contract-post",
+            "title": "Contract fixture post",
+            "type": "article",
+            "author": {
+              "author": "unknown",
+              "name": "Unknown User",
+              "picture": "",
+              "given_name": "Unknown",
+              "family_name": ""
+            }
+          }
+        }
+      ],
+      "has_more": false,
+      "last_id": "<oid:1>"
+    }
+  }
+}

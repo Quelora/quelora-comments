@@ -1,0 +1,23 @@
+{
+  "case": "public/profile/report-self",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/profile/{{AUTHOR}}/report",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "reason": "spam"
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Cannot report yourself."
+    }
+  }
+}

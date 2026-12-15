@@ -1,0 +1,23 @@
+{
+  "case": "admin/jobs/trigger",
+  "note": "jobId ends with Date.now() (not masked by the normalizer).",
+  "request": {
+    "api": "admin",
+    "method": "POST",
+    "path": "/jobs/activity/trigger",
+    "query": null,
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": true,
+      "jobId": "manual_<cid>_activity_<epoch-ms>"
+    }
+  }
+}

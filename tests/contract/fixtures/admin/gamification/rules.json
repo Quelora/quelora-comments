@@ -1,0 +1,295 @@
+{
+  "case": "admin/gamification/rules",
+  "note": "Recorded from the reference cloud with read-only requests (task 7.6): a member with one comment (150 XP, 2 coins, a 1-day streak), the site currency Gambetas, the seven default levels with the first renamed Novicio. The 17 rules as the reference stack seeds them.",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/gamification/rules",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": [
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:1>",
+        "actionType": "COMMENT_CREATED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 2,
+        "dailyLimit": 20,
+        "reputation": 0,
+        "xpReward": 150
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:2>",
+        "actionType": "POST_CREATED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 10,
+        "dailyLimit": 5,
+        "reputation": 0,
+        "xpReward": 500
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:3>",
+        "actionType": "REPLY_CREATED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 1,
+        "dailyLimit": 30,
+        "reputation": 0,
+        "xpReward": 100
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:4>",
+        "actionType": "MEDIA_UPLOADED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 2,
+        "dailyLimit": 10,
+        "reputation": 0,
+        "xpReward": 200
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:5>",
+        "actionType": "LIKE_RECEIVED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 0,
+        "dailyLimit": 0,
+        "reputation": 0,
+        "xpReward": 50
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:6>",
+        "actionType": "LIKE_GIVEN",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 0,
+        "dailyLimit": 50,
+        "reputation": 0,
+        "xpReward": 10
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:7>",
+        "actionType": "POST_SHARED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 5,
+        "dailyLimit": 5,
+        "reputation": 0,
+        "xpReward": 300
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:8>",
+        "actionType": "USER_MENTIONED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 0,
+        "dailyLimit": 10,
+        "reputation": 0,
+        "xpReward": 20
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:9>",
+        "actionType": "DAILY_LOGIN",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 5,
+        "dailyLimit": 1,
+        "reputation": 0,
+        "xpReward": 200
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:10>",
+        "actionType": "PROFILE_COMPLETED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 100,
+        "dailyLimit": 1,
+        "reputation": 0,
+        "xpReward": 5000
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:11>",
+        "actionType": "ACCOUNT_VERIFIED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 250,
+        "dailyLimit": 1,
+        "reputation": 0,
+        "xpReward": 10000
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:12>",
+        "actionType": "STREAK_BONUS",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 50,
+        "dailyLimit": 1,
+        "reputation": 0,
+        "xpReward": 2500
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:13>",
+        "actionType": "POST_FEATURED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 100,
+        "dailyLimit": 0,
+        "reputation": 0,
+        "xpReward": 5000
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:14>",
+        "actionType": "REPORT_APPROVED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 5,
+        "dailyLimit": 0,
+        "reputation": 0,
+        "xpReward": 250
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:15>",
+        "actionType": "QUEST_COMPLETED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 50,
+        "dailyLimit": 0,
+        "reputation": 0,
+        "xpReward": 2000
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:16>",
+        "actionType": "SURVEY_VOTED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 1,
+        "dailyLimit": 10,
+        "reputation": 0,
+        "xpReward": 100
+      },
+      {
+        "qualityCheck": {
+          "contentType": "NONE",
+          "enabled": false,
+          "minScore": 0.1
+        },
+        "_id": "<oid:17>",
+        "actionType": "VIDEO_WATCHED",
+        "cid": "<cid>",
+        "__v": 0,
+        "active": true,
+        "coinReward": 1,
+        "dailyLimit": 20,
+        "reputation": 0,
+        "xpReward": 50
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 6
+    phpVersion: 80000
+    bootstrapFiles:
+        - tests/phpstan/bootstrap.php
+    scanFiles:
+        - tests/phpstan/stubs/wp-cli.php
+    paths:
+        - quelora-comments.php
+        - uninstall.php
+        - src
+        - tests/unit
+        - tests/contract
+    # Integration tests extend the WordPress test suite, which ships no stubs; they are covered by PHPCS and by
+    # running them.
+    excludePaths:
+        - tests/integration

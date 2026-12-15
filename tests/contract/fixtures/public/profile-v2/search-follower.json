@@ -1,0 +1,38 @@
+{
+  "case": "public/profile-v2/search-follower",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/profile/{{AUTHOR_2}}/search",
+    "query": {
+      "type": "follower"
+    },
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "status": "ok",
+      "result": [
+        {
+          "_id": "<oid:2>",
+          "name": "fixtureone",
+          "given_name": "Fixture",
+          "family_name": "Renamed",
+          "author": "<hex:1>",
+          "rel_id": "<oid:1>",
+          "isFollowing": false,
+          "isFollower": false,
+          "isFollowRequestSent": false
+        }
+      ],
+      "has_more": false,
+      "last_id": "<oid:1>"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "case": "public/profile/unblock",
+  "request": {
+    "api": "public",
+    "method": "DELETE",
+    "path": "/profile/{{AUTHOR_2}}/cancel-block",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "message": "User unblocked successfully",
+      "block": false,
+      "memberId": "<hex:1>"
+    }
+  }
+}

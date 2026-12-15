@@ -1,0 +1,23 @@
+{
+  "actions": "Acciones",
+  "cancel": "Cancelar",
+  "category": "Categoría",
+  "confirmMoveToTrashText": "¿Estás seguro de que quieres mover esta publicación a la papelera?",
+  "confirmMoveToTrashTitle": "¿Mover a la Papelera?",
+  "date": "Fecha",
+  "moveToTrash": "Mover a la Papelera",
+  "moveToTrashErrorText": "No se pudo mover la publicación a la papelera",
+  "movedToTrashSuccessText": "La publicación ha sido movida a la papelera",
+  "noTitle": "Sin título",
+  "private": "Privado",
+  "public": "Público",
+  "retry": "Volver a intentar",
+  "search": "Buscar...",
+  "sortAsc": "Orden ascendente",
+  "sortBy": "Ordenar por",
+  "sortDesc": "Orden descendente",
+  "title": "Publicaciones del Cliente",
+  "visibility": "Visibilidad",
+  "view": "Ver",
+  "edit": "Editar"
+}

@@ -1,0 +1,47 @@
+{
+  "wizard_steps": {
+    "step1": "معلومات الموقع",
+    "step2": "المصادقة",
+    "step3": "المحتوى",
+    "step4": "البدء"
+  },
+  "basics": {
+    "title": "أخبرنا عن موقعك",
+    "subtitle": "تساعد هذه المعلومات في تهيئة الأداة لجمهورك.",
+    "site_name": "اسم الموقع",
+    "site_name_help": "مثال: بوابتي الإخبارية",
+    "site_url": "رابط الموقع",
+    "language": "اللغة الافتراضية",
+    "err_site_name_required": "اسم الموقع مطلوب"
+  },
+  "auth": {
+    "title": "إعداد المصادقة",
+    "login_url": "رابط تسجيل الدخول"
+  },
+  "selectors": {
+    "title": "كيف هو هيكل محتواك؟",
+    "subtitle": "تحتاج Quelora إلى معرفة أين تجد مقالاتك وتتصل بها.",
+    "mode_deterministic": "سأحدد المحددات بنفسي",
+    "mode_deterministic_desc": "توفر محددات CSS دقيقة. موصى به للمواقع المخصصة.",
+    "selector_label": "محدد حاوية المقالات",
+    "selector_help": "محدد CSS الذي يحيط بكل مقالة (مثال: article, .post-card)",
+    "id_attribute_label": "سمة معرف المقالة",
+    "id_attribute_help": "سمة HTML تحدد كل مقالة بشكل فريد (مثال: id, data-url, href)",
+    "position_label": "موضع شريط التفاعل",
+    "position_before": "قبل المقالة",
+    "position_after": "بعد المقالة",
+    "position_inside": "داخل المقالة",
+    "relative_to_label": "الموضع النسبي",
+    "relative_to_help": "محدد CSS داخل المقالة حيث سيُدرج الشريط (مثال: .entry-footer)",
+    "err_selector_required": "محدد المقالة مطلوب"
+  },
+  "integration": {
+    "title": "كل شيء جاهز!",
+    "go_dashboard": "الذهاب إلى لوحة التحكم"
+  },
+  "nav": {
+    "back": "رجوع",
+    "next": "التالي",
+    "finish": "إنهاء الإعداد"
+  }
+}

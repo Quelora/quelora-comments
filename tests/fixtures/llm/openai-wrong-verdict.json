@@ -1,0 +1,23 @@
+{
+  "id": "chatcmpl-synthetic-0008",
+  "object": "chat.completion",
+  "created": 1796688000,
+  "model": "gpt-6-luna",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"verdict\":\"rejected\",\"reason\":\"Spam.\"}",
+        "refusal": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 200,
+    "completion_tokens": 10,
+    "total_tokens": 210
+  }
+}

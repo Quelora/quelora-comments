@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/create-empty-text",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/{{ENTITY}}/comment",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "text": "   "
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Comment text is required."
+    }
+  }
+}

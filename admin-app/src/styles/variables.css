@@ -1,0 +1,72 @@
+/*
+ * The dashboard's CSS variables, which the ported screens still read, set to the WordPress admin's values (decision
+ * D79; the same values as platform/theme/wpTokens.js). The accent is the user's admin color scheme: the app sets
+ * `--qlc-accent*` on the root element at start (app/AppProviders.jsx). Ported from quelora-dashboard
+ * (src/assets/css/variables.css); the console variables are dropped with the console. The build scopes `:root` to
+ * the app's root element and reads the dark theme attribute from there (admin-app/webpack.config.js).
+ *
+ * SPDX-License-Identifier: MIT
+ */
+:root {
+    --primary-color: var(--qlc-accent-text, #3858e9);
+    --primary-blue: var(--qlc-accent-text, #3858e9);
+    --secondary-color: #757575;
+    --secondary-gray: #757575;
+    --background-color: #f0f0f1;
+    --background-gray: #f0f0f1;
+    --surface-color: #ffffff;
+    --white: #ffffff;
+    --black: #1e1e1e;
+    --text-color: #1e1e1e;
+    --text-primary: #1e1e1e;
+    --text-secondary-color: #757575;
+    --text-secondary: #757575;
+    --border-color: #c3c4c7;
+    --border-gray: #dcdcde;
+    --shadow-color: transparent;
+    --success: #4ab866;
+    --warning: #f0b849;
+    --error: #cc1818;
+    --chart-bg: #ffffff;
+    --chart-text: #757575;
+    --chart-grid: #dcdcde;
+    --chart-axis: #c3c4c7;
+    --chart-accent: var(--qlc-accent-text, #3858e9);
+    --shadow-sm: none;
+    --shadow-md: none;
+    --acrylic-bg: #ffffff;
+    --acrylic-blur: none;
+    --card-bg: transparent;
+    --content-bg: transparent;
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+    --spacing-lx: 20px;
+    --font-size-small: 13px;
+    --font-size-normal: 13px;
+    --font-size-large: 14px;
+    --transition-default: none;
+    --transition-slow: none;
+}
+
+[data-theme="dark"] {
+    --secondary-color: #b4b4b4;
+    --secondary-gray: #b4b4b4;
+    --background-color: #1e1e1e;
+    --background-gray: #1e1e1e;
+    --surface-color: #2c2c2c;
+    --white: #2c2c2c;
+    --black: #f0f0f0;
+    --text-color: #f0f0f0;
+    --text-primary: #f0f0f0;
+    --text-secondary-color: #b4b4b4;
+    --text-secondary: #b4b4b4;
+    --border-color: #4a4a4a;
+    --border-gray: #3c3c3c;
+    --chart-bg: #2c2c2c;
+    --chart-text: #b4b4b4;
+    --chart-grid: #3c3c3c;
+    --chart-axis: #4a4a4a;
+    --acrylic-bg: #2c2c2c;
+}

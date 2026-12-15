@@ -1,0 +1,8 @@
+{
+  "toxicity": 0.974512,
+  "severe_toxicity": 0.112954,
+  "obscene": 0.583201,
+  "threat": 0.006127,
+  "insult": 0.861344,
+  "identity_attack": 0.009821
+}

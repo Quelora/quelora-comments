@@ -1,0 +1,47 @@
+{
+  "wizard_steps": {
+    "step1": "Votre site",
+    "step2": "Authentification",
+    "step3": "Contenu",
+    "step4": "Démarrer"
+  },
+  "basics": {
+    "title": "Parlez-nous de votre site",
+    "subtitle": "Ces informations aident à configurer le widget pour votre audience.",
+    "site_name": "Nom du site",
+    "site_name_help": "ex. Mon portail d'actualités",
+    "site_url": "URL du site",
+    "language": "Langue par défaut",
+    "err_site_name_required": "Le nom du site est obligatoire"
+  },
+  "auth": {
+    "title": "Configuration de l'authentification",
+    "login_url": "URL de connexion"
+  },
+  "selectors": {
+    "title": "Comment votre contenu est-il structuré ?",
+    "subtitle": "Quelora doit savoir où trouver vos articles et s'y attacher.",
+    "mode_deterministic": "Je vais spécifier les sélecteurs",
+    "mode_deterministic_desc": "Vous fournissez des sélecteurs CSS précis. Recommandé pour les sites sur mesure.",
+    "selector_label": "Sélecteur du conteneur d'articles",
+    "selector_help": "Sélecteur CSS qui enveloppe chaque article (ex. article, .post-card)",
+    "id_attribute_label": "Attribut ID de l'article",
+    "id_attribute_help": "Attribut HTML qui identifie chaque article de façon unique (ex. id, data-url, href)",
+    "position_label": "Position de la barre d'interaction",
+    "position_before": "Avant l'article",
+    "position_after": "Après l'article",
+    "position_inside": "À l'intérieur de l'article",
+    "relative_to_label": "Positionner par rapport à",
+    "relative_to_help": "Sélecteur CSS à l'intérieur de l'article où la barre sera insérée (ex. .entry-footer)",
+    "err_selector_required": "Le sélecteur d'article est obligatoire"
+  },
+  "integration": {
+    "title": "Tout est prêt !",
+    "go_dashboard": "Aller à mon tableau de bord"
+  },
+  "nav": {
+    "back": "Retour",
+    "next": "Suivant",
+    "finish": "Terminer la configuration"
+  }
+}

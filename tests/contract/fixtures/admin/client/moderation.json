@@ -1,0 +1,35 @@
+{
+  "case": "admin/client/moderation",
+  "note": "No moderation provider key in the reference stack: records the original error (unhandled, 500).",
+  "request": {
+    "api": "admin",
+    "method": "POST",
+    "path": "/client/moderation",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "cid": "{{CID}}",
+      "text": "Synthetic moderation test comment.",
+      "config": {
+        "enabled": false,
+        "provider": "OpenAI",
+        "apiKey": "",
+        "prompt": "Analyze the following comment: \"{text}\". Respond with \"Comment Approved\" or \"Comment Rejected\".",
+        "configJson": {}
+      }
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": {
+        "message": "API Key es requerida para OpenAI.",
+        "status": 500
+      }
+    }
+  }
+}

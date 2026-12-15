@@ -1,0 +1,24 @@
+{
+  "case": "admin/client/users-comments-list-unknown",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/users/f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0/comments-list",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "Profile not found"
+    }
+  }
+}

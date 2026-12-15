@@ -1,0 +1,73 @@
+{
+  "title": "Jobs",
+  "subtitle": "Gestión de tareas programadas",
+  "tabs": {
+    "jobs": "Jobs",
+    "logs": "Logs de Ejecución"
+  },
+  "columns": {
+    "job": "Job",
+    "queue": "Cola",
+    "enabled": "Habilitado",
+    "cron": "Cron",
+    "last_status": "Último Estado",
+    "last_run": "Última Ejecución",
+    "duration": "Duración",
+    "actions": "Acciones"
+  },
+  "actions": {
+    "trigger": "Ejecutar",
+    "edit": "Editar"
+  },
+  "status": {
+    "success": "Exitoso",
+    "failed": "Fallido",
+    "running": "En curso",
+    "unknown": "Desconocido"
+  },
+  "edit_dialog": {
+    "title": "Editar Job",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "section_general": "General",
+    "section_weights": "Pesos"
+  },
+  "trigger_dialog": {
+    "title": "Ejecutar Job",
+    "message": "¿Ejecutar manualmente \"{{jobKey}}\"? Se agregará a la cola de ejecución inmediata.",
+    "confirm": "Ejecutar",
+    "cancel": "Cancelar"
+  },
+  "logs": {
+    "columns": {
+      "job": "Job",
+      "client": "Cliente",
+      "status": "Estado",
+      "started": "Inicio",
+      "completed": "Fin",
+      "duration": "Duración",
+      "error": "Error",
+      "output": "Salida"
+    },
+    "filters": {
+      "job_name": "Nombre del Job",
+      "status": "Estado",
+      "all_statuses": "Todos los estados"
+    },
+    "no_error": "—"
+  },
+  "readonly_badge": "Solo lectura",
+  "ms": "ms",
+  "errors": {
+    "load": "Error al cargar los jobs",
+    "update": "Error al actualizar el job",
+    "trigger": "Error al ejecutar el job",
+    "logs": "Error al cargar los logs"
+  },
+  "success": {
+    "trigger": "Job ejecutado correctamente",
+    "update": "Job actualizado"
+  },
+  "refresh": "Actualizar",
+  "sidebar": "Jobs"
+}

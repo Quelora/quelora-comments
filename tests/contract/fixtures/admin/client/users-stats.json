@@ -1,0 +1,38 @@
+{
+  "case": "admin/client/users-stats",
+  "note": "chartData[].date is the recording day (\"YYYY-MM-DD\", not masked by the normalizer).",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/users/{{AUTHOR}}/stats",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": {
+        "stats": {
+          "_id": null,
+          "totalComments": 4,
+          "totalLikesReceived": 1,
+          "totalRepliesReceived": 2,
+          "chartData": [
+            {
+              "count": 4,
+              "date": "<date>"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

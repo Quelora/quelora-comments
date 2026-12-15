@@ -1,0 +1,21 @@
+{
+  "case": "public/giphy/search-missing-q",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/giphy/search",
+    "query": null,
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": "Missing required query parameter: q"
+    }
+  }
+}

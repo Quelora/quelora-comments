@@ -1,0 +1,27 @@
+{
+  "case": "public/comments/report-by-second-user",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/{{ENTITY}}/comment/{{REPLY_ID}}/report",
+    "query": null,
+    "auth": "user2",
+    "body": {
+      "reason": "other",
+      "observation": "",
+      "blockUser": false,
+      "source": "community"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Comment reported successfully.",
+      "blocked": false
+    }
+  }
+}

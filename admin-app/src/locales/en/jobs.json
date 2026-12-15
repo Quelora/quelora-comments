@@ -1,0 +1,73 @@
+{
+  "title": "Jobs",
+  "subtitle": "Scheduled task management",
+  "tabs": {
+    "jobs": "Jobs",
+    "logs": "Execution Logs"
+  },
+  "columns": {
+    "job": "Job",
+    "queue": "Queue",
+    "enabled": "Enabled",
+    "cron": "Cron",
+    "last_status": "Last Status",
+    "last_run": "Last Run",
+    "duration": "Duration",
+    "actions": "Actions"
+  },
+  "actions": {
+    "trigger": "Trigger",
+    "edit": "Edit"
+  },
+  "status": {
+    "success": "Success",
+    "failed": "Failed",
+    "running": "Running",
+    "unknown": "Unknown"
+  },
+  "edit_dialog": {
+    "title": "Edit Job",
+    "save": "Save",
+    "cancel": "Cancel",
+    "section_general": "General",
+    "section_weights": "Weights"
+  },
+  "trigger_dialog": {
+    "title": "Trigger Job",
+    "message": "Manually trigger \"{{jobKey}}\"? This will queue an immediate execution.",
+    "confirm": "Trigger",
+    "cancel": "Cancel"
+  },
+  "logs": {
+    "columns": {
+      "job": "Job",
+      "client": "Client",
+      "status": "Status",
+      "started": "Started",
+      "completed": "Completed",
+      "duration": "Duration",
+      "error": "Error",
+      "output": "Output"
+    },
+    "filters": {
+      "job_name": "Job Name",
+      "status": "Status",
+      "all_statuses": "All Statuses"
+    },
+    "no_error": "—"
+  },
+  "readonly_badge": "Read-only",
+  "ms": "ms",
+  "errors": {
+    "load": "Failed to load jobs",
+    "update": "Failed to update job",
+    "trigger": "Failed to trigger job",
+    "logs": "Failed to load logs"
+  },
+  "success": {
+    "trigger": "Job triggered successfully",
+    "update": "Job updated"
+  },
+  "refresh": "Refresh",
+  "sidebar": "Jobs"
+}

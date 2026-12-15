@@ -1,0 +1,25 @@
+{
+  "case": "public/profile/report-repeat",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/profile/{{AUTHOR_2}}/report",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "reason": "abuse",
+      "observation": "Synthetic repeated member report.",
+      "source": "chat"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "message": "Member reported successfully."
+    }
+  }
+}

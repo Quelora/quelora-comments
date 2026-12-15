@@ -1,0 +1,31 @@
+{
+  "case": "admin/client/update-cid-invalid-config",
+  "note": "Original answers 500 (validator error through globalErrorHandler); admin-api S2 specifies 400.",
+  "request": {
+    "api": "admin",
+    "method": "PUT",
+    "path": "/client/update-cid",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "cid": "{{CID}}",
+      "description": "{{CLIENT_DESCRIPTION}}",
+      "config": {
+        "notAModule": {}
+      }
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": {
+        "message": "Client validation failed: config: Invalid config keys: notAModule",
+        "status": 500
+      }
+    }
+  }
+}

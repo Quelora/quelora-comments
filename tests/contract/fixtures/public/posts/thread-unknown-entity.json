@@ -1,0 +1,21 @@
+{
+  "case": "public/posts/thread-unknown-entity",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/{{UNKNOWN_ID}}/thread",
+    "query": null,
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Post not found."
+    }
+  }
+}

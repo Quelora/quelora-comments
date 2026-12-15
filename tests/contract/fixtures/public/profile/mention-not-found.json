@@ -1,0 +1,22 @@
+{
+  "case": "public/profile/mention-not-found",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/profile/nobodyhere/mention",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "status": "ok",
+      "message": "Profile not found."
+    }
+  }
+}

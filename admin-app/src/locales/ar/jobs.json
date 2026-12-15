@@ -1,0 +1,73 @@
+{
+  "title": "المهام",
+  "subtitle": "إدارة المهام المجدولة",
+  "tabs": {
+    "jobs": "المهام",
+    "logs": "سجلات التنفيذ"
+  },
+  "columns": {
+    "job": "المهمة",
+    "queue": "قائمة الانتظار",
+    "enabled": "مُفعّل",
+    "cron": "Cron",
+    "last_status": "آخر حالة",
+    "last_run": "آخر تشغيل",
+    "duration": "المدة",
+    "actions": "الإجراءات"
+  },
+  "actions": {
+    "trigger": "تشغيل",
+    "edit": "تعديل"
+  },
+  "status": {
+    "success": "ناجح",
+    "failed": "فشل",
+    "running": "قيد التشغيل",
+    "unknown": "غير معروف"
+  },
+  "edit_dialog": {
+    "title": "تعديل المهمة",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "section_general": "عام",
+    "section_weights": "الأوزان"
+  },
+  "trigger_dialog": {
+    "title": "تشغيل المهمة",
+    "message": "هل تريد تشغيل \"{{jobKey}}\" يدويًا؟ سيتم إضافة تنفيذ فوري إلى قائمة الانتظار.",
+    "confirm": "تشغيل",
+    "cancel": "إلغاء"
+  },
+  "logs": {
+    "columns": {
+      "job": "المهمة",
+      "client": "العميل",
+      "status": "الحالة",
+      "started": "البدء",
+      "completed": "الانتهاء",
+      "duration": "المدة",
+      "error": "خطأ",
+      "output": "Output"
+    },
+    "filters": {
+      "job_name": "اسم المهمة",
+      "status": "الحالة",
+      "all_statuses": "جميع الحالات"
+    },
+    "no_error": "—"
+  },
+  "readonly_badge": "للقراءة فقط",
+  "ms": "مللي ثانية",
+  "errors": {
+    "load": "فشل تحميل المهام",
+    "update": "فشل تحديث المهمة",
+    "trigger": "فشل تشغيل المهمة",
+    "logs": "فشل تحميل السجلات"
+  },
+  "success": {
+    "trigger": "تم تشغيل المهمة بنجاح",
+    "update": "تم تحديث المهمة"
+  },
+  "refresh": "تحديث",
+  "sidebar": "المهام"
+}

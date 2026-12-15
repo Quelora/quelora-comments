@@ -1,0 +1,47 @@
+{
+  "wizard_steps": {
+    "step1": "サイト情報",
+    "step2": "認証",
+    "step3": "コンテンツ",
+    "step4": "開始"
+  },
+  "basics": {
+    "title": "サイトについて教えてください",
+    "subtitle": "この情報はあなたのユーザー向けにウィジェットを設定するために使用されます。",
+    "site_name": "サイト名",
+    "site_name_help": "例: 私のニュースポータル",
+    "site_url": "サイト URL",
+    "language": "デフォルト言語",
+    "err_site_name_required": "サイト名は必須です"
+  },
+  "auth": {
+    "title": "認証の設定",
+    "login_url": "ログイン URL"
+  },
+  "selectors": {
+    "title": "コンテンツの構造は？",
+    "subtitle": "Quelora が記事を見つけて接続する場所を知る必要があります。",
+    "mode_deterministic": "セレクターを指定します",
+    "mode_deterministic_desc": "正確な CSS セレクターを指定します。カスタムサイトに推奨されます。",
+    "selector_label": "記事コンテナセレクター",
+    "selector_help": "各記事を囲む CSS セレクター（例: article, .post-card）",
+    "id_attribute_label": "記事 ID 属性",
+    "id_attribute_help": "各記事を一意に識別する HTML 属性（例: id, data-url, href）",
+    "position_label": "インタラクションバーの位置",
+    "position_before": "記事の前",
+    "position_after": "記事の後",
+    "position_inside": "記事の内部",
+    "relative_to_label": "相対的な位置",
+    "relative_to_help": "バーが挿入される記事内の CSS セレクター（例: .entry-footer）",
+    "err_selector_required": "記事セレクターは必須です"
+  },
+  "integration": {
+    "title": "準備完了！",
+    "go_dashboard": "ダッシュボードへ"
+  },
+  "nav": {
+    "back": "戻る",
+    "next": "次へ",
+    "finish": "セットアップを完了"
+  }
+}

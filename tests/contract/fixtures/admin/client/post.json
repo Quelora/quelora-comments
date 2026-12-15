@@ -1,0 +1,66 @@
+{
+  "case": "admin/client/post",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/post/{{CID}}/{{ENTITY}}/",
+    "query": null,
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": {
+        "id": "<oid:1>",
+        "_id": "<oid:1>",
+        "cid": "<cid>",
+        "entity": "<oid:2>",
+        "config": {
+          "visibility": "public",
+          "interaction": {
+            "allow_comments": true,
+            "allow_likes": true,
+            "allow_shares": true,
+            "allow_replies": true,
+            "allow_bookmarks": true,
+            "allow_quotes": true
+          },
+          "category": null,
+          "tags": [],
+          "liveMode": {},
+          "moderation": {
+            "enable_toxicity_filter": true,
+            "enable_content_moderation": false,
+            "moderation_prompt": "",
+            "banned_words": []
+          }
+        },
+        "created_at": "<datetime>",
+        "deletion": {
+          "movedBy": null,
+          "movedToTrashAt": null,
+          "scheduledPurgeAt": null,
+          "status": "active"
+        },
+        "description": "Synthetic post for contract fixtures.",
+        "likesCount": 1,
+        "link": "https://example.test/contract-post",
+        "reference": "https://example.test/contract-post",
+        "sharesCount": 1,
+        "title": "Contract fixture post",
+        "updated_at": "<datetime>",
+        "stats": {
+          "likesCount": 1,
+          "sharesCount": 1,
+          "commentsCount": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "case": "public/profile/following-activities-since",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/profile/following/activities",
+    "query": {
+      "since": "2000-01-01T00:00:00.000Z"
+    },
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "status": "ok",
+      "activities": [],
+      "lastActivityTime": null
+    }
+  }
+}

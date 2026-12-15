@@ -1,0 +1,12 @@
+{
+  "allTasks": "כל המשימות",
+  "completionTokens": "אסימוני השלמה",
+  "filterByTask": "סנן לפי משימה",
+  "promptTokens": "אסימוני הנחיה",
+  "subtitle": "שימוש באסימונים ועלויות נלוות לשירותי AI.",
+  "task": "משימה",
+  "title": "ניתוח מודרציה",
+  "tokensByTask": "אסימונים לפי משימה",
+  "tokensOverTime": "שימוש באסימונים (לאורך זמן)",
+  "totalTokens": "סך האסימונים"
+}

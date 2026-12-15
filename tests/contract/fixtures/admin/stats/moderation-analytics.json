@@ -1,0 +1,31 @@
+{
+  "case": "admin/stats/moderation-analytics",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/stats/get/moderation-analytics",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "totals": {
+        "totalTokens": 0,
+        "promptTokens": 0,
+        "completionTokens": 0
+      },
+      "timeSeries": [],
+      "byProvider": [],
+      "byTask": []
+    }
+  }
+}

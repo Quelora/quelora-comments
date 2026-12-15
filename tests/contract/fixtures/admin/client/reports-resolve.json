@@ -1,0 +1,25 @@
+{
+  "case": "admin/client/reports-resolve",
+  "note": "Original defect: Report.context_id has no ref, so populate() yields no cid and validateCidAccess rejects every comment report, even for god. The port resolves it (admin-api M2).",
+  "request": {
+    "api": "admin",
+    "method": "PATCH",
+    "path": "/client/reports/{{REPORT_ID}}/resolve",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "resolution_reason": "Synthetic resolution."
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "Access denied"
+    }
+  }
+}

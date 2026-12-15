@@ -1,0 +1,47 @@
+{
+  "wizard_steps": {
+    "step1": "साइट जानकारी",
+    "step2": "प्रमाणीकरण",
+    "step3": "सामग्री",
+    "step4": "शुरू करें"
+  },
+  "basics": {
+    "title": "अपनी साइट के बारे में बताएं",
+    "subtitle": "यह जानकारी आपके दर्शकों के लिए विजेट कॉन्फ़िगर करने में मदद करती है।",
+    "site_name": "साइट का नाम",
+    "site_name_help": "जैसे: मेरा समाचार पोर्टल",
+    "site_url": "साइट URL",
+    "language": "डिफ़ॉल्ट भाषा",
+    "err_site_name_required": "साइट का नाम आवश्यक है"
+  },
+  "auth": {
+    "title": "प्रमाणीकरण सेटअप",
+    "login_url": "लॉगिन URL"
+  },
+  "selectors": {
+    "title": "आपकी सामग्री कैसे संरचित है?",
+    "subtitle": "Quelora को यह जानना होगा कि आपके लेख कहाँ खोजने हैं।",
+    "mode_deterministic": "मैं सेलेक्टर निर्दिष्ट करूंगा",
+    "mode_deterministic_desc": "आप सटीक CSS सेलेक्टर प्रदान करते हैं। कस्टम साइटों के लिए अनुशंसित।",
+    "selector_label": "लेख कंटेनर सेलेक्टर",
+    "selector_help": "CSS सेलेक्टर जो प्रत्येक लेख को लपेटता है (जैसे article, .post-card)",
+    "id_attribute_label": "लेख ID विशेषता",
+    "id_attribute_help": "HTML विशेषता जो प्रत्येक लेख की विशिष्ट पहचान करती है (जैसे id, data-url, href)",
+    "position_label": "इंटरैक्शन बार की स्थिति",
+    "position_before": "लेख से पहले",
+    "position_after": "लेख के बाद",
+    "position_inside": "लेख के अंदर",
+    "relative_to_label": "सापेक्ष स्थिति",
+    "relative_to_help": "लेख के अंदर CSS सेलेक्टर जहाँ बार डाला जाएगा (जैसे .entry-footer)",
+    "err_selector_required": "लेख सेलेक्टर आवश्यक है"
+  },
+  "integration": {
+    "title": "सब तैयार है!",
+    "go_dashboard": "मेरे डैशबोर्ड पर जाएं"
+  },
+  "nav": {
+    "back": "वापस",
+    "next": "आगे",
+    "finish": "सेटअप पूरा करें"
+  }
+}

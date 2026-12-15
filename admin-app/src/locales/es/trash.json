@@ -1,0 +1,15 @@
+{
+  "actions": "Acciones",
+  "cancel": "Cancelar",
+  "category": "Categoría",
+  "confirmRestoreText": "¿Estás seguro de que quieres restaurar este elemento?",
+  "confirmRestoreTitle": "Confirmar Restauración",
+  "deletedDate": "Fecha de Eliminación",
+  "description": "Descripción",
+  "noDescription": "Sin descripción",
+  "restore": "Restaurar",
+  "restoreErrorText": "Hubo un error restaurando el elemento.",
+  "restoreSuccessText": "El elemento fue restaurado exitosamente.",
+  "retry": "Volver a intentar",
+  "title": "Papelera de Reciclaje"
+}

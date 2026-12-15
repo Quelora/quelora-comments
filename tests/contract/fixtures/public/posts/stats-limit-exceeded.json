@@ -1,0 +1,23 @@
+{
+  "case": "public/posts/stats-limit-exceeded",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/stats",
+    "query": {
+      "entities": "[\"f2f2f2f2f2f2f2f2f2f20000\",\"f2f2f2f2f2f2f2f2f2f20001\",\"f2f2f2f2f2f2f2f2f2f20002\",\"f2f2f2f2f2f2f2f2f2f20003\",\"f2f2f2f2f2f2f2f2f2f20004\",\"f2f2f2f2f2f2f2f2f2f20005\",\"f2f2f2f2f2f2f2f2f2f20006\",\"f2f2f2f2f2f2f2f2f2f20007\",\"f2f2f2f2f2f2f2f2f2f20008\",\"f2f2f2f2f2f2f2f2f2f20009\",\"f2f2f2f2f2f2f2f2f2f20010\",\"f2f2f2f2f2f2f2f2f2f20011\",\"f2f2f2f2f2f2f2f2f2f20012\",\"f2f2f2f2f2f2f2f2f2f20013\",\"f2f2f2f2f2f2f2f2f2f20014\",\"f2f2f2f2f2f2f2f2f2f20015\",\"f2f2f2f2f2f2f2f2f2f20016\",\"f2f2f2f2f2f2f2f2f2f20017\",\"f2f2f2f2f2f2f2f2f2f20018\",\"f2f2f2f2f2f2f2f2f2f20019\",\"f2f2f2f2f2f2f2f2f2f20020\",\"f2f2f2f2f2f2f2f2f2f20021\",\"f2f2f2f2f2f2f2f2f2f20022\",\"f2f2f2f2f2f2f2f2f2f20023\",\"f2f2f2f2f2f2f2f2f2f20024\",\"f2f2f2f2f2f2f2f2f2f20025\",\"f2f2f2f2f2f2f2f2f2f20026\",\"f2f2f2f2f2f2f2f2f2f20027\",\"f2f2f2f2f2f2f2f2f2f20028\",\"f2f2f2f2f2f2f2f2f2f20029\",\"f2f2f2f2f2f2f2f2f2f20030\",\"f2f2f2f2f2f2f2f2f2f20031\",\"f2f2f2f2f2f2f2f2f2f20032\",\"f2f2f2f2f2f2f2f2f2f20033\",\"f2f2f2f2f2f2f2f2f2f20034\",\"f2f2f2f2f2f2f2f2f2f20035\",\"f2f2f2f2f2f2f2f2f2f20036\",\"f2f2f2f2f2f2f2f2f2f20037\",\"f2f2f2f2f2f2f2f2f2f20038\",\"f2f2f2f2f2f2f2f2f2f20039\",\"f2f2f2f2f2f2f2f2f2f20040\"]"
+    },
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Limit exceeded."
+    }
+  }
+}

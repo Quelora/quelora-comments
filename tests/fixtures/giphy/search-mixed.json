@@ -1,0 +1,380 @@
+{
+  "data": [
+    {
+      "type": "gif",
+      "id": "SyntheticGif0001",
+      "url": "https://giphy.com/gifs/synthetic-SyntheticGif0001",
+      "slug": "synthetic-syntheticgif0001",
+      "rating": "g",
+      "title": "Synthetic GIF 1",
+      "images": {
+        "fixed_height_small": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0001/100.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=100.gif&ct=g",
+          "webp": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0001/100.webp"
+        },
+        "fixed_height": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0001/200.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=200.gif&ct=g",
+          "webp": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0001/200.webp"
+        },
+        "original": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0001/giphy.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=giphy.gif&ct=g",
+          "webp": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0001/giphy.webp"
+        }
+      },
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    },
+    {
+      "type": "gif",
+      "id": "SyntheticGif0002",
+      "url": "https://giphy.com/gifs/synthetic-SyntheticGif0002",
+      "slug": "synthetic-syntheticgif0002",
+      "rating": "g",
+      "title": "Synthetic GIF 2",
+      "images": {
+        "fixed_height": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media3.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0002/200.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=200.gif&ct=g",
+          "webp": "https://media3.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0002/200.webp"
+        },
+        "original": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media3.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0002/giphy.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=giphy.gif&ct=g",
+          "webp": "https://media3.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0002/giphy.webp"
+        }
+      },
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    },
+    {
+      "type": "gif",
+      "id": "SyntheticGif0003",
+      "url": "https://giphy.com/gifs/synthetic-SyntheticGif0003",
+      "slug": "synthetic-syntheticgif0003",
+      "rating": "g",
+      "title": "Synthetic GIF 3",
+      "images": {
+        "original": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media4.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0003/giphy.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=giphy.gif&ct=g",
+          "webp": "https://media4.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0003/giphy.webp"
+        }
+      },
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    },
+    {
+      "type": "gif",
+      "url": "https://giphy.com/gifs/synthetic-SyntheticGif0004",
+      "slug": "synthetic-syntheticgif0004",
+      "rating": "g",
+      "title": "Synthetic GIF 4",
+      "images": {
+        "fixed_height_small": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0004/100.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=100.gif&ct=g",
+          "webp": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0004/100.webp"
+        },
+        "fixed_height": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0004/200.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=200.gif&ct=g",
+          "webp": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0004/200.webp"
+        },
+        "original": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0004/giphy.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=giphy.gif&ct=g",
+          "webp": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0004/giphy.webp"
+        }
+      },
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    },
+    {
+      "type": "gif",
+      "id": "",
+      "url": "https://giphy.com/gifs/synthetic-",
+      "slug": "synthetic-",
+      "rating": "g",
+      "title": "Synthetic GIF 5",
+      "images": {
+        "fixed_height_small": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw//100.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=100.gif&ct=g",
+          "webp": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw//100.webp"
+        },
+        "fixed_height": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw//200.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=200.gif&ct=g",
+          "webp": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw//200.webp"
+        },
+        "original": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw//giphy.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=giphy.gif&ct=g",
+          "webp": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw//giphy.webp"
+        }
+      },
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    },
+    {
+      "type": "gif",
+      "id": "SyntheticGif0006",
+      "url": "https://giphy.com/gifs/synthetic-SyntheticGif0006",
+      "slug": "synthetic-syntheticgif0006",
+      "rating": "g",
+      "title": "Synthetic GIF 6",
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    },
+    {
+      "type": "gif",
+      "id": "SyntheticGif0007",
+      "url": "https://giphy.com/gifs/synthetic-SyntheticGif0007",
+      "slug": "synthetic-syntheticgif0007",
+      "rating": "g",
+      "title": "Synthetic GIF 7",
+      "images": {},
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    },
+    {
+      "type": "gif",
+      "id": "SyntheticGif0008",
+      "url": "https://giphy.com/gifs/synthetic-SyntheticGif0008",
+      "slug": "synthetic-syntheticgif0008",
+      "rating": "g",
+      "images": {
+        "fixed_height_small": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0008/100.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=100.gif&ct=g",
+          "webp": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0008/100.webp"
+        },
+        "fixed_height": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0008/200.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=200.gif&ct=g",
+          "webp": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0008/200.webp"
+        },
+        "original": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0008/giphy.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=giphy.gif&ct=g",
+          "webp": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0008/giphy.webp"
+        }
+      },
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    },
+    "not-an-object",
+    {
+      "type": "gif",
+      "id": "SyntheticGif0009",
+      "url": "https://giphy.com/gifs/synthetic-SyntheticGif0009",
+      "slug": "synthetic-syntheticgif0009",
+      "rating": "g",
+      "title": "Synthetic GIF 9",
+      "images": {
+        "fixed_height_small": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media1.giphy.com/media/SyntheticGif0009/100.gif?api_key=synthetic-giphy-key-0001&cid=synthetic0cid",
+          "webp": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0009/100.webp"
+        },
+        "fixed_height": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0009/200.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=200.gif&ct=g",
+          "webp": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0009/200.webp"
+        },
+        "original": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0009/giphy.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=giphy.gif&ct=g",
+          "webp": "https://media2.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0009/giphy.webp"
+        }
+      },
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    },
+    {
+      "type": "gif",
+      "id": "SyntheticGif0010",
+      "url": "https://giphy.com/gifs/synthetic-SyntheticGif0010",
+      "slug": "synthetic-syntheticgif0010",
+      "rating": "g",
+      "title": "Synthetic GIF with synthetic-giphy-key-0001 in its title",
+      "images": {
+        "fixed_height_small": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media3.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0010/100.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=100.gif&ct=g",
+          "webp": "https://media3.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0010/100.webp"
+        },
+        "fixed_height": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media3.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0010/200.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=200.gif&ct=g",
+          "webp": "https://media3.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0010/200.webp"
+        },
+        "original": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media3.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0010/giphy.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=giphy.gif&ct=g",
+          "webp": "https://media3.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0010/giphy.webp"
+        }
+      },
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    },
+    {
+      "type": "gif",
+      "id": "SyntheticGif0011",
+      "url": "https://giphy.com/gifs/synthetic-SyntheticGif0011",
+      "slug": "synthetic-syntheticgif0011",
+      "rating": "g",
+      "title": "Synthetic GIF 11",
+      "images": {
+        "fixed_height_small": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "javascript:alert(1)",
+          "webp": "https://media4.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0011/100.webp"
+        },
+        "fixed_height": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media4.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0011/200.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=200.gif&ct=g",
+          "webp": "https://media4.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0011/200.webp"
+        },
+        "original": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media4.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0011/giphy.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=giphy.gif&ct=g",
+          "webp": "https://media4.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0011/giphy.webp"
+        }
+      },
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    },
+    {
+      "type": "gif",
+      "id": "SyntheticGif0012",
+      "url": "https://giphy.com/gifs/synthetic-SyntheticGif0012",
+      "slug": "synthetic-syntheticgif0012",
+      "rating": "g",
+      "title": null,
+      "images": {
+        "fixed_height_small": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0012/100.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=100.gif&ct=g",
+          "webp": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0012/100.webp"
+        },
+        "fixed_height": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0012/200.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=200.gif&ct=g",
+          "webp": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0012/200.webp"
+        },
+        "original": {
+          "height": "100",
+          "width": "120",
+          "size": "51234",
+          "url": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0012/giphy.gif?cid=synthetic0cid&ep=v1_gifs_search&rid=giphy.gif&ct=g",
+          "webp": "https://media1.giphy.com/media/v1.Y2lkPXN5bnRoZXRpYw/SyntheticGif0012/giphy.webp"
+        }
+      },
+      "analytics": {
+        "onload": {
+          "url": "https://giphy-analytics.giphy.com/v2/pingback_simple?analytics_response_payload=synthetic&action_type=SEEN"
+        }
+      }
+    }
+  ],
+  "pagination": {
+    "total_count": 12,
+    "count": 12,
+    "offset": 0,
+    "next": "https://api.giphy.com/v1/gifs/search?api_key=synthetic-giphy-key-0001&q=cat&offset=40"
+  },
+  "meta": {
+    "status": 200,
+    "msg": "OK",
+    "response_id": "synthetic-response-id"
+  }
+}

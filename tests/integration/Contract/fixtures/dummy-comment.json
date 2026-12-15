@@ -1,0 +1,29 @@
+{
+  "case": "harness/dummy-comment",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/contract-test/comments/{{COMMENT_ID}}",
+    "query": { "lang": "en" },
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": { "content-type": "application/json; charset=utf-8" },
+    "envelope": "plain",
+    "body": {
+      "comment": {
+        "_id": "<oid:1>",
+        "parent": null,
+        "author": "<hex:1>",
+        "text": "Synthetic comment",
+        "created_at": "<datetime>",
+        "likes": 0,
+        "replies": [],
+        "meta": {}
+      },
+      "lang": "en"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "case": "public/comments/likes-batch",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/comments/likes/{{ENTITY}}",
+    "query": {
+      "commentIds": "[\"{{COMMENT_ID}}\",\"{{REPLY_ID_2}}\",\"{{UNKNOWN_ID}}\",\"not-an-id\"]"
+    },
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": [
+      {
+        "commentId": "<oid:1>",
+        "likesCount": 1,
+        "authorLiked": false
+      },
+      {
+        "commentId": "<oid:2>",
+        "likesCount": 1,
+        "authorLiked": true
+      },
+      {
+        "commentId": "<oid:3>",
+        "likesCount": 0,
+        "authorLiked": false
+      }
+    ]
+  }
+}

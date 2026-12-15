@@ -1,0 +1,12 @@
+{
+  "id": "chatcmpl-synthetic-0009",
+  "object": "chat.completion",
+  "created": 1796688000,
+  "model": "gpt-6-luna",
+  "choices": [],
+  "usage": {
+    "prompt_tokens": 200,
+    "completion_tokens": 0,
+    "total_tokens": 200
+  }
+}

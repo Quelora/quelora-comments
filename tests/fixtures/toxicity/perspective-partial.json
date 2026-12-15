@@ -1,0 +1,12 @@
+{
+  "attributeScores": {
+    "TOXICITY": {
+      "spanScores": [{ "begin": 0, "end": 18, "score": { "value": 0.43570238, "type": "PROBABILITY" } }],
+      "summaryScore": { "value": 0.43570238, "type": "PROBABILITY" }
+    },
+    "INSULT": {
+      "summaryScore": { "type": "PROBABILITY" }
+    }
+  },
+  "languages": ["xx"]
+}

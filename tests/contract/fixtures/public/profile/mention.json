@@ -1,0 +1,138 @@
+{
+  "case": "public/profile/mention",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/profile/fixturetwo/mention",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "status": "ok",
+      "profile": {
+        "_id": "<oid:1>",
+        "author": "<hex:1>",
+        "given_name": "Fixture",
+        "family_name": "Second",
+        "name": "fixturetwo",
+        "locale": "en",
+        "trust": {
+          "score": 0,
+          "level": 1,
+          "last_calc": "<datetime>"
+        },
+        "created_at": "<datetime>",
+        "updated_at": "<datetime>",
+        "visibility": "public",
+        "followerApproval": true,
+        "isFollowing": false,
+        "isFollowRequestSent": false,
+        "avatarFrameUrl": null,
+        "avatarFrameType": null,
+        "levelName": null,
+        "levelOrder": null,
+        "followers": [],
+        "following": [],
+        "blocked": [],
+        "activity": {
+          "likes": [
+            {
+              "_id": "<oid:7>",
+              "author": {
+                "_id": "<oid:8>",
+                "author": "<hex:2>",
+                "given_name": "Fixture",
+                "family_name": "User",
+                "name": "fixtureone",
+                "isFollowing": false,
+                "isFollowRequestSent": false,
+                "isFollower": false
+              },
+              "created_at": "<datetime>",
+              "fk_type": "comment",
+              "madeAt": "<datetime>",
+              "text": "Contract fixture comment (edited)",
+              "authorOwner": true,
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post"
+              },
+              "entity": "<oid:3>",
+              "replyId": null
+            }
+          ],
+          "comments": [
+            {
+              "_id": "<oid:2>",
+              "author": {
+                "_id": "<oid:1>",
+                "author": "<hex:1>",
+                "given_name": "Fixture",
+                "family_name": "Second",
+                "name": "fixturetwo",
+                "isFollowing": false,
+                "isFollowRequestSent": false,
+                "isFollower": false
+              },
+              "created_at": "<datetime>",
+              "madeAt": "<datetime>",
+              "text": "Contract fixture reply from the second user",
+              "authorOwner": false,
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post",
+                "description": "Synthetic post for contract fixtures."
+              },
+              "entity": "<oid:3>",
+              "replyId": "<oid:5>"
+            },
+            {
+              "_id": "<oid:6>",
+              "author": {
+                "_id": "<oid:1>",
+                "author": "<hex:1>",
+                "given_name": "Fixture",
+                "family_name": "Second",
+                "name": "fixturetwo",
+                "isFollowing": false,
+                "isFollowRequestSent": false,
+                "isFollower": false
+              },
+              "created_at": "<datetime>",
+              "madeAt": "<datetime>",
+              "text": "Contract fixture comment from the second user",
+              "authorOwner": false,
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post",
+                "description": "Synthetic post for contract fixtures."
+              },
+              "entity": "<oid:3>",
+              "replyId": null
+            }
+          ],
+          "shares": []
+        },
+        "bookmarks": [],
+        "counts": {
+          "followers": 0,
+          "following": 0,
+          "likes": 1,
+          "comments": 2,
+          "shares": 0,
+          "bookmarks": 0
+        }
+      }
+    }
+  }
+}

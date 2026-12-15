@@ -1,0 +1,24 @@
+{
+  "case": "admin/stats/users-reputation-unknown",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/stats/get/users/f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0/reputation",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "Profile not found"
+    }
+  }
+}

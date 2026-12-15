@@ -1,0 +1,21 @@
+{
+  "case": "public/posts/share-unknown-entity",
+  "request": {
+    "api": "public",
+    "method": "PUT",
+    "path": "/posts/{{UNKNOWN_ID}}/share",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Post not found."
+    }
+  }
+}

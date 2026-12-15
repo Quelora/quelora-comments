@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/report-unknown-comment",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/{{ENTITY}}/comment/{{UNKNOWN_ID}}/report",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "reason": "spam"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Comment not found."
+    }
+  }
+}

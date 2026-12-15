@@ -1,0 +1,33 @@
+{
+  "case": "admin/client/users-stats-range",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/users/{{AUTHOR}}/stats",
+    "query": {
+      "cid": "{{CID}}",
+      "dateFrom": "2000-01-01T00:00:00.000Z",
+      "dateTo": "2000-01-31T00:00:00.000Z"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": {
+        "stats": {
+          "totalComments": 0,
+          "totalLikesReceived": 0,
+          "totalRepliesReceived": 0,
+          "chartData": []
+        }
+      }
+    }
+  }
+}

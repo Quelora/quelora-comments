@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/create-missing-client-id",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/{{ENTITY}}/comment",
+    "query": null,
+    "auth": "none",
+    "body": {
+      "text": "Contract fixture comment"
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": "Header X-Client-Id is required"
+    }
+  }
+}

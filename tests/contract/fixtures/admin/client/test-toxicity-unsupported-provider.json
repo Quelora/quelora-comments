@@ -1,0 +1,30 @@
+{
+  "case": "admin/client/test-toxicity-unsupported-provider",
+  "request": {
+    "api": "admin",
+    "method": "POST",
+    "path": "/client/{{CID}}/test-toxicity",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "text": "Synthetic toxicity test comment.",
+      "language": "es",
+      "toxicityConfig": {
+        "enabled": true,
+        "provider": "NotAProvider"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "isPolite": null,
+      "scores": null
+    }
+  }
+}

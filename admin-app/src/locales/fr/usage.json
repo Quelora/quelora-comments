@@ -1,0 +1,148 @@
+{
+  "tab": "Utilisation",
+  "title": "Utilisation et capacité",
+  "lead": "Tout ce que fait l’extension s’exécute sur ce site. À mesure que la communauté grandit, ses commentaires demandent davantage au serveur : cette page montre ce coût jour après jour et prévient avant que l’hébergement ne suffise plus.",
+  "order": "Le cas échéant, agissez dans cet ordre : un cache d’objets persistant, puis un vrai cron à la place de WP-Cron, puis moins de travail optionnel. Quelora Cloud vient en dernier, pour un site devenu trop grand pour son hébergement ; il ne débloque rien que l’extension retienne.",
+  "sampling": "Une requête sur {{rate}} est mesurée et compte pour {{rate}} : les nombres de requêtes sont donc des estimations. Les mesures sont conservées {{days}} jours et ne contiennent ni adresse IP ni membre.",
+  "sampling_off": "L’échantillonnage des requêtes est désactivé sur ce site. Les appels externes et la file d’attente des jobs sont toujours mesurés.",
+  "cloud_note": "Quelora Cloud sert les commentaires de ce site et en supporte la charge. Les chiffres ci-dessous indiquent ce qui s’exécute encore ici : les requêtes de l’administration, la file d’attente des jobs qui se synchronise avec le cloud, WP-Cron et les appels externes que le site effectue encore.",
+  "empty": "Rien n’a encore été mesuré. Les graphiques se remplissent à mesure que le site sert des commentaires.",
+  "error": "L’utilisation n’a pas pu être chargée.",
+  "refresh": "Actualiser",
+  "welcome": "À mesure que la communauté grandit, ses commentaires demandent davantage à ce serveur. L’onglet Utilisation montre ce coût dans le temps et ce qu’il faut faire avant que l’hébergement ne suffise plus.",
+  "welcome_link": "Voir l’utilisation",
+  "cloud_tab": "Passez au cloud lorsque le site est devenu trop grand pour son hébergement, pas pour débloquer des fonctionnalités : tout ce que fait l’extension fonctionne ici. L’onglet Utilisation montre ce que les commentaires coûtent à ce serveur et ce qu’il faut essayer en premier.",
+  "cloud_tab_link": "Voir l’utilisation",
+  "advice": {
+    "title": "Que faire, dans l’ordre",
+    "no_services": "aucun",
+    "status": {
+      "good": "Fait",
+      "info": "Pas encore nécessaire",
+      "recommended": "Recommandé",
+      "critical": "Urgent"
+    },
+    "object_cache": {
+      "title": "1. Cache d’objets persistant",
+      "good": "Un cache d’objets persistant est en place : les pages de discussion, les profils et les statistiques sont mis en cache entre les requêtes.",
+      "info": "Environ {{requests}} requêtes par jour, en {{ms}} ms en moyenne. Un cache d’objets persistant est la première étape lorsque le trafic augmente.",
+      "recommended": "Environ {{requests}} requêtes par jour, en {{ms}} ms en moyenne, et chacune relit la base de données.",
+      "action": "Demandez Redis ou Memcached à l’hébergeur et installez le drop-in de cache d’objets correspondant (par exemple l’extension Redis Object Cache). Avec APCu sur un serveur unique, un drop-in APCu convient aussi."
+    },
+    "real_cron": {
+      "title": "2. Vrai cron à la place de WP-Cron",
+      "good": "Un cron du serveur exécute WP-Cron et la file d’attente des jobs est à l’heure.",
+      "info": "WP-Cron démarre avec les visites, ce qui suffit pour l’instant.",
+      "recommended": "La file d’attente des jobs a pris jusqu’à {{minutes}} minutes de retard, avec jusqu’à {{jobs}} jobs en attente. WP-Cron ne s’exécute que lorsque quelqu’un visite le site, au sein de sa requête.",
+      "critical": "WP-Cron est désactivé et rien ne l’exécute : la file d’attente des jobs attend depuis {{minutes}} minutes, si bien que les e-mails et les autres jobs ne partent pas.",
+      "action": "Définissez DISABLE_WP_CRON à true dans wp-config.php et faites appeler wp-cron.php par le cron du serveur (ou exécuter \"wp cron event run --due-now\") toutes les minutes."
+    },
+    "optional_work": {
+      "title": "3. Travail optionnel moins fréquent",
+      "good": "Les appels externes restent faibles : environ {{calls}} par jour.",
+      "recommended": "Environ {{calls}} appels par jour vers des services externes, surtout vers : {{services}}.",
+      "action": "Dans les Réglages, désactivez ou limitez les services optionnels dont le site peut se passer (traduction automatique, score de toxicité ou modération par IA, recherche de GIF, gamification) : chacun de leurs appels attend au sein de la requête d’un visiteur ou d’un job."
+    },
+    "cloud": {
+      "title": "4. Quelora Cloud",
+      "good": "Quelora Cloud sert les commentaires de ce site depuis sa propre infrastructure.",
+      "info": "Pas nécessaire : cet hébergement sert bien les commentaires, ou les étapes ci-dessus passent d’abord.",
+      "recommended": "Avec un cache d’objets et un vrai cron en place, le site atteint encore environ {{requests}} requêtes par jour, {{ms}} ms par requête ou {{share}} % de la limite de mémoire.",
+      "action": "Réduisez d’abord le travail optionnel. Si cela ne suffit pas, le site a besoin d’un serveur plus puissant, ou de Quelora Cloud, qui sert les commentaires depuis sa propre infrastructure tandis que la modération reste ici."
+    }
+  },
+  "facts": {
+    "title": "Cet hébergement",
+    "object_cache": "Cache d’objets persistant",
+    "apcu": "APCu",
+    "cron": "WP-Cron",
+    "queue": "File d’attente des jobs",
+    "memory": "Limite de mémoire des requêtes du widget",
+    "present": "En place",
+    "absent": "Aucun",
+    "available": "Disponible",
+    "unavailable": "Indisponible",
+    "cron_server": "Exécuté par le cron du serveur",
+    "cron_visits": "Démarré par les visites",
+    "cron_stopped": "Désactivé, et non exécuté à l’heure",
+    "queue_value": "{{due}} à exécuter maintenant, le plus ancien attend depuis {{minutes}} min",
+    "memory_value": "{{limit}} MB ; requête la plus lourde cette semaine {{peak}} MB ({{share}} %)",
+    "memory_unlimited": "Aucune limite ; requête la plus lourde cette semaine {{peak}} MB",
+    "audio": "Enregistrements audio",
+    "audio_value": "{{count}} stockés, {{size}} Mo"
+  },
+  "charts": {
+    "trend": "Tendance",
+    "requests": "Requêtes vers l’extension par jour (estimation)",
+    "reads": "Lectures",
+    "writes": "Écritures",
+    "time": "Temps et requêtes SQL par requête",
+    "time_ms": "Temps moyen (ms)",
+    "queries": "Requêtes SQL",
+    "memory": "Pic de mémoire d’une requête",
+    "memory_mb": "Pic (MB)",
+    "limit": "Limite {{limit}} MB",
+    "jobs": "File d’attente des jobs et WP-Cron",
+    "backlog": "Jobs en attente",
+    "late": "Minutes de retard",
+    "calls": "Appels vers des services externes par jour"
+  },
+  "families": {
+    "title": "Requêtes par type, 7 derniers jours",
+    "none": "Aucune requête mesurée ces 7 derniers jours.",
+    "family": "Type",
+    "reads": "Lectures",
+    "writes": "Écritures",
+    "time": "ms en moyenne",
+    "queries": "Requêtes SQL",
+    "memory": "Pic MB"
+  },
+  "family": {
+    "config": "Configuration du widget",
+    "threads": "Discussions et réponses",
+    "stats": "Compteurs des articles",
+    "comments": "Commentaires",
+    "reactions": "J’aime, partages et marque-pages",
+    "notifications": "Vérifications des notifications",
+    "profiles": "Profils et abonnements",
+    "services": "GIF, traduction et audio",
+    "gamification": "Gamification",
+    "admin": "Administration",
+    "other": "Autre"
+  },
+  "service": {
+    "translation": "Traduction",
+    "language": "Détection de langue",
+    "giphy": "Recherche de GIF",
+    "captcha": "Captcha",
+    "moderation": "Modération",
+    "email": "E-mails",
+    "push": "Notifications push"
+  },
+  "readers": {
+    "title": "Principaux lecteurs",
+    "lead": "Les adresses qui lisent le plus de listes de commentaires sans se connecter. Les comptages de lecture sont conservés {{hours}} heures ; les périodes plus longues demandent une conservation plus longue.",
+    "rounded": "Avec un cache d’objets ou APCu, les comptages sont arrondis à la dizaine inférieure par minute et les adresses sous dix lectures par minute n’apparaissent pas.",
+    "sampled": "Sans cache d’objets ni APCu, une adresse bien en dessous des limites de lecture est comptée une lecture sur dix : son nombre est donc une estimation.",
+    "window": "Période",
+    "windows": {
+      "hour": "Dernière heure",
+      "day": "Dernier jour",
+      "week": "Dernière semaine"
+    },
+    "none": "Aucune lecture anonyme n’a été comptée sur cette période.",
+    "address": "Adresse",
+    "reads": "Lectures",
+    "last_seen": "Dernière lecture",
+    "action": "Action",
+    "block": "Bloquer",
+    "block_label": "Bloquer {{address}}",
+    "blocked": "Bloquée",
+    "confirm_title": "Bloquer {{address}} ?",
+    "confirm_text": "Ses lectures anonymes des commentaires sont refusées dès maintenant, jusqu’à ce que l’adresse soit retirée dans Paramètres → Protection d’accès.",
+    "note": "Bloquée depuis Utilisation → Principaux lecteurs",
+    "blocked_notice": "{{address}} est sur la liste de blocage. Paramètres → Protection d’accès l’affiche et peut la retirer.",
+    "error": "Les principaux lecteurs n’ont pas pu être chargés.",
+    "block_error": "L’adresse n’a pas pu être bloquée."
+  }
+}

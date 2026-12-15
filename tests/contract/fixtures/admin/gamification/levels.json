@@ -1,0 +1,93 @@
+{
+  "case": "admin/gamification/levels",
+  "note": "Recorded from the reference cloud with read-only requests (task 7.6): a member with one comment (150 XP, 2 coins, a 1-day streak), the site currency Gambetas, the seven default levels with the first renamed Novicio.",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/gamification/levels",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": [
+      {
+        "_id": "<oid:1>",
+        "cid": "<cid>",
+        "order": 0,
+        "__v": 0,
+        "created_at": "<datetime>",
+        "description": "Level 0: Novicio",
+        "minPoints": 0,
+        "name": "Novicio"
+      },
+      {
+        "_id": "<oid:2>",
+        "cid": "<cid>",
+        "order": 1,
+        "__v": 0,
+        "created_at": "<datetime>",
+        "description": "Level 1: Seed",
+        "minPoints": 100000,
+        "name": "Seed"
+      },
+      {
+        "_id": "<oid:3>",
+        "cid": "<cid>",
+        "order": 2,
+        "__v": 0,
+        "created_at": "<datetime>",
+        "description": "Level 2: Thread Walker",
+        "minPoints": 250000,
+        "name": "Thread Walker"
+      },
+      {
+        "_id": "<oid:4>",
+        "cid": "<cid>",
+        "order": 3,
+        "__v": 0,
+        "created_at": "<datetime>",
+        "description": "Level 3: Signal Raiser",
+        "minPoints": 500000,
+        "name": "Signal Raiser"
+      },
+      {
+        "_id": "<oid:5>",
+        "cid": "<cid>",
+        "order": 4,
+        "__v": 0,
+        "created_at": "<datetime>",
+        "description": "Level 4: Master",
+        "minPoints": 1000000,
+        "name": "Master"
+      },
+      {
+        "_id": "<oid:6>",
+        "cid": "<cid>",
+        "order": 5,
+        "__v": 0,
+        "created_at": "<datetime>",
+        "description": "Level 5: Lore Keeper",
+        "minPoints": 3000000,
+        "name": "Lore Keeper"
+      },
+      {
+        "_id": "<oid:7>",
+        "cid": "<cid>",
+        "order": 6,
+        "__v": 0,
+        "created_at": "<datetime>",
+        "description": "Level 6: Oracle",
+        "minPoints": 6000000,
+        "name": "Oracle"
+      }
+    ]
+  }
+}

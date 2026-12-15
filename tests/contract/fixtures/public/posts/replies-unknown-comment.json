@@ -1,0 +1,21 @@
+{
+  "case": "public/posts/replies-unknown-comment",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/{{ENTITY}}/replies/{{UNKNOWN_ID}}",
+    "query": null,
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Comment not found."
+    }
+  }
+}

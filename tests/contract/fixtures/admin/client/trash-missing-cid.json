@@ -1,0 +1,23 @@
+{
+  "case": "admin/client/trash-missing-cid",
+  "request": {
+    "api": "admin",
+    "method": "PATCH",
+    "path": "/client/trash",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "entity": "f1f1f1f1f1f1f1f1f1f10004"
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Access denied"
+    }
+  }
+}

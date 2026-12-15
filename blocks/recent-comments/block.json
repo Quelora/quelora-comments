@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "quelora-comments/recent-comments",
+	"version": "1.0.0",
+	"title": "Recent comments",
+	"category": "widgets",
+	"icon": "admin-comments",
+	"description": "The newest comments of the site's conversation, with their authors and the posts they are on.",
+	"keywords": [ "comments", "latest", "conversation" ],
+	"textdomain": "quelora-comments",
+	"attributes": {
+		"count": { "type": "integer", "default": 5 },
+		"showAvatars": { "type": "boolean", "default": true },
+		"excerptLength": { "type": "integer", "default": 20 }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": { "background": true, "text": true, "link": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true, "lineHeight": true }
+	},
+	"editorScript": "quelora-comments-blocks",
+	"style": "quelora-comments-blocks"
+}

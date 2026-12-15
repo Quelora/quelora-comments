@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/like-reply",
+  "request": {
+    "api": "public",
+    "method": "PUT",
+    "path": "/comments/{{ENTITY}}/comment/{{REPLY_ID_2}}/like",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "liked": true,
+      "likesCount": 1,
+      "message": "Like added on the comment :-)"
+    }
+  }
+}

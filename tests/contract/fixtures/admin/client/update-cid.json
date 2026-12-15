@@ -1,0 +1,43 @@
+{
+  "case": "admin/client/update-cid",
+  "request": {
+    "api": "admin",
+    "method": "PUT",
+    "path": "/client/update-cid",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "cid": "{{CID}}",
+      "description": "{{CLIENT_DESCRIPTION}}",
+      "apiUrl": "{{CLIENT_API_URL}}",
+      "siteUrl": "{{CLIENT_SITE_URL}}",
+      "config": "{{CLIENT_CONFIG}}",
+      "postConfig": "{{CLIENT_POST_CONFIG}}"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": true,
+      "message": "Client updated successfully",
+      "client": {
+        "cid": "<cid>",
+        "description": "Demo",
+        "apiUrl": "https://api.quelora.local",
+        "siteUrl": "https://demo.quelora.local",
+        "config": "<aes-cbc>",
+        "postConfig": "<aes-cbc>",
+        "vapid": "<aes-cbc>",
+        "email": "<aes-cbc>",
+        "turn": "<aes-cbc>",
+        "nostr": "<aes-cbc>",
+        "p2p": "<aes-cbc>",
+        "resilience": null
+      }
+    }
+  }
+}

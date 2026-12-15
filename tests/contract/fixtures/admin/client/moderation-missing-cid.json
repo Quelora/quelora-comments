@@ -1,0 +1,24 @@
+{
+  "case": "admin/client/moderation-missing-cid",
+  "request": {
+    "api": "admin",
+    "method": "POST",
+    "path": "/client/moderation",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "text": "Synthetic moderation test comment."
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "Access denied"
+    }
+  }
+}

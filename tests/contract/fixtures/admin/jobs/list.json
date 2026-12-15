@@ -1,0 +1,298 @@
+{
+  "case": "admin/jobs/list",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/jobs",
+    "query": null,
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "jobs": [
+        {
+          "key": "reputation",
+          "type": "client",
+          "queueName": "reputation-jobs",
+          "enabled": true,
+          "cronExpression": "*/30 * * * * *",
+          "defaultCron": "*/30 * * * * *",
+          "enterprise": false,
+          "readOnly": false,
+          "configSchema": null,
+          "params": null,
+          "lastLog": null
+        },
+        {
+          "key": "suggestion",
+          "type": "client",
+          "queueName": "suggestion-jobs",
+          "enabled": true,
+          "cronExpression": "0 2 * * *",
+          "defaultCron": "0 2 * * *",
+          "enterprise": false,
+          "readOnly": false,
+          "configSchema": [
+            {
+              "key": "suggestionLimit",
+              "type": "number",
+              "section": "general",
+              "default": 20,
+              "labelKey": "jobs.config.suggestion.suggestionLimit.label",
+              "descKey": "jobs.config.suggestion.suggestionLimit.desc",
+              "validation": {
+                "min": 5,
+                "max": 100,
+                "step": 1
+              }
+            },
+            {
+              "key": "daysActive",
+              "type": "number",
+              "section": "general",
+              "default": 7,
+              "labelKey": "jobs.config.suggestion.daysActive.label",
+              "descKey": "jobs.config.suggestion.daysActive.desc",
+              "validation": {
+                "min": 1,
+                "max": 90,
+                "step": 1
+              }
+            },
+            {
+              "key": "interestWindowDays",
+              "type": "number",
+              "section": "general",
+              "default": 35,
+              "labelKey": "jobs.config.suggestion.interestWindowDays.label",
+              "descKey": "jobs.config.suggestion.interestWindowDays.desc",
+              "validation": {
+                "min": 7,
+                "max": 180,
+                "step": 1
+              }
+            },
+            {
+              "key": "weights.socialConnection",
+              "type": "number",
+              "section": "weights",
+              "default": 5,
+              "labelKey": "jobs.config.suggestion.weights.socialConnection.label",
+              "descKey": "jobs.config.suggestion.weights.socialConnection.desc",
+              "validation": {
+                "min": 0,
+                "max": 20,
+                "step": 1
+              }
+            },
+            {
+              "key": "weights.interestMatch",
+              "type": "number",
+              "section": "weights",
+              "default": 4,
+              "labelKey": "jobs.config.suggestion.weights.interestMatch.label",
+              "descKey": "jobs.config.suggestion.weights.interestMatch.desc",
+              "validation": {
+                "min": 0,
+                "max": 20,
+                "step": 1
+              }
+            },
+            {
+              "key": "weights.geoExact",
+              "type": "number",
+              "section": "weights",
+              "default": 10,
+              "labelKey": "jobs.config.suggestion.weights.geoExact.label",
+              "descKey": "jobs.config.suggestion.weights.geoExact.desc",
+              "validation": {
+                "min": 0,
+                "max": 50,
+                "step": 1
+              }
+            },
+            {
+              "key": "weights.geoNear",
+              "type": "number",
+              "section": "weights",
+              "default": 5,
+              "labelKey": "jobs.config.suggestion.weights.geoNear.label",
+              "descKey": "jobs.config.suggestion.weights.geoNear.desc",
+              "validation": {
+                "min": 0,
+                "max": 50,
+                "step": 1
+              }
+            },
+            {
+              "key": "weights.verified",
+              "type": "number",
+              "section": "weights",
+              "default": 5,
+              "labelKey": "jobs.config.suggestion.weights.verified.label",
+              "descKey": "jobs.config.suggestion.weights.verified.desc",
+              "validation": {
+                "min": 0,
+                "max": 20,
+                "step": 1
+              }
+            },
+            {
+              "key": "weights.popularityMultiplier",
+              "type": "number",
+              "section": "weights",
+              "default": 3,
+              "labelKey": "jobs.config.suggestion.weights.popularityMultiplier.label",
+              "descKey": "jobs.config.suggestion.weights.popularityMultiplier.desc",
+              "validation": {
+                "min": 0,
+                "max": 10,
+                "step": 0.5
+              }
+            }
+          ],
+          "params": {
+            "suggestionLimit": 20,
+            "daysActive": 7,
+            "interestWindowDays": 35,
+            "weights": {
+              "socialConnection": 5,
+              "interestMatch": 4,
+              "geoExact": 10,
+              "geoNear": 5,
+              "verified": 5,
+              "popularityMultiplier": 3
+            }
+          },
+          "lastLog": null
+        },
+        {
+          "key": "activity",
+          "type": "client",
+          "queueName": "activity-jobs",
+          "enabled": true,
+          "cronExpression": "*/10 * * * * *",
+          "defaultCron": "*/10 * * * * *",
+          "enterprise": false,
+          "readOnly": false,
+          "configSchema": null,
+          "params": null,
+          "lastLog": null
+        },
+        {
+          "key": "gravity-decay",
+          "type": "client",
+          "queueName": "gravity-decay",
+          "enabled": true,
+          "cronExpression": "*/30 * * * *",
+          "defaultCron": "*/30 * * * *",
+          "enterprise": false,
+          "readOnly": false,
+          "configSchema": [
+            {
+              "key": "maxAgeDays",
+              "type": "number",
+              "section": "general",
+              "default": 7,
+              "labelKey": "jobs.config.gravityDecay.maxAgeDays.label",
+              "descKey": "jobs.config.gravityDecay.maxAgeDays.desc",
+              "validation": {
+                "min": 1,
+                "max": 365,
+                "step": 1
+              }
+            }
+          ],
+          "params": {
+            "maxAgeDays": 7
+          },
+          "lastLog": null
+        },
+        {
+          "key": "gamification",
+          "type": "client",
+          "queueName": "enterprise-jobs",
+          "enabled": true,
+          "cronExpression": "*/5 * * * * *",
+          "defaultCron": "*/5 * * * * *",
+          "enterprise": true,
+          "readOnly": false,
+          "configSchema": null,
+          "params": null,
+          "lastLog": null
+        },
+        {
+          "key": "ad-stats",
+          "type": "client",
+          "queueName": "enterprise-jobs",
+          "enabled": true,
+          "cronExpression": "*/5 * * * * *",
+          "defaultCron": "*/5 * * * * *",
+          "enterprise": true,
+          "readOnly": false,
+          "configSchema": null,
+          "params": null,
+          "lastLog": null
+        }
+      ],
+      "systemJobs": [
+        {
+          "key": "stats-rollup",
+          "type": "system",
+          "queueName": "system-jobs",
+          "enabled": true,
+          "cronExpression": "*/5 * * * *",
+          "defaultCron": "*/5 * * * *",
+          "readOnly": true,
+          "lastLog": null
+        },
+        {
+          "key": "profile-stats",
+          "type": "system",
+          "queueName": "system-jobs",
+          "enabled": true,
+          "cronExpression": "*/15 * * * *",
+          "defaultCron": "*/15 * * * *",
+          "readOnly": true,
+          "lastLog": null
+        },
+        {
+          "key": "geo-update",
+          "type": "system",
+          "queueName": "system-jobs",
+          "enabled": true,
+          "cronExpression": "0 4 * * *",
+          "defaultCron": "0 4 * * *",
+          "readOnly": true,
+          "lastLog": null
+        },
+        {
+          "key": "token-usage-rollup",
+          "type": "system",
+          "queueName": "system-jobs",
+          "enabled": true,
+          "cronExpression": "*/5 * * * *",
+          "defaultCron": "*/5 * * * *",
+          "readOnly": true,
+          "lastLog": null
+        },
+        {
+          "key": "daily-rollup",
+          "type": "system",
+          "queueName": "system-jobs",
+          "enabled": true,
+          "cronExpression": "5 1 * * *",
+          "defaultCron": "5 1 * * *",
+          "readOnly": true,
+          "lastLog": null
+        }
+      ]
+    }
+  }
+}

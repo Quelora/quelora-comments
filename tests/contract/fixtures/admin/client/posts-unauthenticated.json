@@ -1,0 +1,24 @@
+{
+  "case": "admin/client/posts-unauthenticated",
+  "note": "Dashboard bearer auth is not ported; the port answers rest_forbidden (admin-api §0.2).",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/posts",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Token not provided or incorrect format."
+    }
+  }
+}

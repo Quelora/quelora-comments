@@ -1,0 +1,27 @@
+{
+  "case": "public/posts/stats-invalid-entity",
+  "note": "Original answers 500 (CastError); public-api §4.4 recommends 400 for the port.",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/stats",
+    "query": {
+      "entities": "[\"not-an-entity\"]"
+    },
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": {
+        "message": "Cast to ObjectId failed for value \"not-an-entity\" (type string) at path \"entity\" for model \"Post\"",
+        "status": 500
+      }
+    }
+  }
+}

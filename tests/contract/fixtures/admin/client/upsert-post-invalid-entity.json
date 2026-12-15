@@ -1,0 +1,25 @@
+{
+  "case": "admin/client/upsert-post-invalid-entity",
+  "request": {
+    "api": "admin",
+    "method": "PUT",
+    "path": "/client/upsert-post",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "cid": "{{CID}}",
+      "entity": "not-an-entity",
+      "description": "Synthetic."
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Invalid entity ID."
+    }
+  }
+}

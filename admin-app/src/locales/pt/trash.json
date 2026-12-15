@@ -1,0 +1,15 @@
+{
+  "actions": "Ações",
+  "cancel": "Cancelar",
+  "category": "Categoria",
+  "confirmRestoreText": "Tem certeza de que deseja restaurar este item?",
+  "confirmRestoreTitle": "Confirmar Restauro",
+  "deletedDate": "Data de Exclusão",
+  "description": "Descrição",
+  "noDescription": "Sem descrição",
+  "restore": "Restaurar",
+  "restoreErrorText": "Ocorreu um erro ao restaurar o item.",
+  "restoreSuccessText": "O item foi restaurado com sucesso.",
+  "retry": "Tentar novamente",
+  "title": "Reciclagem"
+}

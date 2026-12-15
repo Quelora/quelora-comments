@@ -1,0 +1,21 @@
+{
+  "case": "admin/jobs/trigger-unknown",
+  "request": {
+    "api": "admin",
+    "method": "POST",
+    "path": "/jobs/not-a-job/trigger",
+    "query": null,
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": "Unknown job: not-a-job"
+    }
+  }
+}

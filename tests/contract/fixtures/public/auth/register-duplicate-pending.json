@@ -1,0 +1,29 @@
+{
+  "case": "public/auth/register-duplicate-pending",
+  "note": "Auth routes are out of scope for the port (public-api §1 #41–#45, fixed error); recorded as original behaviour.",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/auth/register",
+    "query": null,
+    "auth": "none",
+    "body": {
+      "email": "{{FIXTURE_EMAIL}}",
+      "name": "Fixture",
+      "lastName": "User",
+      "password": "Fixture-{{RUN}}",
+      "country": "AR",
+      "language": "en"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "success"
+    }
+  }
+}

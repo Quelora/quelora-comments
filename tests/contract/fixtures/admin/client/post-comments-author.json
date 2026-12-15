@@ -1,0 +1,70 @@
+{
+  "case": "admin/client/post-comments-author",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/posts/{{POST_ID}}/",
+    "query": {
+      "page": 1,
+      "limit": 10,
+      "author": "{{AUTHOR_2}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": {
+        "comments": [
+          {
+            "_id": "<oid:1>",
+            "profile": {
+              "_id": "<oid:2>",
+              "name": "fixturetwo",
+              "given_name": "Fixture",
+              "family_name": "Second",
+              "locale": "en",
+              "created_at": "<datetime>",
+              "author": "<hex:1>"
+            },
+            "author": "<hex:1>",
+            "text": "Contract fixture comment from the second user",
+            "language": "es",
+            "timestamp": "<volatile>",
+            "likes": 0,
+            "authorLiked": false,
+            "repliesCount": 0,
+            "isEdited": false,
+            "root": "<oid:1>",
+            "visible": true,
+            "hasAudio": false,
+            "rankingScore": 0
+          }
+        ],
+        "postConfig": {
+          "allowComments": true,
+          "toxicityFilter": true,
+          "description": "Synthetic post for contract fixtures.",
+          "banned_words": [],
+          "enable_content_moderation": false,
+          "moderation_prompt": ""
+        },
+        "pagination": {
+          "totalItems": 1,
+          "totalPages": 1,
+          "currentPage": 1,
+          "itemsPerPage": 10,
+          "hasNext": false,
+          "hasPrevious": false,
+          "lastCommentId": "<oid:1>"
+        }
+      }
+    }
+  }
+}

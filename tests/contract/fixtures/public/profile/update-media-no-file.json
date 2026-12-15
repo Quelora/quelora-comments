@@ -1,0 +1,26 @@
+{
+  "case": "public/profile/update-media-no-file",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/profile/update-media",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "multipart": [
+        "comment"
+      ]
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "status": "error",
+      "message": "No image file provided."
+    }
+  }
+}

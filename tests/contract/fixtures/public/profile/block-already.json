@@ -1,0 +1,22 @@
+{
+  "case": "public/profile/block-already",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/profile/{{AUTHOR_2}}/block",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "message": "User already blocked"
+    }
+  }
+}

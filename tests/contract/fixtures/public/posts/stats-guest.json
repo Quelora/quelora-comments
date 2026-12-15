@@ -1,0 +1,107 @@
+{
+  "case": "public/posts/stats-guest",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/stats",
+    "query": {
+      "entities": "[\"{{ENTITY}}\",\"{{ENTITY_2}}\",\"{{UNKNOWN_ID}}\"]"
+    },
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "posts": [
+        {
+          "entity": "<oid:1>",
+          "likesCount": 0,
+          "sharesCount": 0,
+          "commentsCount": 0,
+          "viewsCount": 0,
+          "authorLiked": false,
+          "authorBookmarked": false,
+          "config": {
+            "hasActiveSurvey": false,
+            "ads": {
+              "hasInFeed": false,
+              "hasOverlays": false
+            },
+            "visibility": "public",
+            "comment_status": "open",
+            "interaction": {
+              "allow_comments": true,
+              "allow_likes": true,
+              "allow_shares": true,
+              "allow_replies": true,
+              "allow_view_comments": true,
+              "allow_bookmarks": true,
+              "allow_quotes": true
+            },
+            "limits": {
+              "comment_text": 200,
+              "reply_text": 200
+            },
+            "editing": {
+              "allow_edits": true,
+              "edit_time_limit": 300,
+              "allow_delete": true
+            },
+            "language": {
+              "post_language": "en",
+              "auto_translate": false
+            },
+            "liveMode": false
+          }
+        },
+        {
+          "entity": "<oid:2>",
+          "likesCount": 0,
+          "sharesCount": 0,
+          "commentsCount": 0,
+          "viewsCount": 0,
+          "authorLiked": false,
+          "authorBookmarked": false,
+          "config": {
+            "hasActiveSurvey": false,
+            "ads": {
+              "hasInFeed": false,
+              "hasOverlays": false
+            },
+            "visibility": "public",
+            "comment_status": "open",
+            "interaction": {
+              "allow_comments": true,
+              "allow_likes": true,
+              "allow_shares": true,
+              "allow_replies": true,
+              "allow_view_comments": true,
+              "allow_bookmarks": true,
+              "allow_quotes": true
+            },
+            "limits": {
+              "comment_text": 200,
+              "reply_text": 200
+            },
+            "editing": {
+              "allow_edits": true,
+              "edit_time_limit": 300,
+              "allow_delete": true
+            },
+            "language": {
+              "post_language": "en",
+              "auto_translate": false
+            },
+            "liveMode": false
+          }
+        }
+      ],
+      "status": "ok"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "case": "public/profile/update-fields-name-taken",
+  "request": {
+    "api": "public",
+    "method": "PATCH",
+    "path": "/profile/update-fields",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "name": "fixturetwo"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "message": "Username is already taken."
+    }
+  }
+}

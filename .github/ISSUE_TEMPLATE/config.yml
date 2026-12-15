@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Quelora/quelora-comments/blob/main/SECURITY.md
+    about: Please do not open a public issue. Report vulnerabilities privately by e-mail as SECURITY.md describes.
+  - name: Comment widget issues
+    url: https://github.com/Quelora/quelora-comments-widget/issues
+    about: Problems in the widget's own code (the JavaScript in widget/) belong to the widget repository.

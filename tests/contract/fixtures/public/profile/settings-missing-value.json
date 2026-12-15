@@ -1,0 +1,24 @@
+{
+  "case": "public/profile/settings-missing-value",
+  "request": {
+    "api": "public",
+    "method": "PATCH",
+    "path": "/profile/settings",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "key": "notifications.web"
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "status": "error",
+      "message": "Internal Server Error."
+    }
+  }
+}

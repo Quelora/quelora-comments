@@ -1,0 +1,40 @@
+{
+  "case": "public/gamification/leaderboard-monthly",
+  "note": "Recorded from the reference cloud with read-only requests (task 7.6): a member with one comment (150 XP, 2 coins, a 1-day streak), the site currency Gambetas, the seven default levels with the first renamed Novicio. The recorded member was a synthetic profile of the reference stack; its name and picture are replaced with the synthetic values the test gives the member.",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/gamification/leaderboard",
+    "query": {
+      "period": "monthly",
+      "limit": 10
+    },
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "leaderboard": [
+        {
+          "rank": 1,
+          "profile": {
+            "_id": "<oid:2>",
+            "author": "<hex:1>",
+            "name": "Fixture Member",
+            "picture": "https://example.test/avatars/fixture-member.png"
+          },
+          "points": 150,
+          "level": {
+            "_id": "<oid:1>",
+            "name": "Novicio"
+          }
+        }
+      ]
+    }
+  }
+}

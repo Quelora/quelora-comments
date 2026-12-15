@@ -1,0 +1,22 @@
+{
+  "id": "synthetic-deepseek-0002",
+  "object": "chat.completion",
+  "created": 1796688000,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"verdict\":\"Comment Rejected\",\"reason\":\"Discriminatory language.\",\"confidence\":0.97}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 199,
+    "completion_tokens": 21,
+    "total_tokens": 220
+  }
+}

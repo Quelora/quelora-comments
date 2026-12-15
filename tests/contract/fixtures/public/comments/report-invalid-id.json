@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/report-invalid-id",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/{{ENTITY}}/comment/not-a-comment/report",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "reason": "spam"
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Invalid comment ID."
+    }
+  }
+}

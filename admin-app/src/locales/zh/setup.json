@@ -1,0 +1,47 @@
+{
+  "wizard_steps": {
+    "step1": "网站信息",
+    "step2": "身份认证",
+    "step3": "内容结构",
+    "step4": "开始使用"
+  },
+  "basics": {
+    "title": "告诉我们您的网站信息",
+    "subtitle": "这些信息有助于为您的受众配置小组件。",
+    "site_name": "网站名称",
+    "site_name_help": "例如：我的新闻门户",
+    "site_url": "网站网址",
+    "language": "默认语言",
+    "err_site_name_required": "网站名称为必填项"
+  },
+  "auth": {
+    "title": "身份认证设置",
+    "login_url": "登录网址"
+  },
+  "selectors": {
+    "title": "您的内容结构是什么？",
+    "subtitle": "Quelora 需要知道在哪里找到您的文章。",
+    "mode_deterministic": "我将指定选择器",
+    "mode_deterministic_desc": "您提供精确的 CSS 选择器，适合定制网站。",
+    "selector_label": "文章容器选择器",
+    "selector_help": "包裹每篇文章的 CSS 选择器（例如 article, .post-card）",
+    "id_attribute_label": "文章 ID 属性",
+    "id_attribute_help": "唯一标识每篇文章的 HTML 属性（例如 id, data-url, href）",
+    "position_label": "交互栏位置",
+    "position_before": "文章前",
+    "position_after": "文章后",
+    "position_inside": "文章内",
+    "relative_to_label": "相对于何处定位",
+    "relative_to_help": "文章内插入交互栏的 CSS 选择器（例如 .entry-footer）",
+    "err_selector_required": "文章选择器为必填项"
+  },
+  "integration": {
+    "title": "一切准备就绪！",
+    "go_dashboard": "前往我的控制面板"
+  },
+  "nav": {
+    "back": "返回",
+    "next": "下一步",
+    "finish": "完成设置"
+  }
+}

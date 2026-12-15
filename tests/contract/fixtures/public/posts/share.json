@@ -1,0 +1,22 @@
+{
+  "case": "public/posts/share",
+  "request": {
+    "api": "public",
+    "method": "PUT",
+    "path": "/posts/{{ENTITY}}/share",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Post shared successfully.",
+      "sharesCount": 1
+    }
+  }
+}

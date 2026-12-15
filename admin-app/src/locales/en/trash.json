@@ -1,0 +1,15 @@
+{
+  "actions": "Actions",
+  "cancel": "Cancel",
+  "category": "Category",
+  "confirmRestoreText": "Are you sure you want to restore this item?",
+  "confirmRestoreTitle": "Confirm Restore",
+  "deletedDate": "Date Deleted",
+  "description": "Description",
+  "noDescription": "No description",
+  "restore": "Restore",
+  "restoreErrorText": "There was an error restoring the item.",
+  "restoreSuccessText": "The item was restored successfully.",
+  "retry": "Retry",
+  "title": "Recycle Bin"
+}

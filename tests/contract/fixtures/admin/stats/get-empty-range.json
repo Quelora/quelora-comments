@@ -1,0 +1,38 @@
+{
+  "case": "admin/stats/get-empty-range",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/stats/get",
+    "query": {
+      "cid": "{{CID}}",
+      "dateFrom": "2000-01-01T00:00:00.000Z",
+      "dateTo": "2000-01-31T00:00:00.000Z"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "totalUsers": 3,
+      "totalPosts": 0,
+      "totalComments": 0,
+      "totalLikes": 0,
+      "totalShares": 0,
+      "statsByHour": [],
+      "dateRange": {
+        "from": "<datetime>",
+        "to": "<datetime>"
+      },
+      "cids": [
+        "<cid>"
+      ]
+    }
+  }
+}

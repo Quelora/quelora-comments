@@ -1,0 +1,12 @@
+{
+  "allTasks": "Tutte le Attività",
+  "completionTokens": "Token di Completamento",
+  "filterByTask": "Filtra per attività",
+  "promptTokens": "Token Prompt",
+  "subtitle": "Utilizzo token e costi associati con i servizi AI.",
+  "task": "Attività",
+  "title": "Analisi Moderazione",
+  "tokensByTask": "Token per Attività",
+  "tokensOverTime": "Utilizzo Token (Nel Tempo)",
+  "totalTokens": "Token Totali"
+}

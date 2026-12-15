@@ -1,0 +1,23 @@
+{
+  "case": "public/giphy/trending-invalid-offset",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/giphy/trending",
+    "query": {
+      "offset": "abc"
+    },
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": "Invalid offset. Allowed values: 0, 40, 80"
+    }
+  }
+}

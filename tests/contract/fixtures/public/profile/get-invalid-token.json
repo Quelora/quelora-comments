@@ -1,0 +1,23 @@
+{
+  "case": "public/profile/get-invalid-token",
+  "note": "Original-only behaviour: an invalid bearer token is not rejected (validateToken returns {}, public-api §2.4, original-stack §8.1 Q7); the port answers 401 instead.",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/profile/get",
+    "query": null,
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "status": "ok",
+      "message": "Author not provided."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "case": "admin/client/update-cid-unknown-cid",
+  "request": {
+    "api": "admin",
+    "method": "PUT",
+    "path": "/client/update-cid",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "cid": "QU-UNKNOWN-00000",
+      "description": "Synthetic site"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "Client not found"
+    }
+  }
+}

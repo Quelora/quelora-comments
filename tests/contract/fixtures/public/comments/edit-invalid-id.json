@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/edit-invalid-id",
+  "request": {
+    "api": "public",
+    "method": "PATCH",
+    "path": "/comments/{{ENTITY}}/comment/not-a-comment/edit",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "text": "Contract fixture comment (edited)"
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Cast to ObjectId failed for value \"not-a-comment\" (type string) at path \"_id\" for model \"Comment\""
+    }
+  }
+}

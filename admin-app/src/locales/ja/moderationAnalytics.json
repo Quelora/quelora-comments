@@ -1,0 +1,12 @@
+{
+  "allTasks": "すべてのタスク",
+  "completionTokens": "完了トークン",
+  "filterByTask": "タスクでフィルタリング",
+  "promptTokens": "プロンプトトークン",
+  "subtitle": "AI サービスに関連するトークンの使用状況とコスト。",
+  "task": "タスク",
+  "title": "モデレーション分析",
+  "tokensByTask": "タスク別トークン",
+  "tokensOverTime": "トークン使用量（経時的）",
+  "totalTokens": "合計トークン"
+}

@@ -1,0 +1,24 @@
+{
+  "case": "admin/client/quick-setup-unknown-cid",
+  "request": {
+    "api": "admin",
+    "method": "PATCH",
+    "path": "/client/QU-UNKNOWN-00000/quick-setup",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "siteName": "Synthetic site"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "Client not found."
+    }
+  }
+}

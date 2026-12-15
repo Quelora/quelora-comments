@@ -1,0 +1,12 @@
+{
+  "allTasks": "Todas as Tarefas",
+  "completionTokens": "Tokens de Conclusão",
+  "filterByTask": "Filtrar por tarefa",
+  "promptTokens": "Tokens de Prompt",
+  "subtitle": "Uso de tokens e custos associados aos serviços de IA.",
+  "task": "Tarefa",
+  "title": "Análise de Moderação",
+  "tokensByTask": "Tokens por Tarefa",
+  "tokensOverTime": "Uso de Tokens (Ao Longo do Tempo)",
+  "totalTokens": "Total de Tokens"
+}

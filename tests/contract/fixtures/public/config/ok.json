@@ -1,0 +1,83 @@
+{
+  "case": "public/config/ok",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/config",
+    "query": null,
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "login": {
+        "queloraSession": true,
+        "providers": [
+          "Quelora"
+        ],
+        "baseUrl": "",
+        "loginUrl": "",
+        "logoutUrl": "",
+        "providerDetails": {
+          "Facebook": {
+            "appId": ""
+          },
+          "X": {
+            "clientId": ""
+          },
+          "Apple": {
+            "clientId": ""
+          },
+          "Quelora": {
+            "clientId": ""
+          }
+        }
+      },
+      "captcha": {
+        "enabled": false,
+        "provider": "turnstile",
+        "siteKey": ""
+      },
+      "geolocation": {
+        "enabled": true,
+        "provider": "ipapi",
+        "apiKey": ""
+      },
+      "authWidget": {
+        "enabled": true,
+        "selector": "#my-nav-actions",
+        "position": "inside"
+      },
+      "language": {
+        "enabled": true,
+        "provider": "Detect Language API"
+      },
+      "entityConfig": {
+        "selector": ".news-card",
+        "entityIdAttribute": "data-entity",
+        "interactionPlacement": {
+          "position": "after",
+          "relativeTo": ".news-meta"
+        }
+      },
+      "features": {},
+      "audio": {},
+      "comments": {},
+      "vapid": {
+        "publicKey": null
+      },
+      "nostr": {
+        "relays": []
+      },
+      "plugins": {
+        "ui": [],
+        "worker": []
+      }
+    }
+  }
+}

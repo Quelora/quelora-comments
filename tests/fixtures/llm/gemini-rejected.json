@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "thought": true,
+            "text": "The comment attacks a reader."
+          },
+          {
+            "text": "{\"verdict\":\"Comment Rejected\","
+          },
+          {
+            "text": "\"reason\":\"The comment attacks another reader.\"}"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 250,
+    "candidatesTokenCount": 18,
+    "thoughtsTokenCount": 40,
+    "totalTokenCount": 308
+  },
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "synthetic-gemini-0001"
+}

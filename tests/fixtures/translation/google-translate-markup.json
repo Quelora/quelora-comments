@@ -1,0 +1,10 @@
+{
+  "data": {
+    "translations": [
+      {
+        "translatedText": "Texto traducido <script>alert(1)</script><b>en negrita</b>",
+        "detectedSourceLanguage": "en"
+      }
+    ]
+  }
+}

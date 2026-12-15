@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": null,
+	"phpVersion": "8.5",
+	"port": 8893,
+	"testsEnvironment": false,
+	"plugins": [],
+	"mappings": {
+		"wp-content/quelora-release": "./dist",
+		"wp-content/quelora-e2e/tests": "./tests"
+	},
+	"config": {
+		"WP_DEBUG": true,
+		"SCRIPT_DEBUG": true
+	}
+}

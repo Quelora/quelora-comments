@@ -1,0 +1,22 @@
+{
+  "case": "admin/client/post-comments-unknown",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/posts/{{UNKNOWN_ID}}/",
+    "query": null,
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "Post not found"
+    }
+  }
+}

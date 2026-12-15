@@ -1,0 +1,12 @@
+{
+  "allTasks": "Toutes les tâches",
+  "completionTokens": "Jetons d'achèvement",
+  "filterByTask": "Filtrer par tâche",
+  "promptTokens": "Jetons d'invite",
+  "subtitle": "Utilisation des jetons et coûts associés aux services d'IA.",
+  "task": "Tâche",
+  "title": "Analyses de modération",
+  "tokensByTask": "Jetons par tâche",
+  "tokensOverTime": "Utilisation des jetons (au fil du temps)",
+  "totalTokens": "Total des jetons"
+}

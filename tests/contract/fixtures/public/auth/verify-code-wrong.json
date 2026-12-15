@@ -1,0 +1,25 @@
+{
+  "case": "public/auth/verify-code-wrong",
+  "note": "Auth routes are out of scope for the port (public-api §1 #41–#45, fixed error); recorded as original behaviour.",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/auth/verify-code",
+    "query": null,
+    "auth": "none",
+    "body": {
+      "email": "{{FIXTURE_EMAIL}}",
+      "code": "000000"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": "{{verificationError}}"
+    }
+  }
+}

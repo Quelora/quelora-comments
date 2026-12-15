@@ -1,0 +1,73 @@
+{
+  "title": "Jobs",
+  "subtitle": "Gestione delle attività pianificate",
+  "tabs": {
+    "jobs": "Jobs",
+    "logs": "Log di esecuzione"
+  },
+  "columns": {
+    "job": "Job",
+    "queue": "Coda",
+    "enabled": "Abilitato",
+    "cron": "Cron",
+    "last_status": "Ultimo stato",
+    "last_run": "Ultima esecuzione",
+    "duration": "Durata",
+    "actions": "Azioni"
+  },
+  "actions": {
+    "trigger": "Avvia",
+    "edit": "Modifica"
+  },
+  "status": {
+    "success": "Successo",
+    "failed": "Fallito",
+    "running": "In esecuzione",
+    "unknown": "Sconosciuto"
+  },
+  "edit_dialog": {
+    "title": "Modifica Job",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "section_general": "Generale",
+    "section_weights": "Pesi"
+  },
+  "trigger_dialog": {
+    "title": "Avvia Job",
+    "message": "Avviare manualmente \"{{jobKey}}\"? Verrà accodata un'esecuzione immediata.",
+    "confirm": "Avvia",
+    "cancel": "Annulla"
+  },
+  "logs": {
+    "columns": {
+      "job": "Job",
+      "client": "Cliente",
+      "status": "Stato",
+      "started": "Inizio",
+      "completed": "Fine",
+      "duration": "Durata",
+      "error": "Errore",
+      "output": "Output"
+    },
+    "filters": {
+      "job_name": "Nome Job",
+      "status": "Stato",
+      "all_statuses": "Tutti gli stati"
+    },
+    "no_error": "—"
+  },
+  "readonly_badge": "Sola lettura",
+  "ms": "ms",
+  "errors": {
+    "load": "Impossibile caricare i jobs",
+    "update": "Impossibile aggiornare il job",
+    "trigger": "Impossibile avviare il job",
+    "logs": "Impossibile caricare i log"
+  },
+  "success": {
+    "trigger": "Job avviato con successo",
+    "update": "Job aggiornato"
+  },
+  "refresh": "Aggiorna",
+  "sidebar": "Jobs"
+}

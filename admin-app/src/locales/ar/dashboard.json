@@ -1,0 +1,57 @@
+{
+  "postStats": {
+    "currentlyComparing": "مقارنة المشاركات حالياً",
+    "evolutionChartTitle": "تطور التفاعلات (ساعياً)",
+    "header": {
+      "comments": "التعليقات",
+      "date": "تاريخ الإنشاء",
+      "likes": "الإعجابات",
+      "select": "تحديد",
+      "shares": "المشاركات",
+      "title": "عنوان الصفحة/المشاركة",
+      "views": "المشاهدات"
+    },
+    "maxSelectionReached": "يمكنك مقارنة ما يصل إلى 5 مشاركات فقط في كل مرة.",
+    "metric": {
+      "total": "الإجمالي"
+    },
+    "noHourlyData": "لا تتوفر بيانات ساعية لهذه المشاركة.",
+    "selectPostPrompt": "اختر مشاركة من الجدول أدناه لعرض تحليلاتها",
+    "title": "إحصائيات المشاركة المفككة"
+  },
+  "statistics": {
+    "afternoon": "بعد الظهر (12-18h)",
+    "city": "المدينة",
+    "comments": "التعليقات",
+    "comments_replies": "التعليقات والردود",
+    "coming_soon": "قريباً",
+    "country": "البلد",
+    "earlymorning": "الصباح الباكر (00-06h)",
+    "evening": "المساء (18-24h)",
+    "geo_distribution": "التوزيع الجغرافي",
+    "last_updated": "آخر تحديث في {{time}}",
+    "likes": "الإعجابات",
+    "likes_shares": "الإعجابات والمشاركات",
+    "morning": "الصباح (06-12h)",
+    "new_visualization": "تصور جديد",
+    "region": "المنطقة",
+    "replies": "الردود",
+    "shares": "المشاركات",
+    "time_breakdown": "تحليل حسب الوقت",
+    "title": "الإحصائيات",
+    "top_cities": "أفضل المدن",
+    "top_citys": "أفضل المدن",
+    "top_countrys": "أفضل البلدان",
+    "top_locations": "أفضل المواقع",
+    "top_regions": "أفضل المناطق",
+    "total_comments": "إجمالي التعليقات",
+    "total_likes": "إجمالي الإعجابات",
+    "total_posts": "إجمالي المشاركات",
+    "total_shares": "إجمالي المشاركات",
+    "total_users": "إجمالي المستخدمين",
+    "under_development": "هذا القسم قيد التطوير",
+    "realtime_active": "Realtime active"
+  },
+  "title": "لوحة التحكم",
+  "welcome": "مرحباً بك في لوحة تحكم الإدارة"
+}

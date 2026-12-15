@@ -1,0 +1,29 @@
+{
+  "case": "public/comments/report-invalid-reason",
+  "note": "Original answers 500 shape C (Mongoose enum); public-api §5.6 recommends 400.",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/{{ENTITY}}/comment/{{REPLY_ID_2}}/report",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "reason": "not-a-reason",
+      "observation": "Synthetic observation.",
+      "source": "community"
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": {
+        "message": "Report validation failed: reports.0.report_type: `not-a-reason` is not a valid enum value for path `report_type`.",
+        "status": 500
+      }
+    }
+  }
+}

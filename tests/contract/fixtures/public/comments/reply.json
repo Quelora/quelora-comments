@@ -1,0 +1,59 @@
+{
+  "case": "public/comments/reply",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/{{ENTITY}}/comment/{{COMMENT_ID}}/reply",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "text": "Contract fixture reply"
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Reply added successfully.",
+      "comment": {
+        "_id": "<oid:1>",
+        "profile": {
+          "_id": "<oid:2>",
+          "author": "<hex:1>",
+          "given_name": "Fixture",
+          "family_name": "User",
+          "name": "fixtureone",
+          "locale": "en",
+          "trust": {
+            "score": 0,
+            "level": 1,
+            "last_calc": "<datetime>"
+          },
+          "created_at": "<datetime>",
+          "updated_at": "<datetime>",
+          "visibility": "public",
+          "followerApproval": true,
+          "isFollowing": false,
+          "isFollowRequestSent": false,
+          "avatarFrameUrl": null,
+          "avatarFrameType": null,
+          "levelName": null,
+          "levelOrder": null
+        },
+        "author": "<hex:1>",
+        "text": "Contract fixture reply",
+        "language": "es",
+        "timestamp": "<volatile>",
+        "authorLiked": false,
+        "isEdited": false,
+        "root": "<oid:3>",
+        "visible": true,
+        "hasAudio": false,
+        "rankingScore": 0
+      }
+    }
+  }
+}

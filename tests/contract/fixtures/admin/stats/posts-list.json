@@ -1,0 +1,82 @@
+{
+  "case": "admin/stats/posts-list",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/stats/get/posts/list",
+    "query": {
+      "cid": "{{CID}}",
+      "page": 1,
+      "limit": 10,
+      "sortBy": "created_at",
+      "sortOrder": "asc"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "entity": "<oid:1>",
+          "title": "Contract fixture post",
+          "link": "https://example.test/contract-post",
+          "viewsCount": 0,
+          "likesCount": 1,
+          "commentCount": 5,
+          "sharesCount": 1,
+          "created_at": "<datetime>"
+        },
+        {
+          "entity": "<oid:2>",
+          "title": "Contract fixture post two",
+          "link": "https://example.test/contract-post-2",
+          "viewsCount": 0,
+          "likesCount": 1,
+          "commentCount": 1,
+          "sharesCount": 0,
+          "created_at": "<datetime>"
+        },
+        {
+          "entity": "<oid:3>",
+          "title": "Contract fixture post three (edited)",
+          "link": "https://example.test/contract-post-3",
+          "viewsCount": 0,
+          "likesCount": 0,
+          "commentCount": 0,
+          "sharesCount": 0,
+          "created_at": "<datetime>"
+        },
+        {
+          "entity": "<oid:4>",
+          "title": "Contract fixture post four",
+          "link": "https://example.test/contract-post-4",
+          "viewsCount": 0,
+          "likesCount": 0,
+          "commentCount": 0,
+          "sharesCount": 0,
+          "created_at": "<datetime>"
+        }
+      ],
+      "pagination": {
+        "totalPosts": 4,
+        "currentPage": 1,
+        "totalPages": 1,
+        "limit": 10
+      },
+      "dateRange": {
+        "from": "<datetime>",
+        "to": "<datetime>"
+      },
+      "cids": [
+        "<cid>"
+      ]
+    }
+  }
+}

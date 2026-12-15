@@ -1,0 +1,21 @@
+{
+  "case": "public/posts/likes-unknown-entity",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/likes/{{UNKNOWN_ID}}",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Post not found."
+    }
+  }
+}

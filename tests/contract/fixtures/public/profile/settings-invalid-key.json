@@ -1,0 +1,25 @@
+{
+  "case": "public/profile/settings-invalid-key",
+  "request": {
+    "api": "public",
+    "method": "PATCH",
+    "path": "/profile/settings",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "key": "settings.nothing.here",
+      "value": true
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "status": "error",
+      "message": "Internal Server Error."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "case": "public/comments/report",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/{{ENTITY}}/comment/{{COMMENT_ID_2}}/report",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "reason": "spam",
+      "observation": "Synthetic report observation.",
+      "source": "community"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Comment reported successfully."
+    }
+  }
+}

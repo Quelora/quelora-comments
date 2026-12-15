@@ -1,0 +1,27 @@
+{
+  "case": "admin/jobs/logs",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/jobs/logs",
+    "query": {
+      "page": 1,
+      "limit": 50
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "logs": [],
+      "total": 0,
+      "page": 1,
+      "limit": 50
+    }
+  }
+}

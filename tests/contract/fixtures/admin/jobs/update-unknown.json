@@ -1,0 +1,23 @@
+{
+  "case": "admin/jobs/update-unknown",
+  "request": {
+    "api": "admin",
+    "method": "PATCH",
+    "path": "/jobs/not-a-job",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "enabled": false
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": "Unknown or read-only job: not-a-job"
+    }
+  }
+}

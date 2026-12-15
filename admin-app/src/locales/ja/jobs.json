@@ -1,0 +1,73 @@
+{
+  "title": "ジョブ",
+  "subtitle": "スケジュールタスク管理",
+  "tabs": {
+    "jobs": "ジョブ",
+    "logs": "実行ログ"
+  },
+  "columns": {
+    "job": "ジョブ",
+    "queue": "キュー",
+    "enabled": "有効",
+    "cron": "Cron",
+    "last_status": "最終ステータス",
+    "last_run": "最終実行",
+    "duration": "所要時間",
+    "actions": "操作"
+  },
+  "actions": {
+    "trigger": "実行",
+    "edit": "編集"
+  },
+  "status": {
+    "success": "成功",
+    "failed": "失敗",
+    "running": "実行中",
+    "unknown": "不明"
+  },
+  "edit_dialog": {
+    "title": "ジョブを編集",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "section_general": "基本設定",
+    "section_weights": "重み"
+  },
+  "trigger_dialog": {
+    "title": "ジョブを実行",
+    "message": "\"{{jobKey}}\" を手動で実行しますか？即時実行がキューに追加されます。",
+    "confirm": "実行",
+    "cancel": "キャンセル"
+  },
+  "logs": {
+    "columns": {
+      "job": "ジョブ",
+      "client": "クライアント",
+      "status": "ステータス",
+      "started": "開始",
+      "completed": "終了",
+      "duration": "所要時間",
+      "error": "エラー",
+      "output": "Output"
+    },
+    "filters": {
+      "job_name": "ジョブ名",
+      "status": "ステータス",
+      "all_statuses": "全ステータス"
+    },
+    "no_error": "—"
+  },
+  "readonly_badge": "読み取り専用",
+  "ms": "ms",
+  "errors": {
+    "load": "ジョブの読み込みに失敗",
+    "update": "ジョブの更新に失敗",
+    "trigger": "ジョブの実行に失敗",
+    "logs": "ログの読み込みに失敗"
+  },
+  "success": {
+    "trigger": "ジョブが正常に実行されました",
+    "update": "ジョブが更新されました"
+  },
+  "refresh": "更新",
+  "sidebar": "ジョブ"
+}

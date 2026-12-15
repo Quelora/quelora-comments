@@ -1,0 +1,57 @@
+{
+  "postStats": {
+    "currentlyComparing": "現在投稿を比較中",
+    "evolutionChartTitle": "インタラクションの推移（時間別）",
+    "header": {
+      "comments": "コメント",
+      "date": "作成日",
+      "likes": "いいね",
+      "select": "選択",
+      "shares": "共有",
+      "title": "ページ/投稿タイトル",
+      "views": "閲覧数"
+    },
+    "maxSelectionReached": "一度に比較できる投稿は最大 5 件までです。",
+    "metric": {
+      "total": "合計"
+    },
+    "noHourlyData": "この投稿には時間別データがありません。",
+    "selectPostPrompt": "以下のテーブルから投稿を選択して、その分析を表示してください",
+    "title": "非集計投稿統計"
+  },
+  "statistics": {
+    "afternoon": "午後 (12-18時)",
+    "city": "都市",
+    "comments": "コメント",
+    "comments_replies": "コメントと返信",
+    "coming_soon": "近日公開",
+    "country": "国",
+    "earlymorning": "早朝 (00-06時)",
+    "evening": "夕方 (18-24時)",
+    "geo_distribution": "地理的分布",
+    "last_updated": "最終更新: {{time}}",
+    "likes": "いいね",
+    "likes_shares": "いいねと共有",
+    "morning": "午前 (06-12時)",
+    "new_visualization": "新しい視覚化",
+    "region": "地域",
+    "replies": "返信",
+    "shares": "共有",
+    "time_breakdown": "時間帯別内訳",
+    "title": "統計",
+    "top_cities": "上位都市",
+    "top_citys": "上位都市",
+    "top_countrys": "上位国",
+    "top_locations": "上位所在地",
+    "top_regions": "上位地域",
+    "total_comments": "コメント総数",
+    "total_likes": "いいね総数",
+    "total_posts": "投稿総数",
+    "total_shares": "共有総数",
+    "total_users": "ユーザー総数",
+    "under_development": "このセクションは開発中です",
+    "realtime_active": "Realtime active"
+  },
+  "title": "ダッシュボード",
+  "welcome": "管理パネルへようこそ"
+}

@@ -1,0 +1,57 @@
+{
+  "case": "admin/client/quick-setup",
+  "request": {
+    "api": "admin",
+    "method": "PATCH",
+    "path": "/client/{{CID}}/quick-setup",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "siteName": "{{CLIENT_DESCRIPTION}}",
+      "siteUrl": "{{CLIENT_SITE_URL}}",
+      "description": "{{CLIENT_DESCRIPTION}}",
+      "language": "en",
+      "config": {
+        "login": {
+          "queloraSession": false,
+          "jwtSecret": "",
+          "loginUrl": "",
+          "logoutUrl": "",
+          "registrationUrl": "",
+          "providers": [],
+          "providerDetails": {}
+        },
+        "entityConfig": {
+          "selector": "article",
+          "entityIdAttribute": "id",
+          "interactionPlacement": {
+            "position": "after",
+            "relativeTo": "",
+            "deterministic": false
+          }
+        },
+        "cors": {
+          "origins": [
+            "{{CLIENT_SITE_URL}}"
+          ]
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "client": {
+        "cid": "<cid>",
+        "description": "Demo",
+        "siteUrl": "https://demo.quelora.local",
+        "config": "<aes-cbc>"
+      }
+    }
+  }
+}

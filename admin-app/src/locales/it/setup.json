@@ -1,0 +1,47 @@
+{
+  "wizard_steps": {
+    "step1": "Il tuo sito",
+    "step2": "Autenticazione",
+    "step3": "Contenuto",
+    "step4": "Inizia"
+  },
+  "basics": {
+    "title": "Raccontaci del tuo sito",
+    "subtitle": "Queste informazioni aiutano a configurare il widget per il tuo pubblico.",
+    "site_name": "Nome del sito",
+    "site_name_help": "es. Il mio portale di notizie",
+    "site_url": "URL del sito",
+    "language": "Lingua predefinita",
+    "err_site_name_required": "Il nome del sito è obbligatorio"
+  },
+  "auth": {
+    "title": "Configurazione autenticazione",
+    "login_url": "URL di login"
+  },
+  "selectors": {
+    "title": "Come è strutturato il tuo contenuto?",
+    "subtitle": "Quelora deve sapere dove trovare e collegare i tuoi articoli.",
+    "mode_deterministic": "Specificherò i selettori",
+    "mode_deterministic_desc": "Fornisci selettori CSS precisi. Consigliato per siti personalizzati.",
+    "selector_label": "Selettore del contenitore articoli",
+    "selector_help": "Selettore CSS che racchiude ogni articolo (es. article, .post-card)",
+    "id_attribute_label": "Attributo ID articolo",
+    "id_attribute_help": "Attributo HTML che identifica univocamente ogni articolo (es. id, data-url, href)",
+    "position_label": "Posizione della barra di interazione",
+    "position_before": "Prima dell'articolo",
+    "position_after": "Dopo l'articolo",
+    "position_inside": "All'interno dell'articolo",
+    "relative_to_label": "Posiziona relativo a",
+    "relative_to_help": "Selettore CSS all'interno dell'articolo dove verrà inserita la barra (es. .entry-footer)",
+    "err_selector_required": "Il selettore dell'articolo è obbligatorio"
+  },
+  "integration": {
+    "title": "Tutto pronto!",
+    "go_dashboard": "Vai alla mia dashboard"
+  },
+  "nav": {
+    "back": "Indietro",
+    "next": "Avanti",
+    "finish": "Completa configurazione"
+  }
+}

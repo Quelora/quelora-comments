@@ -1,0 +1,57 @@
+{
+  "case": "public/gamification/me",
+  "note": "Recorded from the reference cloud with read-only requests (task 7.6): a member with one comment (150 XP, 2 coins, a 1-day streak), the site currency Gambetas, the seven default levels with the first renamed Novicio.",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/gamification/me",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "isGuest": false,
+      "walletBalance": 2,
+      "currency": {
+        "name": "Gambetas",
+        "symbol": "⚽",
+        "singularName": "Gambeta"
+      },
+      "lifetimePoints": 150,
+      "monthlyPoints": 150,
+      "level": {
+        "name": "Novicio",
+        "_id": "<oid:1>",
+        "cid": "<cid>",
+        "order": 0,
+        "__v": 0,
+        "created_at": "<datetime>",
+        "description": "Level 0: Novicio",
+        "minPoints": 0,
+        "perks": {}
+      },
+      "nextLevel": {
+        "name": "Seed",
+        "_id": "<oid:2>",
+        "cid": "<cid>",
+        "order": 1,
+        "__v": 0,
+        "created_at": "<datetime>",
+        "description": "Level 1: Seed",
+        "minPoints": 100000,
+        "perks": {}
+      },
+      "progress": 0,
+      "streak": 1,
+      "streakClaimable": false,
+      "dailyQuests": [],
+      "activeEffects": {}
+    }
+  }
+}

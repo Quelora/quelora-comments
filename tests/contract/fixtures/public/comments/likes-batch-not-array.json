@@ -1,0 +1,27 @@
+{
+  "case": "public/comments/likes-batch-not-array",
+  "note": "Original answers 500 shape C (\"ids.filter is not a function\", public-api §5.9).",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/comments/likes/{{ENTITY}}",
+    "query": {
+      "commentIds": "{\"id\":\"{{COMMENT_ID}}\"}"
+    },
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": {
+        "message": "ids.filter is not a function",
+        "status": 500
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+name: Bug report
+description: Something in the plugin does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Security issues go to security@quelora.org, never here** (see SECURITY.md).
+        Remove personal data and secrets (API keys, connection strings, e-mail addresses) from what you paste.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Quelora Comments version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: wordpress-version
+    attributes:
+      label: WordPress version
+    validations:
+      required: true
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP version and database (MySQL/MariaDB version)
+  - type: input
+    id: theme
+    attributes:
+      label: Theme, and other plugins that may be involved
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Local (self-hosted, the default)
+        - Cloud mode
+        - Not sure
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device (for widget or admin screen issues)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors and logs
+      description: Browser console errors, PHP errors from debug.log, or the failing request's response.
+      render: text

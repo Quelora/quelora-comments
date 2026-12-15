@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/edit-not-owner",
+  "request": {
+    "api": "public",
+    "method": "PATCH",
+    "path": "/comments/{{ENTITY}}/comment/{{COMMENT_ID}}/edit",
+    "query": null,
+    "auth": "user2",
+    "body": {
+      "text": "Contract fixture comment (edited by someone else)"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Comment not found or not authorized"
+    }
+  }
+}

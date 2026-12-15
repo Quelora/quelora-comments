@@ -1,0 +1,36 @@
+{
+  "case": "admin/stats/get",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/stats/get",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "totalUsers": 3,
+      "totalPosts": 4,
+      "totalComments": 6,
+      "totalLikes": 2,
+      "totalShares": 1,
+      "statsByHour": [],
+      "dateRange": {
+        "from": "<datetime>",
+        "to": "<datetime>"
+      },
+      "cids": [
+        "<cid>"
+      ]
+    }
+  }
+}

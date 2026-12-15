@@ -1,0 +1,22 @@
+{
+  "case": "admin/client/post-not-found",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/post/{{CID}}/{{UNKNOWN_ID}}/",
+    "query": null,
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "Post not found and insufficient metadata to create it"
+    }
+  }
+}

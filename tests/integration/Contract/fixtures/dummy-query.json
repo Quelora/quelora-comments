@@ -1,0 +1,19 @@
+{
+  "case": "harness/dummy-query",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/contract-test/echo-query",
+    "query": { "flag": true, "off": false, "ids": ["a", "b"], "page": 2, "none": null, "text": "x" },
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": { "content-type": "application/json; charset=utf-8" },
+    "envelope": "plain",
+    "body": {
+      "query": { "flag": "true", "off": "false", "ids": "a,b", "page": "2", "none": "null", "text": "x" }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "case": "admin/client/users",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/users",
+    "query": {
+      "cid": "{{CID}}",
+      "page": 1,
+      "limit": 10,
+      "sort": "created_at",
+      "order": "desc"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": {
+        "users": [
+          {
+            "_id": "<oid:1>",
+            "cid": "<cid>",
+            "name": "user",
+            "bookmarksCount": 0,
+            "commentsCount": 1,
+            "followersCount": 0,
+            "followingCount": 0,
+            "likesCount": 1,
+            "sharesCount": 0,
+            "isBanned": false,
+            "settings": {
+              "notifications": {
+                "web": true,
+                "email": true,
+                "push": true,
+                "newFollowers": true,
+                "postLikes": true,
+                "comments": true,
+                "newPost": true
+              },
+              "interface": {
+                "defaultLanguage": "es",
+                "defaultTheme": "system"
+              },
+              "privacy": {
+                "_id": "<oid:2>",
+                "followerApproval": true,
+                "showActivity": "everyone"
+              },
+              "session": {
+                "_id": "<oid:3>",
+                "rememberSession": true
+              }
+            },
+            "location": null,
+            "geohash": null,
+            "pushSubscriptions": [],
+            "lastActivityViewed": "<datetime>",
+            "created_at": "<datetime>",
+            "updated_at": "<datetime>"
+          },
+          {
+            "_id": "<oid:4>",
+            "cid": "<cid>",
+            "name": "fixturetwo",
+            "bookmarksCount": 0,
+            "commentsCount": 2,
+            "followersCount": 1,
+            "followingCount": 0,
+            "likesCount": 1,
+            "sharesCount": 0,
+            "isBanned": false,
+            "settings": {
+              "notifications": {
+                "web": true,
+                "email": true,
+                "push": true,
+                "newFollowers": true,
+                "postLikes": true,
+                "comments": true,
+                "newPost": true
+              },
+              "interface": {
+                "defaultLanguage": "es",
+                "defaultTheme": "system"
+              },
+              "privacy": {
+                "_id": "<oid:5>",
+                "followerApproval": true,
+                "showActivity": "everyone"
+              },
+              "session": {
+                "_id": "<oid:6>",
+                "rememberSession": true
+              }
+            },
+            "email": "<fixture-email-2>",
+            "geohash": null,
+            "pushSubscriptions": [],
+            "lastActivityViewed": "<datetime>",
+            "created_at": "<datetime>",
+            "updated_at": "<datetime>",
+            "given_name": "Fixture",
+            "family_name": "Second",
+            "locale": "en",
+            "author": "<hex:1>"
+          },
+          {
+            "_id": "<oid:7>",
+            "cid": "<cid>",
+            "name": "fixtureone",
+            "bookmarksCount": 1,
+            "commentsCount": 4,
+            "followersCount": 0,
+            "followingCount": 0,
+            "likesCount": 2,
+            "sharesCount": 1,
+            "isBanned": false,
+            "settings": {
+              "notifications": {
+                "web": true,
+                "email": false,
+                "push": true,
+                "newFollowers": true,
+                "postLikes": true,
+                "comments": true,
+                "newPost": true
+              },
+              "interface": {
+                "defaultLanguage": "es",
+                "defaultTheme": "system"
+              },
+              "privacy": {
+                "_id": "<oid:8>",
+                "followerApproval": true,
+                "showActivity": "everyone"
+              },
+              "session": {
+                "_id": "<oid:9>",
+                "rememberSession": true
+              }
+            },
+            "email": "<fixture-email>",
+            "geohash": null,
+            "pushSubscriptions": [],
+            "lastActivityViewed": "<datetime>",
+            "created_at": "<datetime>",
+            "updated_at": "<datetime>",
+            "given_name": "Fixture",
+            "family_name": "Renamed",
+            "locale": "en",
+            "author": "<hex:2>"
+          }
+        ],
+        "pagination": {
+          "totalItems": 3,
+          "totalPages": 1,
+          "currentPage": 1,
+          "itemsPerPage": 10,
+          "hasNext": false,
+          "hasPrevious": false
+        }
+      }
+    }
+  }
+}

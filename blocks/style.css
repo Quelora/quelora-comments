@@ -1,0 +1,58 @@
+/*
+ * The plugin's WordPress blocks (specs/blocks.md §4): Recent comments, Most commented posts and Top commenters.
+ * Logical properties only, so right-to-left languages need no stylesheet of their own. Colours, sizes and spacing
+ * are the theme's and the block's own settings.
+ *
+ * SPDX-License-Identifier: MIT
+ */
+.quelora-block__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.quelora-block__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75em;
+	margin-block: 0 1em;
+}
+
+.quelora-block__item:last-child {
+	margin-block-end: 0;
+}
+
+.quelora-block__avatar {
+	flex: none;
+	border-radius: 50%;
+	inline-size: 32px;
+	block-size: 32px;
+	object-fit: cover;
+}
+
+.quelora-block__body {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.quelora-block__meta,
+.quelora-block__excerpt,
+.quelora-block__empty,
+.quelora-block__notice {
+	margin: 0;
+}
+
+.quelora-block__excerpt {
+	margin-block-start: 0.25em;
+}
+
+.quelora-block__author {
+	font-weight: 600;
+}
+
+.quelora-block__date,
+.quelora-block__count {
+	font-size: 0.875em;
+	opacity: 0.75;
+	white-space: nowrap;
+}

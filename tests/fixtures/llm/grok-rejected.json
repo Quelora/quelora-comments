@@ -1,0 +1,22 @@
+{
+  "id": "synthetic-grok-0002",
+  "object": "chat.completion",
+  "created": 1796688000,
+  "model": "grok-4.20-0309-non-reasoning",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"verdict\":\"Comment Rejected\",\"reason\":\"El comentario contiene spam.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 236,
+    "completion_tokens": 16,
+    "total_tokens": 252
+  }
+}

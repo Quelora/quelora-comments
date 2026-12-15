@@ -1,0 +1,225 @@
+name: CI
+
+# Every pull request and every push to main, and by hand. Needs no secrets. In a private copy of the repository the
+# jobs run only when started by hand (`if:` below), so the automatic triggers spend no private Actions minutes.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COMPOSER_NO_INTERACTION: 1
+
+jobs:
+  lint:
+    name: Lint (PHPCS, ESLint)
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-progress
+      - name: PHPCS
+        run: composer lint
+      - name: PHPCS rejects unprepared SQL
+        run: composer lint:guard
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: ESLint
+        run: npm run lint:js
+
+  js:
+    name: JavaScript (build, budget, notices, tests)
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Committed build matches the sources
+        run: npm run build:check
+      - name: Bundle budget
+        run: npm run build:budget
+      - name: THIRD-PARTY-NOTICES is up to date
+        run: npm run notices:check
+      - name: Licenses of the shipped files
+        run: npm run licenses:check
+      - name: Translations complete in the 12 languages
+        run: npm run i18n:check
+      - name: Contract normalizer tests
+        run: npm run test:js:contract
+      - name: Front-end script tests
+        run: npm run test:js:frontend
+      - name: Admin app tests
+        run: npm run test:js:admin
+
+  phpstan:
+    name: PHPStan
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-progress
+      - run: composer analyse
+
+  unit:
+    name: Unit (PHP ${{ matrix.php }})
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-progress
+      - run: composer test:unit
+
+  integration:
+    name: Integration (PHP ${{ matrix.php }}, WP ${{ matrix.wp }}, ${{ matrix.db }})
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Minimum supported versions (WordPress 6.6 by decision D62).
+          - { php: '8.0', wp: '6.6', db: 'mysql:5.7' }
+          - { php: '8.0', wp: '6.6', db: 'mariadb:10.3' }
+          # Current versions.
+          - { php: '8.5', wp: 'latest', db: 'mysql:8.0' }
+          - { php: '8.6', wp: 'latest', db: 'mysql:8.4' }
+    services:
+      database:
+        image: ${{ matrix.db }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      WP_CORE_DIR: /tmp/wordpress
+      WP_DB_HOST: 127.0.0.1:3306
+      WP_DB_USER: root
+      WP_DB_PASSWORD: root
+      WP_DB_NAME: wordpress_test
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-progress
+      - name: Pin the WordPress test suite to WordPress ${{ matrix.wp }}
+        if: matrix.wp != 'latest'
+        run: composer update wp-phpunit/wp-phpunit --with "wp-phpunit/wp-phpunit:${{ matrix.wp }}.*" --no-progress
+      - name: Download the matching WordPress core
+        run: |
+          version=$(composer show wp-phpunit/wp-phpunit --format=json | jq -r '.versions[0]')
+          echo "WordPress ${version}"
+          mkdir -p "$WP_CORE_DIR"
+          curl -fsSL "https://wordpress.org/wordpress-${version}.tar.gz" | tar -xz --strip-components=1 -C "$WP_CORE_DIR"
+      - run: composer test:integration
+      - run: composer test:integration:multisite
+
+  wp-env:
+    name: wp-env (PHP 8.0, latest WordPress)
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-progress
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Start the development environment
+        run: npm run env:start
+      - run: npx wp-env run cli wp plugin list
+      - name: Start the tests environment
+        run: npm run env:tests:start
+      - name: The gettext template is up to date
+        run: npm run i18n:check:pot
+      - run: npm run test:php:unit
+      - run: npm run test:php:integration
+      - run: npm run test:php:integration:multisite
+      - if: always()
+        run: npm run env:stop && npm run env:tests:stop
+
+  e2e:
+    name: End to end (Chromium, latest WordPress and WordPress 6.6)
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-progress
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Latest WordPress (tests site)
+        run: npm run test:e2e
+      - name: WordPress 6.6 (temporary site, stopped by the script)
+        if: success() || failure()
+        run: npm run test:e2e:min
+      - if: always()
+        run: npm run env:tests:stop

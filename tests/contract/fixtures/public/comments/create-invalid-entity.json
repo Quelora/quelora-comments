@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/create-invalid-entity",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/not-an-entity/comment",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "text": "Contract fixture comment"
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Invalid entity or comment ID."
+    }
+  }
+}

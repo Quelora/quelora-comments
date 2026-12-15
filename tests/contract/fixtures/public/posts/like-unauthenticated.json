@@ -1,0 +1,21 @@
+{
+  "case": "public/posts/like-unauthenticated",
+  "request": {
+    "api": "public",
+    "method": "PUT",
+    "path": "/posts/{{ENTITY}}/like",
+    "query": null,
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Authorization token missing or malformed."
+    }
+  }
+}

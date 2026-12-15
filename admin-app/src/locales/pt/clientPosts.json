@@ -1,0 +1,23 @@
+{
+  "actions": "Ações",
+  "cancel": "Cancelar",
+  "category": "Categoria",
+  "confirmMoveToTrashText": "Tem certeza de que deseja mover esta publicação para o lixo?",
+  "confirmMoveToTrashTitle": "Mover para o Lixo?",
+  "date": "Data",
+  "moveToTrash": "Mover para o Lixo",
+  "moveToTrashErrorText": "Não foi possível mover a publicação para o lixo",
+  "movedToTrashSuccessText": "A publicação foi movida para o lixo",
+  "noTitle": "Sem título",
+  "private": "Privado",
+  "public": "Público",
+  "retry": "Tentar novamente",
+  "search": "Pesquisar...",
+  "sortAsc": "Ordem ascendente",
+  "sortBy": "Ordenar por",
+  "sortDesc": "Ordem descendente",
+  "title": "Publicações do Cliente",
+  "visibility": "Visibilidade",
+  "view": "View",
+  "edit": "Edit"
+}

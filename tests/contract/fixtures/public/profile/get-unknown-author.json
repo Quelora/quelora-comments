@@ -1,0 +1,23 @@
+{
+  "case": "public/profile/get-unknown-author",
+  "note": "Original answers 500 (getProfile throws); public-api §6 allows 404 for the port.",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/profile/f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0/get",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "status": "error",
+      "message": "Internal server error."
+    }
+  }
+}

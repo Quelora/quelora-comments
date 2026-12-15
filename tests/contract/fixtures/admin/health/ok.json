@@ -1,0 +1,23 @@
+{
+  "case": "admin/health/ok",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/health",
+    "query": null,
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "uptime": "<number>",
+      "message": "OK",
+      "timestamp": "<number>"
+    }
+  }
+}

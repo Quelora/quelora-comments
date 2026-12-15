@@ -1,0 +1,148 @@
+{
+  "tab": "Nutzung",
+  "title": "Nutzung und Kapazität",
+  "lead": "Alles, was das Plugin tut, läuft auf dieser Website. Wenn die Community wächst, verlangen ihre Kommentare mehr vom Server: Diese Seite zeigt diese Last Tag für Tag und warnt, bevor das Hosting nicht mehr ausreicht.",
+  "order": "Ist es so weit, gehen Sie in dieser Reihenfolge vor: ein persistenter Objekt-Cache, dann ein echter Cron statt WP-Cron, dann weniger optionale Arbeit. Quelora Cloud kommt zuletzt, für eine Website, die ihrem Hosting entwachsen ist; es schaltet nichts frei, was das Plugin zurückhält.",
+  "sampling": "Eine von {{rate}} Anfragen wird gemessen und zählt für {{rate}}, daher sind die Anfragezahlen Schätzungen. Messwerte werden {{days}} Tage aufbewahrt und enthalten weder IP-Adressen noch Mitglieder.",
+  "sampling_off": "Die Stichprobenmessung der Anfragen ist auf dieser Website deaktiviert. Externe Aufrufe und die Job-Warteschlange werden weiterhin gemessen.",
+  "cloud_note": "Quelora Cloud liefert die Kommentare dieser Website aus und trägt ihre Last. Die folgenden Werte zeigen, was hier noch läuft: die Anfragen der Verwaltung, die Job-Warteschlange, die mit der Cloud synchronisiert, WP-Cron und die externen Aufrufe, die die Website noch ausführt.",
+  "empty": "Noch nichts gemessen. Die Diagramme füllen sich, sobald die Website Kommentare ausliefert.",
+  "error": "Die Nutzung konnte nicht geladen werden.",
+  "refresh": "Aktualisieren",
+  "welcome": "Wenn die Community wächst, verlangen ihre Kommentare mehr von diesem Server. Der Tab „Nutzung“ zeigt diese Last im Zeitverlauf und was zu tun ist, bevor das Hosting nicht mehr ausreicht.",
+  "welcome_link": "Nutzung anzeigen",
+  "cloud_tab": "Wechseln Sie, wenn die Website ihrem Hosting entwachsen ist, nicht um Funktionen freizuschalten: Alles, was das Plugin tut, funktioniert hier. Der Tab „Nutzung“ zeigt, was die Kommentare diesen Server kosten und was zuerst zu versuchen ist.",
+  "cloud_tab_link": "Nutzung anzeigen",
+  "advice": {
+    "title": "Was zu tun ist, in dieser Reihenfolge",
+    "no_services": "keine",
+    "status": {
+      "good": "Erledigt",
+      "info": "Noch nicht nötig",
+      "recommended": "Empfohlen",
+      "critical": "Dringend"
+    },
+    "object_cache": {
+      "title": "1. Persistenter Objekt-Cache",
+      "good": "Ein persistenter Objekt-Cache ist in Gebrauch: Thread-Seiten, Profile und Statistiken werden zwischen Anfragen zwischengespeichert.",
+      "info": "Etwa {{requests}} Anfragen pro Tag, im Durchschnitt in {{ms}} ms. Ein persistenter Objekt-Cache ist der erste Schritt, wenn der Traffic wächst.",
+      "recommended": "Etwa {{requests}} Anfragen pro Tag, im Durchschnitt in {{ms}} ms, und jede liest die Datenbank erneut.",
+      "action": "Bitten Sie den Hoster um Redis oder Memcached und installieren Sie das zugehörige Object-Cache-Drop-in (zum Beispiel das Plugin Redis Object Cache). Mit APCu auf einem einzelnen Server funktioniert auch ein APCu-Drop-in."
+    },
+    "real_cron": {
+      "title": "2. Echter Cron statt WP-Cron",
+      "good": "Ein Server-Cron führt WP-Cron aus, und die Job-Warteschlange ist pünktlich.",
+      "info": "WP-Cron startet mit Besuchen, was vorerst ausreicht.",
+      "recommended": "Die Job-Warteschlange lief bis zu {{minutes}} Minuten verspätet, mit bis zu {{jobs}} wartenden Jobs. WP-Cron läuft nur, wenn jemand die Website besucht, innerhalb von dessen Anfrage.",
+      "critical": "WP-Cron ist deaktiviert und wird von nichts ausgeführt: Die Job-Warteschlange wartet seit {{minutes}} Minuten, daher werden E-Mails nicht versendet und andere Jobs nicht ausgeführt.",
+      "action": "Setzen Sie DISABLE_WP_CRON in wp-config.php auf true und lassen Sie den Cron des Servers jede Minute wp-cron.php aufrufen (oder \"wp cron event run --due-now\" ausführen)."
+    },
+    "optional_work": {
+      "title": "3. Seltener optionale Arbeit",
+      "good": "Externe Aufrufe bleiben gering: etwa {{calls}} pro Tag.",
+      "recommended": "Etwa {{calls}} Aufrufe pro Tag an externe Dienste, die meisten an: {{services}}.",
+      "action": "Deaktivieren oder begrenzen Sie unter Einstellungen die optionalen Dienste, auf die die Website verzichten kann (automatische Übersetzung, Toxizitätsbewertung oder KI-Moderation, GIF-Suche, Gamification): Jeder ihrer Aufrufe wartet innerhalb der Anfrage eines Besuchers oder eines Jobs."
+    },
+    "cloud": {
+      "title": "4. Quelora Cloud",
+      "good": "Quelora Cloud liefert die Kommentare dieser Website über die eigene Infrastruktur aus.",
+      "info": "Nicht nötig: Dieses Hosting liefert die Kommentare gut aus, oder die obigen Schritte haben Vorrang.",
+      "recommended": "Mit Objekt-Cache und echtem Cron erreicht die Website immer noch etwa {{requests}} Anfragen pro Tag, {{ms}} ms pro Anfrage oder {{share}} % des Speicherlimits.",
+      "action": "Reduzieren Sie zuerst die optionale Arbeit. Reicht das nicht, braucht die Website einen größeren Server oder Quelora Cloud, das die Kommentare über die eigene Infrastruktur ausliefert, während die Moderation hier bleibt."
+    }
+  },
+  "facts": {
+    "title": "Dieses Hosting",
+    "object_cache": "Persistenter Objekt-Cache",
+    "apcu": "APCu",
+    "cron": "WP-Cron",
+    "queue": "Job-Warteschlange",
+    "memory": "Speicherlimit der Widget-Anfragen",
+    "present": "In Gebrauch",
+    "absent": "Keiner",
+    "available": "Verfügbar",
+    "unavailable": "Nicht verfügbar",
+    "cron_server": "Vom Cron des Servers ausgeführt",
+    "cron_visits": "Durch Besuche gestartet",
+    "cron_stopped": "Deaktiviert und nicht pünktlich ausgeführt",
+    "queue_value": "{{due}} jetzt fällig, der älteste wartet seit {{minutes}} Min.",
+    "memory_value": "{{limit}} MB; aufwendigste Anfrage dieser Woche {{peak}} MB ({{share}} %)",
+    "memory_unlimited": "Kein Limit; aufwendigste Anfrage dieser Woche {{peak}} MB",
+    "audio": "Audioaufnahmen",
+    "audio_value": "{{count}} gespeichert, {{size}} MB"
+  },
+  "charts": {
+    "trend": "Verlauf",
+    "requests": "Anfragen an das Plugin pro Tag (geschätzt)",
+    "reads": "Lesezugriffe",
+    "writes": "Schreibzugriffe",
+    "time": "Zeit und Abfragen pro Anfrage",
+    "time_ms": "Durchschnittliche Zeit (ms)",
+    "queries": "Abfragen",
+    "memory": "Spitzenspeicher einer Anfrage",
+    "memory_mb": "Spitze (MB)",
+    "limit": "Limit {{limit}} MB",
+    "jobs": "Job-Warteschlange und WP-Cron",
+    "backlog": "Wartende Jobs",
+    "late": "Minuten Verspätung",
+    "calls": "Aufrufe an externe Dienste pro Tag"
+  },
+  "families": {
+    "title": "Anfragen nach Art, letzte 7 Tage",
+    "none": "In den letzten 7 Tagen wurden keine Anfragen gemessen.",
+    "family": "Art",
+    "reads": "Lesezugriffe",
+    "writes": "Schreibzugriffe",
+    "time": "Durchschnitt ms",
+    "queries": "Abfragen",
+    "memory": "Spitze MB"
+  },
+  "family": {
+    "config": "Widget-Einrichtung",
+    "threads": "Threads und Antworten",
+    "stats": "Beitragszähler",
+    "comments": "Kommentare",
+    "reactions": "Gefällt mir, Teilen und Lesezeichen",
+    "notifications": "Benachrichtigungsabfragen",
+    "profiles": "Profile und Folgen",
+    "services": "GIFs, Übersetzung und Audio",
+    "gamification": "Gamification",
+    "admin": "Verwaltung",
+    "other": "Sonstiges"
+  },
+  "service": {
+    "translation": "Übersetzung",
+    "language": "Spracherkennung",
+    "giphy": "GIF-Suche",
+    "captcha": "Captcha",
+    "moderation": "Moderation",
+    "email": "E-Mails",
+    "push": "Push-Benachrichtigungen"
+  },
+  "readers": {
+    "title": "Top-Leser",
+    "lead": "Die Adressen, die ohne Anmeldung die meisten Kommentarlisten lesen. Lesezählungen werden {{hours}} Stunden aufbewahrt; längere Zeiträume brauchen eine längere Aufbewahrung.",
+    "rounded": "Mit einem Objekt-Cache oder APCu werden Zählungen pro Minute auf Zehner abgerundet, und Adressen unter zehn Lesevorgängen pro Minute erscheinen nicht.",
+    "sampled": "Ohne Objekt-Cache oder APCu wird bei einer Adresse weit unter den Leselimits nur jeder zehnte Lesevorgang gezählt; ihre Zahl ist daher eine Schätzung.",
+    "window": "Zeitraum",
+    "windows": {
+      "hour": "Letzte Stunde",
+      "day": "Letzter Tag",
+      "week": "Letzte Woche"
+    },
+    "none": "In diesem Zeitraum wurden keine anonymen Lesevorgänge gezählt.",
+    "address": "Adresse",
+    "reads": "Lesevorgänge",
+    "last_seen": "Zuletzt gelesen",
+    "action": "Aktion",
+    "block": "Sperren",
+    "block_label": "{{address}} sperren",
+    "blocked": "Gesperrt",
+    "confirm_title": "{{address}} sperren?",
+    "confirm_text": "Ihre anonymen Kommentar-Lesevorgänge werden ab jetzt abgelehnt, bis die Adresse unter Einstellungen → Zugriffsschutz entfernt wird.",
+    "note": "Gesperrt über Nutzung → Top-Leser",
+    "blocked_notice": "{{address}} steht auf der Sperrliste. Einstellungen → Zugriffsschutz zeigt sie und kann sie entfernen.",
+    "error": "Die Top-Leser konnten nicht geladen werden.",
+    "block_error": "Die Adresse konnte nicht gesperrt werden."
+  }
+}

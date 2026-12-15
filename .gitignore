@@ -1,0 +1,37 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Local environment overrides
+/.wp-env.override.json
+/.wp-env.tests.override.json
+/.wp-env.latest.override.json
+.phpunit.result.cache
+.phpcs.cache
+.phpunit.cache/
+
+# Contract fixtures: unnormalized responses kept only for local debugging
+/tests/contract/fixtures/.raw/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# End-to-end suite and performance measurement output (tests/e2e, tests/perf)
+/tests/e2e/.results/
+/tests/e2e/.results-*/
+/tests/perf/.results/
+/playwright-report/
+
+# Temporary gettext template of npm run i18n:check:pot
+/tests/.i18n/
+# Copies of the export round trip's package (tests/integration/Cloud/Export/ExportRoundTripTest.php)
+/tests/.export/
+
+# Temporary release copy of npm run plugin-check
+/tests/.plugin-check/
+
+# Release zips of npm run release (tools/build-release.sh)
+/dist/

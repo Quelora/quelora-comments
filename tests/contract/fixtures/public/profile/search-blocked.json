@@ -1,0 +1,33 @@
+{
+  "case": "public/profile/search-blocked",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/profile/{{AUTHOR}}/search",
+    "query": {
+      "type": "blocked"
+    },
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "status": "ok",
+      "result": [
+        {
+          "_id": "<oid:1>",
+          "name": "fixturetwo",
+          "given_name": "Fixture",
+          "family_name": "Second",
+          "author": "<hex:1>"
+        }
+      ],
+      "has_more": false
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "case": "public/posts/thread-user",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/{{ENTITY}}/thread",
+    "query": {
+      "sort": "newest"
+    },
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "entity": "<oid:5>",
+      "likes": 0,
+      "shares": 0,
+      "comments": {
+        "total": 5,
+        "hasMore": false,
+        "list": [
+          {
+            "likes": 0,
+            "_id": "<oid:2>",
+            "profile": {
+              "_id": "<oid:3>",
+              "name": "fixturetwo",
+              "given_name": "Fixture",
+              "family_name": "Second",
+              "locale": "en",
+              "commentsCount": 2,
+              "followersCount": 0,
+              "followingCount": 0,
+              "created_at": "<datetime>",
+              "author": "<hex:1>",
+              "visibility": "public",
+              "isFollowing": false,
+              "avatarFrameUrl": null,
+              "avatarFrameType": null,
+              "levelName": null,
+              "online": false,
+              "lastSeen": null
+            },
+            "author": "<hex:1>",
+            "text": "Contract fixture comment from the second user",
+            "language": "es",
+            "timestamp": "<volatile>",
+            "authorLiked": false,
+            "repliesCount": 0,
+            "isEdited": false,
+            "root": "<oid:2>",
+            "visible": true,
+            "hasAudio": false,
+            "rankingScore": 0
+          },
+          {
+            "likes": 1,
+            "_id": "<oid:1>",
+            "profile": {
+              "_id": "<oid:4>",
+              "name": "fixtureone",
+              "given_name": "Fixture",
+              "family_name": "User",
+              "locale": "en",
+              "commentsCount": 4,
+              "followersCount": 0,
+              "followingCount": 0,
+              "created_at": "<datetime>",
+              "author": "<hex:2>",
+              "visibility": "public",
+              "isFollowing": false,
+              "avatarFrameUrl": null,
+              "avatarFrameType": null,
+              "levelName": null,
+              "online": false,
+              "lastSeen": null
+            },
+            "author": "<hex:2>",
+            "text": "Contract fixture comment (edited)",
+            "language": "es",
+            "timestamp": "<volatile>",
+            "authorLiked": false,
+            "repliesCount": 2,
+            "isEdited": true,
+            "root": "<oid:1>",
+            "visible": true,
+            "hasAudio": false,
+            "rankingScore": 0
+          }
+        ],
+        "lastCommentId": "<oid:1>"
+      }
+    }
+  }
+}

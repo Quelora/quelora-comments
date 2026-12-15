@@ -1,0 +1,15 @@
+{
+  "actions": "الإجراءات",
+  "cancel": "إلغاء",
+  "category": "الفئة",
+  "confirmRestoreText": "هل أنت متأكد أنك تريد استعادة هذا العنصر؟",
+  "confirmRestoreTitle": "تأكيد الاستعادة",
+  "deletedDate": "تاريخ الحذف",
+  "description": "الوصف",
+  "noDescription": "بدون وصف",
+  "restore": "استعادة",
+  "restoreErrorText": "حدث خطأ أثناء استعادة العنصر.",
+  "restoreSuccessText": "تمت استعادة العنصر بنجاح.",
+  "retry": "إعادة المحاولة",
+  "title": "سلة المحذوفات"
+}

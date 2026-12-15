@@ -1,0 +1,47 @@
+{
+  "case": "admin/client/posts-trash-empty",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/posts",
+    "query": {
+      "cid": "{{CID}}",
+      "page": 1,
+      "limit": 10,
+      "deleted": "true",
+      "sort": "deleted_at",
+      "order": "desc"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": {
+        "posts": [],
+        "pagination": {
+          "totalItems": 0,
+          "totalPages": 0,
+          "currentPage": 1,
+          "itemsPerPage": 10,
+          "hasNext": false,
+          "hasPrevious": false,
+          "filters": {
+            "cid": "<cid>",
+            "page": "1",
+            "limit": "10",
+            "deleted": "true",
+            "sort": "deleted_at",
+            "order": "desc"
+          }
+        }
+      }
+    }
+  }
+}

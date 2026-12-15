@@ -1,0 +1,24 @@
+{
+  "case": "public/profile/search-unknown-author",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/profile/f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0/search",
+    "query": {
+      "type": "comments"
+    },
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "status": "error",
+      "message": "Profile not found"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "case": "public/posts/stats-invalid-json",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/stats",
+    "query": {
+      "entities": "not-json"
+    },
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Invalid format."
+    }
+  }
+}

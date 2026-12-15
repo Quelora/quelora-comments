@@ -1,0 +1,225 @@
+{
+  "case": "admin/jobs/update",
+  "request": {
+    "api": "admin",
+    "method": "PATCH",
+    "path": "/jobs/reputation",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "enabled": true
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": true,
+      "job": {
+        "key": "reputation",
+        "$__parent": {
+          "jobsConfig": {
+            "reputation": {
+              "enabled": true,
+              "cronExpression": "*/30 * * * * *"
+            },
+            "suggestion": {
+              "enabled": true,
+              "cronExpression": "0 2 * * *"
+            },
+            "activity": {
+              "enabled": true,
+              "cronExpression": "*/10 * * * * *"
+            },
+            "gravity-decay": {
+              "enabled": true,
+              "cronExpression": "*/30 * * * *"
+            }
+          },
+          "enterpriseModules": [],
+          "communityPlugins": [],
+          "_id": "<oid:1>",
+          "users": [
+            "<oid:2>"
+          ],
+          "cid": "<cid>",
+          "description": "Demo",
+          "apiUrl": "https://api.quelora.local",
+          "config": {
+            "login": {
+              "providers": [
+                "Quelora"
+              ],
+              "providerDetails": {
+                "Facebook": {
+                  "clientId": "",
+                  "clientSecret": ""
+                },
+                "X": {
+                  "clientId": "",
+                  "clientSecret": ""
+                },
+                "Apple": {
+                  "clientId": "",
+                  "clientSecret": ""
+                },
+                "Quelora": {
+                  "clientId": "",
+                  "clientSecret": "",
+                  "enabled": false
+                }
+              },
+              "jwtSecretCipher": "<aes-cbc>"
+            },
+            "moderation": {
+              "enabled": true,
+              "provider": "OpenAI",
+              "configJson": {
+                "model": "gpt-3.5-turbo",
+                "temperature": 0.7,
+                "max_tokens": 3000,
+                "max_retries": 3,
+                "timeout": 60000
+              },
+              "prompt": "Analyze the following comment: \"{text}.\" Determine if it meets our community guidelines. Respond with \"Comment Rejected\" if the comment contains offensive language, discrimination, spam, or inappropriate content. Otherwise, respond with \"Comment Approved.\" "
+            },
+            "toxicity": {
+              "enabled": true,
+              "provider": "Perspective",
+              "configJson": {
+                "languages": [
+                  "es",
+                  "en"
+                ]
+              },
+              "threshold": 0.9
+            },
+            "translation": {
+              "enabled": true,
+              "provider": "Google Translate",
+              "configJson": ""
+            },
+            "geolocation": {
+              "enabled": true,
+              "provider": "ipapi",
+              "apiKey": "",
+              "frontend": {
+                "provider": "ipapi"
+              },
+              "backend": {
+                "provider": "maxmind",
+                "dbPath": "/data/geoip/GeoLite2-City.mmdb",
+                "enableCron": true,
+                "apiKey": ""
+              }
+            },
+            "language": {
+              "enabled": true,
+              "provider": "Detect Language API"
+            },
+            "cors": {
+              "enabled": true,
+              "allowedOrigins": [
+                "https://demo.quelora.local",
+                "https://demo2.quelora.local",
+                "https://wp.quelora.local",
+                "https://wp-dev.quelora.local"
+              ]
+            },
+            "captcha": {
+              "enabled": false,
+              "provider": "turnstile"
+            },
+            "authWidget": {
+              "enabled": true,
+              "selector": "#my-nav-actions",
+              "position": "inside"
+            },
+            "entityConfig": {
+              "selector": ".news-card",
+              "entityIdAttribute": "data-entity",
+              "interactionPlacement": {
+                "position": "after",
+                "relativeTo": ".news-meta"
+              }
+            }
+          },
+          "postConfig": {
+            "interaction": {
+              "allow_comments": true,
+              "allow_likes": true,
+              "allow_shares": true,
+              "allow_replies": true,
+              "allow_bookmarks": true,
+              "allow_quotes": true
+            },
+            "moderation": {
+              "enable_toxicity_filter": true,
+              "enable_content_moderation": false,
+              "moderation_prompt": "",
+              "banned_words": []
+            },
+            "limits": {
+              "post_text": 1000,
+              "comment_text": 200,
+              "reply_text": 200
+            },
+            "editing": {
+              "allow_edits": true,
+              "allow_delete": true,
+              "edit_time_limit": 300
+            },
+            "audio": {
+              "enable_mic_transcription": true,
+              "save_comment_audio": true,
+              "max_recording_seconds": 60,
+              "bitrate": 16000
+            }
+          },
+          "email": {
+            "smtp_host": "postfix",
+            "smtp_port": "25",
+            "smtp_user": "noreply@example.com",
+            "requires_auth": false,
+            "smtp_passCipher": ""
+          },
+          "createdAt": "<datetime>",
+          "updatedAt": "<datetime>",
+          "__v": 1,
+          "siteUrl": "https://demo.quelora.local"
+        },
+        "$basePath": "jobsConfig.reputation",
+        "$__": {
+          "activePaths": {
+            "paths": {},
+            "states": {
+              "default": {}
+            }
+          },
+          "op": null,
+          "validating": null,
+          "cachedRequired": {},
+          "backup": {
+            "activePaths": {
+              "modify": {},
+              "default": {
+                "enabled": true,
+                "cronExpression": true
+              }
+            },
+            "validationError": null
+          }
+        },
+        "$isNew": false,
+        "_doc": {
+          "enabled": true,
+          "cronExpression": "*/30 * * * * *",
+          "options": {}
+        }
+      }
+    }
+  }
+}

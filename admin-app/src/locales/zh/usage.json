@@ -1,0 +1,148 @@
+{
+  "tab": "用量",
+  "title": "用量与容量",
+  "lead": "插件的所有功能都在此网站上运行。随着社区壮大，评论对服务器的要求也越来越高：此页面按天显示这一开销，并在主机不堪重负之前发出提醒。",
+  "order": "届时请按以下顺序处理：先使用持久化对象缓存，再用真正的 cron 替代 WP-Cron，然后减少可选工作。Quelora Cloud 放在最后，适用于已超出主机承载能力的网站；它不会解锁任何插件保留的功能。",
+  "sampling": "每 {{rate}} 个请求中测量 1 个，并按 {{rate}} 个计算，因此请求数为估算值。测量数据保留 {{days}} 天，不包含 IP 地址，也不包含任何成员信息。",
+  "sampling_off": "此网站已关闭请求采样。外部调用和任务队列仍会被测量。",
+  "cloud_note": "Quelora Cloud 为此网站提供评论服务并承担其负载。以下数据是仍在此处运行的部分：管理后台的请求、与云端同步的任务队列、WP-Cron，以及网站仍会发起的外部调用。",
+  "empty": "尚无测量数据。随着网站提供评论服务，图表会逐渐填充。",
+  "error": "无法加载用量。",
+  "refresh": "刷新",
+  "welcome": "随着社区壮大，评论对此服务器的要求也越来越高。“用量”选项卡显示这一开销随时间的变化，以及在主机不堪重负之前应采取的措施。",
+  "welcome_link": "查看用量",
+  "cloud_tab": "应在网站超出主机承载能力时迁移，而不是为了解锁功能：插件的所有功能都可在此运行。“用量”选项卡显示评论给此服务器带来的开销，以及应首先尝试的措施。",
+  "cloud_tab_link": "查看用量",
+  "advice": {
+    "title": "处理顺序",
+    "no_services": "无",
+    "status": {
+      "good": "已完成",
+      "info": "暂不需要",
+      "recommended": "建议",
+      "critical": "紧急"
+    },
+    "object_cache": {
+      "title": "1. 持久化对象缓存",
+      "good": "已在使用持久化对象缓存：讨论串页面、个人资料和统计数据会在请求之间缓存。",
+      "info": "每天约 {{requests}} 个请求，平均耗时 {{ms}} ms。流量增长时，持久化对象缓存是第一步。",
+      "recommended": "每天约 {{requests}} 个请求，平均耗时 {{ms}} ms，且每个请求都会重新读取数据库。",
+      "action": "向主机服务商申请 Redis 或 Memcached，并安装相应的对象缓存 drop-in（例如 Redis Object Cache 插件）。如果是单台服务器且有 APCu，也可以使用 APCu drop-in。"
+    },
+    "real_cron": {
+      "title": "2. 用真正的 cron 替代 WP-Cron",
+      "good": "服务器 cron 正在运行 WP-Cron，任务队列按时执行。",
+      "info": "WP-Cron 随访问启动，目前已足够。",
+      "recommended": "任务队列最多延迟了 {{minutes}} 分钟，最多有 {{jobs}} 个任务在等待。WP-Cron 只在有人访问时运行，并在该访问的请求中执行。",
+      "critical": "WP-Cron 已禁用且没有任何程序运行它：任务队列已等待 {{minutes}} 分钟，邮件和其他任务无法发出。",
+      "action": "在 wp-config.php 中将 DISABLE_WP_CRON 设为 true，并让服务器的 cron 每分钟调用一次 wp-cron.php（或运行 \"wp cron event run --due-now\"）。"
+    },
+    "optional_work": {
+      "title": "3. 降低可选工作的频率",
+      "good": "外部调用较少：每天约 {{calls}} 次。",
+      "recommended": "每天约 {{calls}} 次外部服务调用，主要调用：{{services}}。",
+      "action": "在设置中，关闭或缩小网站可以不用的可选服务（自动翻译、毒性评分或 AI 审核、GIF 搜索、游戏化）：它们的每次调用都会在访客请求或任务中等待。"
+    },
+    "cloud": {
+      "title": "4. Quelora Cloud",
+      "good": "Quelora Cloud 正通过自己的基础设施为此网站提供评论服务。",
+      "info": "不需要：此主机能很好地提供评论服务，或应先完成上述步骤。",
+      "recommended": "在已使用对象缓存和真正的 cron 的情况下，网站仍达到每天约 {{requests}} 个请求、每个请求 {{ms}} ms，或内存上限的 {{share}}%。",
+      "action": "先减少可选工作。如果仍不够，网站需要更大的服务器，或使用 Quelora Cloud：它通过自己的基础设施提供评论服务，审核仍在此处进行。"
+    }
+  },
+  "facts": {
+    "title": "此主机",
+    "object_cache": "持久化对象缓存",
+    "apcu": "APCu",
+    "cron": "WP-Cron",
+    "queue": "任务队列",
+    "memory": "小部件请求的内存上限",
+    "present": "使用中",
+    "absent": "无",
+    "available": "可用",
+    "unavailable": "不可用",
+    "cron_server": "由服务器 cron 运行",
+    "cron_visits": "由访问触发",
+    "cron_stopped": "已禁用，且未按时运行",
+    "queue_value": "当前 {{due}} 个待执行，最早的已等待 {{minutes}} 分钟",
+    "memory_value": "{{limit}} MB；本周最大请求 {{peak}} MB（{{share}}%）",
+    "memory_unlimited": "无上限；本周最大请求 {{peak}} MB",
+    "audio": "音频录音",
+    "audio_value": "已保存 {{count}} 条，{{size}} MB"
+  },
+  "charts": {
+    "trend": "趋势",
+    "requests": "每天对插件的请求（估算）",
+    "reads": "读取",
+    "writes": "写入",
+    "time": "每个请求的耗时和查询",
+    "time_ms": "平均耗时（ms）",
+    "queries": "查询",
+    "memory": "单个请求的峰值内存",
+    "memory_mb": "峰值（MB）",
+    "limit": "上限 {{limit}} MB",
+    "jobs": "任务队列和 WP-Cron",
+    "backlog": "等待中的任务",
+    "late": "延迟分钟数",
+    "calls": "每天对外部服务的调用"
+  },
+  "families": {
+    "title": "按类型统计的请求，最近 7 天",
+    "none": "最近 7 天未测量到请求。",
+    "family": "类型",
+    "reads": "读取",
+    "writes": "写入",
+    "time": "平均 ms",
+    "queries": "查询",
+    "memory": "峰值 MB"
+  },
+  "family": {
+    "config": "小部件设置",
+    "threads": "讨论串和回复",
+    "stats": "文章计数",
+    "comments": "评论",
+    "reactions": "赞、分享和书签",
+    "notifications": "通知检查",
+    "profiles": "个人资料和关注",
+    "services": "GIF、翻译和音频",
+    "gamification": "游戏化",
+    "admin": "管理后台",
+    "other": "其他"
+  },
+  "service": {
+    "translation": "翻译",
+    "language": "语言检测",
+    "giphy": "GIF 搜索",
+    "captcha": "验证码",
+    "moderation": "审核",
+    "email": "邮件",
+    "push": "推送通知"
+  },
+  "readers": {
+    "title": "主要读者",
+    "lead": "未登录却读取最多评论列表的地址。阅读计数保留 {{hours}} 小时，因此更长的时段需要更长的保留时间。",
+    "rounded": "使用对象缓存或 APCu 时，计数按每分钟向下取整到十位，每分钟少于十次阅读的地址不会列出。",
+    "sampled": "没有对象缓存或 APCu 时，远低于阅读限制的地址每十次阅读只计一次，因此其计数为估计值。",
+    "window": "时段",
+    "windows": {
+      "hour": "最近一小时",
+      "day": "最近一天",
+      "week": "最近一周"
+    },
+    "none": "此时段内没有统计到匿名阅读。",
+    "address": "地址",
+    "reads": "阅读次数",
+    "last_seen": "最后阅读",
+    "action": "操作",
+    "block": "屏蔽",
+    "block_label": "屏蔽 {{address}}",
+    "blocked": "已屏蔽",
+    "confirm_title": "屏蔽 {{address}}？",
+    "confirm_text": "从现在起将拒绝该地址的匿名评论阅读，直到在设置 → 访问保护中将其移除。",
+    "note": "从“用量 → 主要读者”屏蔽",
+    "blocked_notice": "{{address}} 已在屏蔽列表中。设置 → 访问保护会列出它并可将其移除。",
+    "error": "无法加载主要读者。",
+    "block_error": "无法屏蔽该地址。"
+  }
+}

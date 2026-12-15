@@ -1,0 +1,22 @@
+{
+  "case": "public/profile/bookmark-unknown-entity",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/profile/{{UNKNOWN_ID}}/bookmark",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "status": "ok",
+      "message": "Post or Profile not found."
+    }
+  }
+}

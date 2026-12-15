@@ -1,0 +1,73 @@
+{
+  "title": "משימות",
+  "subtitle": "ניהול משימות מתוזמנות",
+  "tabs": {
+    "jobs": "משימות",
+    "logs": "יומני ביצוע"
+  },
+  "columns": {
+    "job": "משימה",
+    "queue": "תור",
+    "enabled": "מופעל",
+    "cron": "Cron",
+    "last_status": "סטטוס אחרון",
+    "last_run": "הרצה אחרונה",
+    "duration": "משך",
+    "actions": "פעולות"
+  },
+  "actions": {
+    "trigger": "הפעל",
+    "edit": "ערוך"
+  },
+  "status": {
+    "success": "הצלחה",
+    "failed": "נכשל",
+    "running": "רץ",
+    "unknown": "לא ידוע"
+  },
+  "edit_dialog": {
+    "title": "ערוך משימה",
+    "save": "שמור",
+    "cancel": "ביטול",
+    "section_general": "כללי",
+    "section_weights": "משקלים"
+  },
+  "trigger_dialog": {
+    "title": "הפעל משימה",
+    "message": "להפעיל ידנית את \"{{jobKey}}\"? ביצוע מיידי יתווסף לתור.",
+    "confirm": "הפעל",
+    "cancel": "ביטול"
+  },
+  "logs": {
+    "columns": {
+      "job": "משימה",
+      "client": "לקוח",
+      "status": "סטטוס",
+      "started": "התחלה",
+      "completed": "סיום",
+      "duration": "משך",
+      "error": "שגיאה",
+      "output": "Output"
+    },
+    "filters": {
+      "job_name": "שם משימה",
+      "status": "סטטוס",
+      "all_statuses": "כל הסטטוסים"
+    },
+    "no_error": "—"
+  },
+  "readonly_badge": "קריאה בלבד",
+  "ms": "ms",
+  "errors": {
+    "load": "טעינת המשימות נכשלה",
+    "update": "עדכון המשימה נכשל",
+    "trigger": "הפעלת המשימה נכשלה",
+    "logs": "טעינת היומנים נכשלה"
+  },
+  "success": {
+    "trigger": "המשימה הופעלה בהצלחה",
+    "update": "המשימה עודכנה"
+  },
+  "refresh": "רענון",
+  "sidebar": "משימות"
+}

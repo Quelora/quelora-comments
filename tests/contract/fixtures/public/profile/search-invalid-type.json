@@ -1,0 +1,24 @@
+{
+  "case": "public/profile/search-invalid-type",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/profile/{{AUTHOR}}/search",
+    "query": {
+      "type": "nothing"
+    },
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "status": "error",
+      "message": "Invalid search type"
+    }
+  }
+}

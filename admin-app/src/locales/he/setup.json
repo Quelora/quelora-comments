@@ -1,0 +1,47 @@
+{
+  "wizard_steps": {
+    "step1": "פרטי האתר",
+    "step2": "אימות",
+    "step3": "תוכן",
+    "step4": "התחל"
+  },
+  "basics": {
+    "title": "ספר לנו על האתר שלך",
+    "subtitle": "מידע זה עוזר להגדיר את הווידג'ט עבור הקהל שלך.",
+    "site_name": "שם האתר",
+    "site_name_help": "לדוגמה: פורטל החדשות שלי",
+    "site_url": "כתובת האתר",
+    "language": "שפת ברירת מחדל",
+    "err_site_name_required": "שם האתר נדרש"
+  },
+  "auth": {
+    "title": "הגדרת אימות",
+    "login_url": "כתובת URL להתחברות"
+  },
+  "selectors": {
+    "title": "כיצד מובנה התוכן שלך?",
+    "subtitle": "Quelora צריך לדעת היכן למצוא את המאמרים שלך.",
+    "mode_deterministic": "אציין את הסלקטורים בעצמי",
+    "mode_deterministic_desc": "אתה מספק סלקטורי CSS מדויקים. מומלץ לאתרים מותאמים אישית.",
+    "selector_label": "סלקטור מיכל המאמרים",
+    "selector_help": "סלקטור CSS שעוטף כל מאמר (לדוגמה: article, .post-card)",
+    "id_attribute_label": "מאפיין ID של המאמר",
+    "id_attribute_help": "מאפיין HTML המזהה כל מאמר באופן ייחודי (לדוגמה: id, data-url, href)",
+    "position_label": "מיקום סרגל האינטראקציה",
+    "position_before": "לפני המאמר",
+    "position_after": "אחרי המאמר",
+    "position_inside": "בתוך המאמר",
+    "relative_to_label": "מיקום יחסי",
+    "relative_to_help": "סלקטור CSS בתוך המאמר שם יוכנס הסרגל (לדוגמה: .entry-footer)",
+    "err_selector_required": "סלקטור המאמר נדרש"
+  },
+  "integration": {
+    "title": "הכל מוכן!",
+    "go_dashboard": "עבור ללוח הבקרה שלי"
+  },
+  "nav": {
+    "back": "חזור",
+    "next": "הבא",
+    "finish": "סיים הגדרה"
+  }
+}

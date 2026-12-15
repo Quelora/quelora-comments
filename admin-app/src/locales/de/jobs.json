@@ -1,0 +1,73 @@
+{
+  "title": "Jobs",
+  "subtitle": "Verwaltung geplanter Aufgaben",
+  "tabs": {
+    "jobs": "Jobs",
+    "logs": "Ausführungsprotokolle"
+  },
+  "columns": {
+    "job": "Job",
+    "queue": "Warteschlange",
+    "enabled": "Aktiviert",
+    "cron": "Cron",
+    "last_status": "Letzter Status",
+    "last_run": "Letzte Ausführung",
+    "duration": "Dauer",
+    "actions": "Aktionen"
+  },
+  "actions": {
+    "trigger": "Auslösen",
+    "edit": "Bearbeiten"
+  },
+  "status": {
+    "success": "Erfolgreich",
+    "failed": "Fehlgeschlagen",
+    "running": "Läuft",
+    "unknown": "Unbekannt"
+  },
+  "edit_dialog": {
+    "title": "Job bearbeiten",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "section_general": "Allgemein",
+    "section_weights": "Gewichtungen"
+  },
+  "trigger_dialog": {
+    "title": "Job auslösen",
+    "message": "\"{{jobKey}}\" manuell auslösen? Eine sofortige Ausführung wird in die Warteschlange gestellt.",
+    "confirm": "Auslösen",
+    "cancel": "Abbrechen"
+  },
+  "logs": {
+    "columns": {
+      "job": "Job",
+      "client": "Client",
+      "status": "Status",
+      "started": "Beginn",
+      "completed": "Ende",
+      "duration": "Dauer",
+      "error": "Fehler",
+      "output": "Output"
+    },
+    "filters": {
+      "job_name": "Job-Name",
+      "status": "Status",
+      "all_statuses": "Alle Status"
+    },
+    "no_error": "—"
+  },
+  "readonly_badge": "Nur Lesen",
+  "ms": "ms",
+  "errors": {
+    "load": "Jobs konnten nicht geladen werden",
+    "update": "Job konnte nicht aktualisiert werden",
+    "trigger": "Job konnte nicht ausgelöst werden",
+    "logs": "Protokolle konnten nicht geladen werden"
+  },
+  "success": {
+    "trigger": "Job erfolgreich ausgelöst",
+    "update": "Job aktualisiert"
+  },
+  "refresh": "Aktualisieren",
+  "sidebar": "Jobs"
+}

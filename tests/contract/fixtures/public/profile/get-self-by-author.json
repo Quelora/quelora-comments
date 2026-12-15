@@ -1,0 +1,254 @@
+{
+  "case": "public/profile/get-self-by-author",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/profile/{{AUTHOR}}/get",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "status": "ok",
+      "profile": {
+        "_id": "<oid:1>",
+        "author": "<hex:1>",
+        "given_name": "Fixture",
+        "family_name": "User",
+        "name": "fixtureone",
+        "locale": "en",
+        "trust": {
+          "score": 0,
+          "level": 1,
+          "last_calc": "<datetime>"
+        },
+        "created_at": "<datetime>",
+        "updated_at": "<datetime>",
+        "visibility": "public",
+        "followerApproval": true,
+        "isFollowing": false,
+        "isFollowRequestSent": false,
+        "avatarFrameUrl": null,
+        "avatarFrameType": null,
+        "levelName": null,
+        "levelOrder": null,
+        "gamification": null,
+        "settings": {
+          "notifications": {
+            "web": true,
+            "email": true,
+            "push": true,
+            "newFollowers": true,
+            "postLikes": true,
+            "comments": true,
+            "newPost": true
+          },
+          "interface": {
+            "defaultLanguage": "es",
+            "defaultTheme": "system"
+          },
+          "privacy": {
+            "followerApproval": true,
+            "showActivity": "everyone",
+            "_id": "<oid:13>"
+          },
+          "session": {
+            "rememberSession": true,
+            "_id": "<oid:14>"
+          }
+        },
+        "followRequests": [],
+        "followers": [],
+        "following": [],
+        "blocked": [],
+        "activity": {
+          "likes": [
+            {
+              "_id": "<oid:8>",
+              "author": {
+                "_id": "<oid:1>",
+                "author": "<hex:1>",
+                "given_name": "Fixture",
+                "family_name": "User",
+                "name": "fixtureone"
+              },
+              "created_at": "<datetime>",
+              "fk_type": "post",
+              "madeAt": "<datetime>",
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post",
+                "description": "Synthetic post for contract fixtures."
+              },
+              "title": "Contract fixture post",
+              "link": "https://example.test/contract-post",
+              "description": "Synthetic post for contract fixtures."
+            },
+            {
+              "_id": "<oid:9>",
+              "author": {
+                "_id": "<oid:10>",
+                "author": "<hex:2>",
+                "given_name": "Fixture",
+                "family_name": "Second",
+                "name": "fixturetwo",
+                "isFollowing": false,
+                "isFollowRequestSent": false,
+                "isFollower": false
+              },
+              "created_at": "<datetime>",
+              "fk_type": "comment",
+              "madeAt": "<datetime>",
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post"
+              },
+              "text": "Contract fixture reply from the second user",
+              "authorOwner": false,
+              "entity": "<oid:3>",
+              "replyId": "<oid:7>"
+            }
+          ],
+          "comments": [
+            {
+              "_id": "<oid:2>",
+              "author": {
+                "_id": "<oid:1>",
+                "author": "<hex:1>",
+                "given_name": "Fixture",
+                "family_name": "User",
+                "name": "fixtureone",
+                "isFollowing": false,
+                "isFollowRequestSent": false,
+                "isFollower": false
+              },
+              "created_at": "<datetime>",
+              "madeAt": "<datetime>",
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post",
+                "description": "Synthetic post for contract fixtures."
+              },
+              "text": "Contract fixture nested reply",
+              "authorOwner": true,
+              "entity": "<oid:3>",
+              "replyId": "<oid:5>"
+            },
+            {
+              "_id": "<oid:6>",
+              "author": {
+                "_id": "<oid:1>",
+                "author": "<hex:1>",
+                "given_name": "Fixture",
+                "family_name": "User",
+                "name": "fixtureone",
+                "isFollowing": false,
+                "isFollowRequestSent": false,
+                "isFollower": false
+              },
+              "created_at": "<datetime>",
+              "madeAt": "<datetime>",
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post",
+                "description": "Synthetic post for contract fixtures."
+              },
+              "text": "Contract fixture reply",
+              "authorOwner": true,
+              "entity": "<oid:3>",
+              "replyId": "<oid:7>"
+            },
+            {
+              "_id": "<oid:7>",
+              "author": {
+                "_id": "<oid:1>",
+                "author": "<hex:1>",
+                "given_name": "Fixture",
+                "family_name": "User",
+                "name": "fixtureone",
+                "isFollowing": false,
+                "isFollowRequestSent": false,
+                "isFollower": false
+              },
+              "created_at": "<datetime>",
+              "madeAt": "<datetime>",
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post",
+                "description": "Synthetic post for contract fixtures."
+              },
+              "text": "Contract fixture comment (edited)",
+              "authorOwner": true,
+              "entity": "<oid:3>",
+              "replyId": null
+            }
+          ],
+          "shares": [
+            {
+              "_id": "<oid:11>",
+              "madeAt": "<datetime>",
+              "entity": {
+                "_id": "<oid:4>",
+                "author": {
+                  "author": "unknown",
+                  "given_name": "Unknown",
+                  "family_name": "",
+                  "name": "Unknown User",
+                  "picture": ""
+                },
+                "created_at": "<datetime>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post",
+                "description": "Synthetic post for contract fixtures.",
+                "type": "article"
+              }
+            }
+          ]
+        },
+        "bookmarks": [
+          {
+            "_id": "<oid:12>",
+            "created_at": "<datetime>",
+            "post": {
+              "_id": "<oid:4>",
+              "author": {
+                "author": "unknown",
+                "given_name": "Unknown",
+                "family_name": "",
+                "name": "Unknown User",
+                "picture": ""
+              },
+              "created_at": "<datetime>",
+              "title": "Contract fixture post",
+              "link": "https://example.test/contract-post",
+              "description": "Synthetic post for contract fixtures.",
+              "type": "article"
+            }
+          }
+        ],
+        "suggestions": [],
+        "counts": {
+          "followers": 0,
+          "following": 0,
+          "likes": 2,
+          "comments": 4,
+          "shares": 1,
+          "bookmarks": 1
+        },
+        "online": false,
+        "lastSeen": null
+      }
+    }
+  }
+}

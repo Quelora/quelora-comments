@@ -1,0 +1,30 @@
+{
+  "attributeScores": {
+    "TOXICITY": {
+      "spanScores": [{ "begin": 0, "end": 24, "score": { "value": 0.021186478, "type": "PROBABILITY" } }],
+      "summaryScore": { "value": 0.021186478, "type": "PROBABILITY" }
+    },
+    "SEVERE_TOXICITY": {
+      "spanScores": [{ "begin": 0, "end": 24, "score": { "value": 0.0010776520, "type": "PROBABILITY" } }],
+      "summaryScore": { "value": 0.0010776520, "type": "PROBABILITY" }
+    },
+    "PROFANITY": {
+      "spanScores": [{ "begin": 0, "end": 24, "score": { "value": 0.014306456, "type": "PROBABILITY" } }],
+      "summaryScore": { "value": 0.014306456, "type": "PROBABILITY" }
+    },
+    "THREAT": {
+      "spanScores": [{ "begin": 0, "end": 24, "score": { "value": 0.006813395, "type": "PROBABILITY" } }],
+      "summaryScore": { "value": 0.006813395, "type": "PROBABILITY" }
+    },
+    "INSULT": {
+      "spanScores": [{ "begin": 0, "end": 24, "score": { "value": 0.009839714, "type": "PROBABILITY" } }],
+      "summaryScore": { "value": 0.009839714, "type": "PROBABILITY" }
+    },
+    "IDENTITY_ATTACK": {
+      "spanScores": [{ "begin": 0, "end": 24, "score": { "value": 0.0030121624, "type": "PROBABILITY" } }],
+      "summaryScore": { "value": 0.0030121624, "type": "PROBABILITY" }
+    }
+  },
+  "languages": ["en"],
+  "detectedLanguages": ["en"]
+}

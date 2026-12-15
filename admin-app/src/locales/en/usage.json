@@ -1,0 +1,148 @@
+{
+  "tab": "Usage",
+  "title": "Usage and capacity",
+  "lead": "Everything the plugin does runs on this site. As the community grows, its comments ask more of the server: this page shows that cost day by day and warns before the hosting falls short.",
+  "order": "When it does, act in this order: a persistent object cache, then a real cron instead of WP-Cron, then less optional work. Quelora Cloud comes last, for a site that has outgrown its hosting; it unlocks nothing the plugin keeps back.",
+  "sampling": "One request in {{rate}} is measured and counts for {{rate}}, so request counts are estimates. Measures are kept {{days}} days and hold no IP address and no member.",
+  "sampling_off": "Request sampling is off on this site. Outside calls and the job queue are still measured.",
+  "cloud_note": "Quelora Cloud serves the comments of this site and carries their load. The figures below are what still runs here: the admin's requests, the job queue that syncs with the cloud, WP-Cron and the outside calls the site still makes.",
+  "empty": "Nothing measured yet. The charts fill in as the site serves comments.",
+  "error": "The usage could not be loaded.",
+  "refresh": "Refresh",
+  "welcome": "As the community grows, its comments ask more of this server. The Usage tab shows that cost over time and what to do before the hosting falls short.",
+  "welcome_link": "See usage",
+  "cloud_tab": "Move when the site has outgrown its hosting, not to unlock features: everything the plugin does works here. The Usage tab shows what the comments cost this server and what to try first.",
+  "cloud_tab_link": "See usage",
+  "advice": {
+    "title": "What to do, in order",
+    "no_services": "none",
+    "status": {
+      "good": "Done",
+      "info": "Not needed yet",
+      "recommended": "Recommended",
+      "critical": "Urgent"
+    },
+    "object_cache": {
+      "title": "1. Persistent object cache",
+      "good": "A persistent object cache is in use: thread pages, profiles and statistics are cached between requests.",
+      "info": "About {{requests}} requests a day, in {{ms}} ms on average. A persistent object cache is the first step when traffic grows.",
+      "recommended": "About {{requests}} requests a day, in {{ms}} ms on average, and each one reads the database again.",
+      "action": "Ask the host for Redis or Memcached and install its object cache drop-in (for example the Redis Object Cache plugin). With APCu on a single server, an APCu drop-in also works."
+    },
+    "real_cron": {
+      "title": "2. Real cron instead of WP-Cron",
+      "good": "A server cron runs WP-Cron and the job queue is on time.",
+      "info": "WP-Cron starts with visits, which is enough for now.",
+      "recommended": "The job queue ran up to {{minutes}} minutes late, with up to {{jobs}} jobs waiting. WP-Cron runs only when someone visits, inside their request.",
+      "critical": "WP-Cron is disabled and nothing runs it: the job queue has been waiting for {{minutes}} minutes, so e-mails and other jobs do not go out.",
+      "action": "Set DISABLE_WP_CRON to true in wp-config.php and have the server's cron call wp-cron.php (or run \"wp cron event run --due-now\") every minute."
+    },
+    "optional_work": {
+      "title": "3. Less frequent optional work",
+      "good": "Outside calls stay low: about {{calls}} a day.",
+      "recommended": "About {{calls}} calls a day to outside services, most to: {{services}}.",
+      "action": "In Settings, turn off or narrow the optional services the site can do without (automatic translation, toxicity scoring or AI moderation, GIF search, gamification): each of their calls waits inside a visitor's request or a job."
+    },
+    "cloud": {
+      "title": "4. Quelora Cloud",
+      "good": "Quelora Cloud serves the comments of this site from its own infrastructure.",
+      "info": "Not needed: this hosting serves the comments well, or the steps above come first.",
+      "recommended": "With an object cache and a real cron in place, the site still reaches about {{requests}} requests a day, {{ms}} ms per request or {{share}}% of the memory limit.",
+      "action": "Lower optional work first. If that is not enough, the site needs a bigger server, or Quelora Cloud, which serves the comments from its own infrastructure while moderation stays here."
+    }
+  },
+  "facts": {
+    "title": "This hosting",
+    "object_cache": "Persistent object cache",
+    "apcu": "APCu",
+    "cron": "WP-Cron",
+    "queue": "Job queue",
+    "memory": "Memory limit of the widget's requests",
+    "present": "In use",
+    "absent": "None",
+    "available": "Available",
+    "unavailable": "Not available",
+    "cron_server": "Run by the server's cron",
+    "cron_visits": "Started by visits",
+    "cron_stopped": "Disabled, and not running on time",
+    "queue_value": "{{due}} due now, the oldest waiting {{minutes}} min",
+    "memory_value": "{{limit}} MB; busiest request this week {{peak}} MB ({{share}}%)",
+    "memory_unlimited": "No limit; busiest request this week {{peak}} MB",
+    "audio": "Audio recordings",
+    "audio_value": "{{count}} stored, {{size}} MB"
+  },
+  "charts": {
+    "trend": "Trend",
+    "requests": "Requests to the plugin a day (estimated)",
+    "reads": "Reads",
+    "writes": "Writes",
+    "time": "Time and queries per request",
+    "time_ms": "Average time (ms)",
+    "queries": "Queries",
+    "memory": "Peak memory of a request",
+    "memory_mb": "Peak (MB)",
+    "limit": "Limit {{limit}} MB",
+    "jobs": "Job queue and WP-Cron",
+    "backlog": "Jobs waiting",
+    "late": "Minutes late",
+    "calls": "Calls to outside services a day"
+  },
+  "families": {
+    "title": "Requests by kind, last 7 days",
+    "none": "No requests measured in the last 7 days.",
+    "family": "Kind",
+    "reads": "Reads",
+    "writes": "Writes",
+    "time": "Average ms",
+    "queries": "Queries",
+    "memory": "Peak MB"
+  },
+  "family": {
+    "config": "Widget setup",
+    "threads": "Threads and replies",
+    "stats": "Post counters",
+    "comments": "Comments",
+    "reactions": "Likes, shares and bookmarks",
+    "notifications": "Notification checks",
+    "profiles": "Profiles and follows",
+    "services": "GIFs, translation and audio",
+    "gamification": "Gamification",
+    "admin": "Admin",
+    "other": "Other"
+  },
+  "service": {
+    "translation": "Translation",
+    "language": "Language detection",
+    "giphy": "GIF search",
+    "captcha": "Captcha",
+    "moderation": "Moderation",
+    "email": "E-mails",
+    "push": "Push notifications"
+  },
+  "readers": {
+    "title": "Top readers",
+    "lead": "The addresses that read the most comment lists without signing in. Read counts are kept {{hours}} hours, so longer windows need a longer retention.",
+    "rounded": "With an object cache or APCu, counts are rounded down to tens per minute and addresses below ten reads a minute are not listed.",
+    "sampled": "Without an object cache or APCu, an address well under the read limits is counted one read in ten, so its count is an estimate.",
+    "window": "Period",
+    "windows": {
+      "hour": "Last hour",
+      "day": "Last day",
+      "week": "Last week"
+    },
+    "none": "No anonymous reads were counted in this period.",
+    "address": "Address",
+    "reads": "Reads",
+    "last_seen": "Last read",
+    "action": "Action",
+    "block": "Block",
+    "block_label": "Block {{address}}",
+    "blocked": "Blocked",
+    "confirm_title": "Block {{address}}?",
+    "confirm_text": "Its anonymous comment reads are refused from now on, until the address is removed in Settings → Access protection.",
+    "note": "Blocked from Usage → Top readers",
+    "blocked_notice": "{{address}} is on the block list. Settings → Access protection lists it and can remove it.",
+    "error": "The top readers could not be loaded.",
+    "block_error": "The address could not be blocked."
+  }
+}

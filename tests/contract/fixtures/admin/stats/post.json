@@ -1,0 +1,35 @@
+{
+  "case": "admin/stats/post",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/stats/get/post/{{ENTITY}}",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "entityId": "<oid:1>",
+      "interactionTotals": {
+        "comments": 5,
+        "likes": 1,
+        "shares": 1
+      },
+      "postStatsByHour": [],
+      "geoStats": [],
+      "dateRange": {
+        "from": "<datetime>",
+        "to": "<datetime>"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case": "public/comments/likes-list-invalid-id",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/comments/likes/{{ENTITY}}/comments/not-a-comment",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Invalid comment ID."
+    }
+  }
+}

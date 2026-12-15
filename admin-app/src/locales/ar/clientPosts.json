@@ -1,0 +1,23 @@
+{
+  "actions": "الإجراءات",
+  "cancel": "إلغاء",
+  "category": "الفئة",
+  "confirmMoveToTrashText": "هل أنت متأكد أنك تريد نقل هذه المشاركة إلى سلة المهملات؟",
+  "confirmMoveToTrashTitle": "النقل إلى سلة المهملات؟",
+  "date": "التاريخ",
+  "moveToTrash": "النقل إلى سلة المهملات",
+  "moveToTrashErrorText": "تعذر نقل المشاركة إلى سلة المهملات",
+  "movedToTrashSuccessText": "تم نقل المشاركة إلى سلة المهملات",
+  "noTitle": "بدون عنوان",
+  "private": "خاص",
+  "public": "عام",
+  "retry": "إعادة المحاولة",
+  "search": "بحث...",
+  "sortAsc": "ترتيب تصاعدي",
+  "sortBy": "الترتيب حسب",
+  "sortDesc": "ترتيب تنازلي",
+  "title": "مشاركات العميل",
+  "visibility": "الرؤية",
+  "view": "View",
+  "edit": "Edit"
+}

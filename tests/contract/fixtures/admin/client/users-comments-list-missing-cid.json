@@ -1,0 +1,22 @@
+{
+  "case": "admin/client/users-comments-list-missing-cid",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/users/{{AUTHOR}}/comments-list",
+    "query": null,
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "CID required"
+    }
+  }
+}

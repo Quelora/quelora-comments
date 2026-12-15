@@ -1,0 +1,21 @@
+{
+  "case": "public/comments/likes-batch-no-valid-ids",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/comments/likes/{{ENTITY}}",
+    "query": {
+      "commentIds": "[\"not-an-id\"]"
+    },
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": []
+  }
+}

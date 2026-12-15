@@ -1,0 +1,21 @@
+{
+  "case": "public/gamification/user-public-unknown",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/gamification/user/0000000000000000000000000000000000000000000000000000000000000000/public",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "User stats not found"
+    }
+  }
+}

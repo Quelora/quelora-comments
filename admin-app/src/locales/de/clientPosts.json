@@ -1,0 +1,23 @@
+{
+  "actions": "Aktionen",
+  "cancel": "Abbrechen",
+  "category": "Kategorie",
+  "confirmMoveToTrashText": "Sind Sie sicher, dass Sie diesen Beitrag in den Papierkorb verschieben möchten?",
+  "confirmMoveToTrashTitle": "In den Papierkorb verschieben?",
+  "date": "Datum",
+  "moveToTrash": "In den Papierkorb verschieben",
+  "moveToTrashErrorText": "Beitrag konnte nicht in den Papierkorb verschoben werden",
+  "movedToTrashSuccessText": "Der Beitrag wurde in den Papierkorb verschoben",
+  "noTitle": "Kein Titel",
+  "private": "Privat",
+  "public": "Öffentlich",
+  "retry": "Wiederholen",
+  "search": "Suchen...",
+  "sortAsc": "Aufsteigende Reihenfolge",
+  "sortBy": "Sortieren nach",
+  "sortDesc": "Absteigende Reihenfolge",
+  "title": "Client-Beiträge",
+  "visibility": "Sichtbarkeit",
+  "view": "View",
+  "edit": "Edit"
+}

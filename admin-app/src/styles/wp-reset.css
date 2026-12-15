@@ -1,0 +1,42 @@
+/*
+ * wp-admin's element rules that MUI's components do not set themselves, undone inside the app
+ * (specs/admin-ui-porting.md §4.5, item 5). The original dashboard ran on a page without them. The build scopes the
+ * selectors to the app's root element; `:where()` keeps them below MUI's class rules, which still win.
+ *
+ * Grown from the visual review of each ported screen; keep it to what wp-admin actually breaks.
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+/* common.css gives text elements margins (`p { margin: 1em 0 }`, `li { margin-bottom: 6px }`, `.wrap h1` padding);
+   the dashboard reset every margin to 0. */
+:where(p, h1, h2, h3, h4, h5, h6, blockquote, ol, li, dd) {
+    margin: 0;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+    padding: 0;
+}
+
+/* forms.css gives text inputs and textareas a minimum height, a radius and a focus ring, drawn inside MUI's own
+   outlined fields. */
+.MuiInputBase-input,
+.MuiInputBase-input:focus {
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+    outline: 0;
+}
+
+/* common.css draws a focus ring and a color on every focused link; MUI's links and buttons rendered as links show
+   their own focus state. */
+.MuiButtonBase-root:focus,
+.MuiLink-root:focus {
+    box-shadow: none;
+}
+
+/* common.css colors headings (`h1, h2, … { color: #1d2327 }`), which outranks the color MUI's headings inherit: in
+   dark mode, dialog titles and card headings were dark on dark. */
+:where(h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+}

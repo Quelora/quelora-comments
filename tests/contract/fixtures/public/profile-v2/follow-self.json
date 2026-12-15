@@ -1,0 +1,22 @@
+{
+  "case": "public/profile-v2/follow-self",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/profile/{{AUTHOR}}/follow",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "status": "ok",
+      "message": "Cannot follow yourself."
+    }
+  }
+}

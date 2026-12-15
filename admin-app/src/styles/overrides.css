@@ -1,0 +1,149 @@
+/*
+ * The dashboard's global styles, as far as the ported screens use them. Ported from quelora-dashboard
+ * (src/assets/css/index.css and theme-overrides.css). The build scopes every selector to the app's root element
+ * (admin-app/webpack.config.js), so none of these rules reaches the rest of wp-admin.
+ *
+ * Port changes (specs/admin-ui-porting.md §2.6, §4.5):
+ * - No Google Fonts import and no Inter: wp-admin's system font stack (decision D57).
+ * - The `*` and `body` rules apply to the root element only, without `transition: all` on every element; their font
+ *   size is inherited instead (see createAdminTheme.js).
+ * - Left and right are written as logical properties or with a right-to-left variant: the app's direction follows
+ *   its language (platform/i18n/localeMap.js), so one stylesheet serves both.
+ * - Rules for components that are not ported are dropped: app bar, toolbar, drawers, console, sweetalert2, JSON
+ *   editor, client header and menus, network settings.
+ * - The WordPress admin's look (decision D79): the dashboard's restyling of MUI's papers, buttons, tabs, inputs, table
+ *   cells, list items and selected states (radii, shadows, blur, scale on hover, its own sizes) is dropped, as the
+ *   theme now styles those components as wp-admin's; the stat tiles and the charts take wp-admin's panel, grays and
+ *   type. Layout rules stay.
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--background-gray);
+    color: var(--text-color);
+}
+
+code {
+    font-family: Consolas, Monaco, monospace;
+}
+
+.last-updated {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+    text-align: end;
+    padding: var(--spacing-sm) 0;
+}
+
+.MuiIconButton-edgeEnd{
+    margin-inline-end: 0px!important;
+}
+
+.MuiFormControl-fullWidth {
+    width: -webkit-fill-available!important;
+}
+
+/* A stat tile: a postbox-like panel with the figure in wp-admin's heading size. */
+.stats-card {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+}
+
+.stats-card-title {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 400;
+    margin-bottom: var(--spacing-sm);
+}
+
+.stats-card-value {
+    color: var(--text-primary);
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: var(--spacing-sm) 0;
+}
+
+.stats-card-icon {
+    color: var(--primary-color);
+    font-size: 20px;
+    padding: var(--spacing-sm) 0;
+}
+
+/* Charts: wp-admin's grays and type on the panel. */
+.recharts-responsive-container {
+    width: 100% !important;
+    background: var(--chart-bg);
+}
+
+.recharts-cartesian-axis-tick {
+    font-size: 12px !important;
+}
+
+.recharts-cartesian-axis-tick-value,
+.recharts-cartesian-axis-tick text {
+    fill: var(--chart-text) !important;
+}
+
+.recharts-cartesian-grid line {
+    stroke: var(--chart-grid);
+}
+
+.recharts-cartesian-axis-line,
+.recharts-cartesian-axis-tick-line {
+    stroke: var(--chart-axis);
+}
+
+/* Port changes: the charts are drawn left to right in every language (in a right-to-left page, SVG text took the
+   page's direction and the value axis's labels ran into the axis). */
+.recharts-wrapper {
+    direction: ltr;
+}
+
+/* Port change: a field takes the direction of its own text (a URL, a selector or an English description reads
+   left to right in an Arabic or Hebrew interface, with its punctuation in place). */
+.MuiInputBase-input {
+    unicode-bidi: plaintext;
+}
+
+.recharts-legend-item-text {
+    color: var(--text-color) !important;
+    font-size: 12px !important;
+}
+
+.recharts-default-tooltip,
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+    background: var(--surface-color) !important;
+    border: 0 !important;
+    border-radius: 4px;
+    box-shadow: var(--qlc-popover-shadow);
+    color: var(--text-color);
+    font-size: 12px;
+}
+
+.recharts-tooltip-label {
+    font-weight: 600 !important;
+    color: var(--text-color) !important;
+}
+
+.recharts-tooltip-item {
+    font-size: 12px !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] a:not(.MuiButtonBase-root) {
+    color: var(--primary-color);
+}
+
+.MuiGrid-direction-xs-row{
+    width: stretch!important;
+}
+
+.interaction-grid{
+    flex-wrap: nowrap!important;
+}

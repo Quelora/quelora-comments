@@ -1,0 +1,111 @@
+{
+  "case": "admin/client/restore",
+  "request": {
+    "api": "admin",
+    "method": "PATCH",
+    "path": "/client/restore",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "entity": "f1f1f1f1f1f1f1f1f1f10004",
+      "cid": "{{CID}}"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "message": "Post successfully restored.",
+      "postObject": {
+        "deletion": {
+          "movedBy": "<oid:2>",
+          "movedToTrashAt": "<datetime>",
+          "scheduledPurgeAt": "<datetime>",
+          "status": "trash"
+        },
+        "_id": "<oid:1>",
+        "entity": "<oid:3>",
+        "__v": 0,
+        "cid": "<cid>",
+        "commentCount": 0,
+        "config": {
+          "visibility": "public",
+          "comment_status": "open",
+          "interaction": {
+            "allow_comments": true,
+            "allow_likes": true,
+            "allow_shares": true,
+            "allow_replies": true,
+            "allow_bookmarks": true,
+            "allow_quotes": true
+          },
+          "moderation": {
+            "enable_toxicity_filter": true,
+            "enable_content_moderation": true,
+            "moderation_prompt": "",
+            "banned_words": []
+          },
+          "limits": {
+            "post_text": 1000,
+            "comment_text": 200,
+            "reply_text": 200
+          },
+          "tags": [
+            "deporte",
+            "futbol"
+          ],
+          "category": "General",
+          "publish_schedule": {
+            "immediate": true,
+            "scheduled_time": "<datetime>"
+          },
+          "notifications": {
+            "notify_followers": false,
+            "notify_mentions": false
+          },
+          "editing": {
+            "allow_delete": true,
+            "allow_edits": true,
+            "edit_time_limit": 5
+          },
+          "language": {
+            "post_language": "en",
+            "auto_translate": false
+          },
+          "expiration": {
+            "enable": true,
+            "expire_at": "<datetime>"
+          },
+          "audio": {
+            "enable_mic_transcription": false,
+            "save_comment_audio": false,
+            "max_recording_seconds": 60,
+            "bitrate": 16000
+          },
+          "liveMode": {
+            "isLiveActive": false,
+            "startTime": null,
+            "maxClients": 300
+          },
+          "comments": {
+            "allowGif": false
+          }
+        },
+        "created_at": "<datetime>",
+        "description": "Fourth synthetic post, created by the admin post form.",
+        "image": null,
+        "likesCount": 0,
+        "link": "https://example.test/contract-post-4",
+        "moreCommentsRef": [],
+        "sharesCount": 0,
+        "title": "Contract fixture post four",
+        "updated_at": "<datetime>",
+        "viewsCount": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "case": "public/comments/translate",
+  "note": "No translation provider configured in the reference stack; public-api §5.7 suggests 501/503 for the port.",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/comments/{{ENTITY}}/comment/{{COMMENT_ID}}/translate",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": {
+        "message": "Invalid URL: url cannot be undefined when baseURL is not set",
+        "status": 500
+      }
+    }
+  }
+}

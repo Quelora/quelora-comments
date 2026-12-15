@@ -1,0 +1,144 @@
+{
+  "case": "admin/client/posts-sort-comments",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/posts",
+    "query": {
+      "cid": "{{CID}}",
+      "page": 1,
+      "limit": 10,
+      "sort": "commentsCount",
+      "order": "asc"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": {
+        "posts": [
+          {
+            "_id": "<oid:1>",
+            "cid": "<cid>",
+            "entity": "<oid:2>",
+            "config": {
+              "interaction": {
+                "allow_comments": true,
+                "allow_likes": true,
+                "allow_shares": true,
+                "allow_replies": true,
+                "allow_bookmarks": true,
+                "allow_quotes": true
+              },
+              "moderation": {
+                "enable_toxicity_filter": true,
+                "enable_content_moderation": false,
+                "moderation_prompt": "",
+                "banned_words": []
+              },
+              "limits": {
+                "post_text": 1000,
+                "comment_text": 200,
+                "reply_text": 200
+              },
+              "editing": {
+                "allow_edits": true,
+                "allow_delete": true,
+                "edit_time_limit": 300
+              },
+              "audio": {
+                "enable_mic_transcription": true,
+                "save_comment_audio": true,
+                "max_recording_seconds": 60,
+                "bitrate": 16000
+              }
+            },
+            "created_at": "<datetime>",
+            "deletion": {
+              "movedBy": null,
+              "movedToTrashAt": null,
+              "scheduledPurgeAt": null,
+              "status": "active"
+            },
+            "description": "Second synthetic post for contract fixtures.",
+            "likesCount": 1,
+            "reference": "https://example.test/contract-post-2",
+            "sharesCount": 0,
+            "title": "Contract fixture post two"
+          },
+          {
+            "_id": "<oid:3>",
+            "cid": "<cid>",
+            "entity": "<oid:4>",
+            "config": {
+              "interaction": {
+                "allow_comments": true,
+                "allow_likes": true,
+                "allow_shares": true,
+                "allow_replies": true,
+                "allow_bookmarks": true,
+                "allow_quotes": true
+              },
+              "moderation": {
+                "enable_toxicity_filter": true,
+                "enable_content_moderation": false,
+                "moderation_prompt": "",
+                "banned_words": []
+              },
+              "limits": {
+                "post_text": 1000,
+                "comment_text": 200,
+                "reply_text": 200
+              },
+              "editing": {
+                "allow_edits": true,
+                "allow_delete": true,
+                "edit_time_limit": 300
+              },
+              "audio": {
+                "enable_mic_transcription": true,
+                "save_comment_audio": true,
+                "max_recording_seconds": 60,
+                "bitrate": 16000
+              }
+            },
+            "created_at": "<datetime>",
+            "deletion": {
+              "movedBy": null,
+              "movedToTrashAt": null,
+              "scheduledPurgeAt": null,
+              "status": "active"
+            },
+            "description": "Synthetic post for contract fixtures.",
+            "likesCount": 1,
+            "reference": "https://example.test/contract-post",
+            "sharesCount": 1,
+            "title": "Contract fixture post"
+          }
+        ],
+        "pagination": {
+          "totalItems": 2,
+          "totalPages": 1,
+          "currentPage": 1,
+          "itemsPerPage": 10,
+          "hasNext": false,
+          "hasPrevious": false,
+          "filters": {
+            "cid": "<cid>",
+            "page": "1",
+            "limit": "10",
+            "sort": "commentsCount",
+            "order": "asc"
+          }
+        }
+      }
+    }
+  }
+}

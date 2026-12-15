@@ -1,0 +1,29 @@
+{
+  "case": "admin/client/test-toxicity-new-client",
+  "request": {
+    "api": "admin",
+    "method": "POST",
+    "path": "/client/new_client/test-toxicity",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "text": "Synthetic toxicity test comment.",
+      "language": "es",
+      "toxicityConfig": {
+        "enabled": false
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "isPolite": true,
+      "scores": {}
+    }
+  }
+}

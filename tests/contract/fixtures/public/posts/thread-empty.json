@@ -1,0 +1,29 @@
+{
+  "case": "public/posts/thread-empty",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/{{ENTITY}}/thread",
+    "query": null,
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "entity": "<oid:1>",
+      "likes": 0,
+      "shares": 0,
+      "comments": {
+        "total": 0,
+        "hasMore": false,
+        "list": [],
+        "lastCommentId": null
+      }
+    }
+  }
+}

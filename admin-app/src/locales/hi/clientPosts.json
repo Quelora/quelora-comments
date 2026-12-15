@@ -1,0 +1,23 @@
+{
+  "actions": "कार्रवाइयाँ",
+  "cancel": "रद्द करें",
+  "category": "श्रेणी",
+  "confirmMoveToTrashText": "क्या आप वाकई इस पोस्ट को ट्रैश में ले जाना चाहते हैं?",
+  "confirmMoveToTrashTitle": "ट्रैश में ले जाएँ?",
+  "date": "तिथि",
+  "moveToTrash": "ट्रैश में ले जाएँ",
+  "moveToTrashErrorText": "पोस्ट को ट्रैश में नहीं ले जाया जा सका",
+  "movedToTrashSuccessText": "पोस्ट को ट्रैश में ले जाया गया है",
+  "noTitle": "कोई शीर्षक नहीं",
+  "private": "निजी",
+  "public": "सार्वजनिक",
+  "retry": "पुनः प्रयास करें",
+  "search": "खोजें...",
+  "sortAsc": "आरोही क्रम",
+  "sortBy": "इसके द्वारा क्रमबद्ध करें",
+  "sortDesc": "अवरोही क्रम",
+  "title": "ग्राहक पोस्ट",
+  "visibility": "दृश्यता",
+  "view": "View",
+  "edit": "Edit"
+}

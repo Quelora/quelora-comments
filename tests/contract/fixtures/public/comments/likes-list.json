@@ -1,0 +1,37 @@
+{
+  "case": "public/comments/likes-list",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/comments/likes/{{ENTITY}}/comments/{{COMMENT_ID}}",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "commentId": "<oid:1>",
+      "totalLikes": 1,
+      "displayedLikes": 1,
+      "likes": [
+        {
+          "profileId": "<oid:2>",
+          "author": "<hex:1>",
+          "name": "fixturetwo",
+          "given_name": "Fixture",
+          "family_name": "Second",
+          "picture": "",
+          "created_at": "<datetime>",
+          "isFollowing": false,
+          "isFollower": false,
+          "isFollowRequestSent": false
+        }
+      ]
+    }
+  }
+}

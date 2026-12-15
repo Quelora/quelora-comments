@@ -1,0 +1,47 @@
+{
+  "wizard_steps": {
+    "step1": "Tu sitio",
+    "step2": "Autenticación",
+    "step3": "Contenido",
+    "step4": "Comenzar"
+  },
+  "basics": {
+    "title": "Contanos sobre tu sitio",
+    "subtitle": "Esta información ayuda a configurar el widget para tu audiencia.",
+    "site_name": "Nombre del sitio",
+    "site_name_help": "ej. Mi Portal de Noticias",
+    "site_url": "URL del sitio",
+    "language": "Idioma por defecto",
+    "err_site_name_required": "El nombre del sitio es obligatorio"
+  },
+  "auth": {
+    "title": "Configuración de autenticación",
+    "login_url": "URL de login"
+  },
+  "selectors": {
+    "title": "¿Cómo está estructurado tu contenido?",
+    "subtitle": "Quelora necesita saber dónde encontrar y adjuntarse a tus artículos.",
+    "mode_deterministic": "Voy a especificar los selectores",
+    "mode_deterministic_desc": "Proporcionás selectores CSS exactos. Recomendado para sitios hechos a medida.",
+    "selector_label": "Selector del contenedor de artículos",
+    "selector_help": "Selector CSS que envuelve cada artículo (ej. article, .post-card)",
+    "id_attribute_label": "Atributo ID del artículo",
+    "id_attribute_help": "Atributo HTML que identifica de forma única cada artículo (ej. id, data-url, href)",
+    "position_label": "Posición de la barra de interacción",
+    "position_before": "Antes del artículo",
+    "position_after": "Después del artículo",
+    "position_inside": "Dentro del artículo",
+    "relative_to_label": "Posicionar relativo a",
+    "relative_to_help": "Selector CSS dentro del artículo donde se insertará la barra (ej. .entry-footer)",
+    "err_selector_required": "El selector del artículo es obligatorio"
+  },
+  "integration": {
+    "title": "¡Todo listo!",
+    "go_dashboard": "Ir a mi panel de control"
+  },
+  "nav": {
+    "back": "Volver",
+    "next": "Siguiente",
+    "finish": "Finalizar configuración"
+  }
+}

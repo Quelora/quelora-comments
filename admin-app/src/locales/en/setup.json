@@ -1,0 +1,47 @@
+{
+  "wizard_steps": {
+    "step1": "Site info",
+    "step2": "Authentication",
+    "step3": "Content",
+    "step4": "Get started"
+  },
+  "basics": {
+    "title": "Tell us about your site",
+    "subtitle": "This information helps configure the widget for your audience.",
+    "site_name": "Site name",
+    "site_name_help": "e.g. My News Portal",
+    "site_url": "Site URL",
+    "language": "Default language",
+    "err_site_name_required": "Site name is required"
+  },
+  "auth": {
+    "title": "Authentication setup",
+    "login_url": "Login URL"
+  },
+  "selectors": {
+    "title": "How is your content structured?",
+    "subtitle": "Quelora needs to know where to find and attach to your articles.",
+    "mode_deterministic": "I'll specify the selectors",
+    "mode_deterministic_desc": "You provide exact CSS selectors. Recommended for custom-built sites.",
+    "selector_label": "Article container selector",
+    "selector_help": "CSS selector wrapping each article (e.g. article, .post-card)",
+    "id_attribute_label": "Article ID attribute",
+    "id_attribute_help": "HTML attribute that uniquely identifies each article (e.g. id, data-url, href)",
+    "position_label": "Interaction bar placement",
+    "position_before": "Before the article",
+    "position_after": "After the article",
+    "position_inside": "Inside the article",
+    "relative_to_label": "Place relative to",
+    "relative_to_help": "CSS selector inside the article where the bar will be inserted (e.g. .entry-footer)",
+    "err_selector_required": "Article selector is required"
+  },
+  "integration": {
+    "title": "You're all set!",
+    "go_dashboard": "Go to my dashboard"
+  },
+  "nav": {
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish setup"
+  }
+}

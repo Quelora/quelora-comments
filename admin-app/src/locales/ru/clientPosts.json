@@ -1,0 +1,23 @@
+{
+  "actions": "Действия",
+  "cancel": "Отмена",
+  "category": "Категория",
+  "confirmMoveToTrashText": "Вы уверены, что хотите переместить эту публикацию в корзину?",
+  "confirmMoveToTrashTitle": "Переместить в корзину?",
+  "date": "Дата",
+  "moveToTrash": "Переместить в корзину",
+  "moveToTrashErrorText": "Не удалось переместить публикацию в корзину",
+  "movedToTrashSuccessText": "Публикация была перемещена в корзину",
+  "noTitle": "Без заголовка",
+  "private": "Частное",
+  "public": "Публичное",
+  "retry": "Повторить",
+  "search": "Поиск...",
+  "sortAsc": "По возрастанию",
+  "sortBy": "Сортировать по",
+  "sortDesc": "По убыванию",
+  "title": "Публикации клиента",
+  "visibility": "Видимость",
+  "view": "View",
+  "edit": "Edit"
+}

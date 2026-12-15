@@ -1,0 +1,85 @@
+{
+  "case": "admin/client/post-create",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/post/{{CID}}/f1f1f1f1f1f1f1f1f1f10003/",
+    "query": {
+      "title": "Contract fixture post three",
+      "description": "Third synthetic post, created by the admin post form.",
+      "link": "https://example.test/contract-post-3",
+      "category": "Fixtures",
+      "tags": "fixture,contract",
+      "language": "en-US"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "created": true,
+      "data": {
+        "id": "<oid:1>",
+        "deletion": {
+          "movedBy": null,
+          "movedToTrashAt": null,
+          "scheduledPurgeAt": null,
+          "status": "active"
+        },
+        "_id": "<oid:1>",
+        "entity": "<oid:2>",
+        "__v": 0,
+        "cid": "<cid>",
+        "commentCount": 0,
+        "config": {
+          "visibility": "public",
+          "interaction": {
+            "allow_comments": true,
+            "allow_likes": true,
+            "allow_shares": true,
+            "allow_replies": true,
+            "allow_bookmarks": true,
+            "allow_quotes": true
+          },
+          "category": "Fixtures",
+          "tags": [
+            "fixture",
+            "contract"
+          ],
+          "liveMode": {
+            "isLiveActive": false,
+            "startTime": null,
+            "maxClients": 300
+          },
+          "moderation": {
+            "enable_toxicity_filter": true,
+            "enable_content_moderation": true,
+            "moderation_prompt": "",
+            "banned_words": []
+          }
+        },
+        "created_at": "<datetime>",
+        "description": "Third synthetic post, created by the admin post form.",
+        "image": null,
+        "likesCount": 0,
+        "link": "https://example.test/contract-post-3",
+        "moreCommentsRef": [],
+        "sharesCount": 0,
+        "title": "Contract fixture post three",
+        "updated_at": "<datetime>",
+        "viewsCount": 0,
+        "stats": {
+          "likesCount": 0,
+          "sharesCount": 0,
+          "commentsCount": 0
+        }
+      }
+    }
+  }
+}

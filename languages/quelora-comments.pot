@@ -1,0 +1,1974 @@
+# This file is distributed under the same license as the Quelora Comments plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Quelora Comments 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quelora-comments\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-12T19:15:51+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.9.0\n"
+"X-Domain: quelora-comments\n"
+
+#. Plugin Name of the plugin
+#: src/Admin/AdminMenu.php:36
+#: src/Admin/AdminMenu.php:47
+#: src/Admin/App/AdminPage.php:62
+#: src/Api/Admin/Push/PushController.php:271
+#: src/Integrations/Privacy/PrivacyTools.php:63
+#: src/Integrations/Privacy/PrivacyTools.php:77
+msgid "Quelora Comments"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://github.com/Quelora/quelora-comments"
+msgstr ""
+
+#. Description of the plugin
+msgid "Self-hosted Quelora comments: threads, likes, mentions, moderation, reports and notifications."
+msgstr ""
+
+#. Author of the plugin
+msgid "Quelora"
+msgstr ""
+
+#: quelora-comments.php:38
+msgid "Quelora Comments is incomplete: vendor/autoload.php is missing."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:56
+#: src/Admin/Status/StatusView.php:39
+#: src/Admin/Status/StatusView.php:61
+msgid "Quelora status"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:57
+#: src/Integrations/Privacy/ExportItems.php:145
+#: src/Integrations/Privacy/ExportItems.php:299
+msgid "Status"
+msgstr ""
+
+#: src/Admin/App/AdminPage.php:59
+#: src/Admin/NativeImportAction.php:63
+#: src/Admin/StatusPage.php:47
+#: src/Cloud/Export/ExportDownload.php:61
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: src/Admin/App/AdminPage.php:67
+msgid "The admin app is not built: run `npm run build` in the plugin folder."
+msgstr ""
+
+#: src/Admin/App/AdminPage.php:74
+msgid "This page requires JavaScript."
+msgstr ""
+
+#: src/Admin/App/AdminTabs.php:62
+msgid "Dashboard"
+msgstr ""
+
+#: src/Admin/App/AdminTabs.php:63
+#: src/Admin/Status/StatusView.php:229
+msgid "Posts"
+msgstr ""
+
+#: src/Admin/App/AdminTabs.php:64
+#: src/Integrations/Privacy/ExportItems.php:546
+msgid "Reports"
+msgstr ""
+
+#: src/Admin/App/AdminTabs.php:65
+msgid "Profiles"
+msgstr ""
+
+#: src/Admin/App/AdminTabs.php:66
+msgid "Trash"
+msgstr ""
+
+#: src/Admin/App/AdminTabs.php:67
+msgid "Analytics"
+msgstr ""
+
+#: src/Admin/App/AdminTabs.php:68
+#: build/blocks.js:1
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/App/AdminTabs.php:69
+#: src/Cloud/Privacy/CloudPrivacyTools.php:261
+msgid "Quelora Cloud"
+msgstr ""
+
+#: src/Admin/App/AdminTabs.php:70
+msgid "Jobs"
+msgstr ""
+
+#: src/Admin/App/AdminTabs.php:71
+msgid "Usage"
+msgstr ""
+
+#: src/Admin/App/AdminTabs.php:74
+msgid "Gamification"
+msgstr ""
+
+#: src/Admin/Editor/PostEditor.php:128
+#: build/editor-panel.js:2
+msgid "Comments"
+msgstr ""
+
+#: src/Admin/Editor/PostEditor.php:148
+#: build/editor-panel.js:2
+msgid "Show comments"
+msgstr ""
+
+#: src/Admin/Editor/PostEditor.php:149
+msgid "The post’s “Allow comments” setting (Discussion box); saved with the post."
+msgstr ""
+
+#: src/Admin/Editor/PostEditor.php:154
+#: build/editor-panel.js:2
+msgid "Comment settings…"
+msgstr ""
+
+#: src/Admin/Editor/PostEditor.php:156
+msgid "This box requires JavaScript."
+msgstr ""
+
+#. translators: %s: technical error message.
+#: src/Admin/MigrationErrorNotice.php:46
+msgid "Quelora Comments database update failed: %s"
+msgstr ""
+
+#: src/Admin/MigrationErrorNotice.php:50
+msgid "It runs again within five minutes, or at once when the plugin is deactivated and activated again."
+msgstr ""
+
+#: src/Admin/MigrationErrorNotice.php:54
+msgid "Check that the database user can create and alter tables."
+msgstr ""
+
+#: src/Admin/Notices/UpdateMessage.php:56
+msgid "Upgrade notice:"
+msgstr ""
+
+#: src/Admin/Posts/CommentsColumn.php:228
+msgid "No comments"
+msgstr ""
+
+#. translators: %s: number of comments on the post.
+#: src/Admin/Posts/CommentsColumn.php:237
+#: src/Frontend/RecentComments.php:227
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: technical error message.
+#: src/Admin/Status/StatusView.php:67
+msgid "The status could not be read: %s"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:77
+msgid "Version"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:80
+msgid "Deployed"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:84
+msgid "Database schema"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:85
+msgid "Client id"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:86
+msgid "Plugin"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:97
+msgid "Quelora Cloud: comments, members and moderation are in the cloud"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:98
+msgid "Moving to Quelora Cloud: the site still uses its own tables until the switch"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:102
+msgid "Local: comments, members and moderation are in this site's database"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:104
+#: src/Admin/Status/StatusView.php:140
+#: src/Admin/Status/StatusView.php:256
+msgid "Mode"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:106
+msgid "Quelora Cloud connection"
+msgstr ""
+
+#. translators: %s: the Quelora Cloud dashboard API address.
+#: src/Admin/Status/StatusView.php:110
+msgid "Connected to %s"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:113
+msgid "Not connected"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:117
+msgid "Public API of the widget"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:120
+msgid "This site (the cloud's is used after the switch)"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:122
+msgid "Last call to Quelora Cloud"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:125
+msgid "Cloud sync jobs"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:128
+msgid "Notification e-mails"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:130
+msgid "Sent by Quelora Cloud."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:130
+msgid "E-mails this site queued before the switch wait, and are sent if the site returns to local mode."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:134
+msgid "Sent by this site (wp_mail)"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:137
+msgid "External services"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:149
+msgid "Quelora Cloud: none (not connected; nothing is sent to it)"
+msgstr ""
+
+#. translators: %s: comma-separated host names.
+#: src/Admin/Status/StatusView.php:159
+msgid "Quelora Cloud (%s): the site and the visitors' browsers"
+msgstr ""
+
+#. translators: %s: comma-separated host names.
+#: src/Admin/Status/StatusView.php:164
+msgid "Quelora Cloud (%s): connection tests and the move only"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:176
+msgid "None yet"
+msgstr ""
+
+#. translators: %s: error code.
+#: src/Admin/Status/StatusView.php:180
+msgid "error %s"
+msgstr ""
+
+#. translators: 1: time, 2: method and path, 3: HTTP status, 4: milliseconds, 5: error, or nothing.
+#: src/Admin/Status/StatusView.php:185
+msgid "%1$s: %2$s, %3$d in %4$d ms%5$s"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:202
+msgid "Unknown: the job table cannot be read"
+msgstr ""
+
+#. translators: 1: waiting jobs, 2: jobs waiting again after a failure, 3: failed jobs.
+#: src/Admin/Status/StatusView.php:206
+msgid "%1$s waiting, %2$s retrying, %3$s failed"
+msgstr ""
+
+#. translators: 1: error code, 2: job counts.
+#: src/Admin/Status/StatusView.php:215
+msgid "Paused: Quelora Cloud refused the site key (%1$s). %2$s"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:227
+msgid "no enabled type"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:230
+msgid "Quelora posts"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:232
+msgid "Published posts of enabled types"
+msgstr ""
+
+#. translators: 1: number of posts, 2: comma-separated post type names.
+#: src/Admin/Status/StatusView.php:235
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:240
+msgid "Posts backfill"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:247
+msgid "Persistent object cache"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:248
+msgid "HTTP caching only"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:249
+msgid "No persistent object cache is installed."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:250
+msgid "Threads are cached by browsers and proxies only, and reads are not rate limited."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:254
+msgid "A persistent object cache (Redis or Memcached) is recommended."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:256
+msgid "Cache"
+msgstr ""
+
+#. translators: %s: the filter's name.
+#: src/Admin/Status/StatusView.php:269
+msgid "Named by the %s filter"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:272
+msgid "The connection's address (REMOTE_ADDR)"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:273
+msgid "Rate limits"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:274
+msgid "Client address"
+msgstr ""
+
+#. translators: %s: comma-separated header names.
+#: src/Admin/Status/StatusView.php:281
+msgid "This request came through a proxy or CDN (%s)."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:284
+msgid "The rate limits count the connection's address, so every visitor behind it shares one limit."
+msgstr ""
+
+#. translators: %s: the filter's name.
+#: src/Admin/Status/StatusView.php:290
+msgid "If the proxy is trusted, name the visitor's address with the %s filter (see the readme)."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:303
+msgid "Waiting jobs"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:304
+msgid "Running jobs"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:305
+msgid "Finished jobs"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:306
+msgid "Failed jobs"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:312
+msgid "Next queue run"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:314
+msgid "Next activity purge"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:317
+msgid "Background jobs"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:324
+msgid "Defined"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:325
+msgid "Not defined: the key is derived from the WordPress salts"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:326
+msgid "Encryption"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:329
+msgid "Secrets that no longer decrypt"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:341
+msgid "Import of WordPress comments"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:343
+msgid "Importable WordPress comments"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:345
+msgid "Approved comments, without pingbacks and trackbacks, on published posts of the enabled types."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:350
+msgid "Imported"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:352
+msgid "Skipped (no text)"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:355
+msgid "Remaining"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:356
+msgid "Import job"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:362
+#: src/Admin/Status/StatusView.php:438
+#: src/Integrations/NativeComments/ImportCommand.php:170
+msgid "The import works in local mode only: in cloud mode the comments live in Quelora Cloud."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:366
+#: src/Integrations/NativeComments/ImportCommand.php:173
+msgid "Import them in local mode, before moving to the cloud."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:376
+msgid "Copies the approved WordPress comments into Quelora, with their threads and dates."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:380
+msgid "Comments by guests become read-only history under one \"Guest\" profile."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:384
+msgid "Their names, e-mail and IP addresses are not copied."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:388
+msgid "WordPress comments are left as they are. Running the import again only imports new comments."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:396
+msgid "Import WordPress comments"
+msgstr ""
+
+#. translators: %s: technical error message.
+#: src/Admin/Status/StatusView.php:407
+#: src/Integrations/NativeComments/ImportCommand.php:158
+msgid "Last error: %s"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:412
+#: src/Admin/Status/StatusView.php:487
+msgid "Running"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:413
+#: src/Admin/Status/StatusView.php:490
+msgid "Waiting"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:414
+msgid "Failed"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:415
+#: src/Admin/Status/StatusView.php:493
+msgid "Not queued"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:432
+msgid "The import was queued. It runs in the background."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:434
+#: src/Integrations/NativeComments/ImportCommand.php:133
+msgid "An import is already queued or running."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:435
+msgid "The import could not be queued."
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:461
+msgid "Not installed"
+msgstr ""
+
+#. translators: 1: stored schema version, 2: schema version the plugin ships.
+#: src/Admin/Status/StatusView.php:466
+msgid "%1$d, update to %2$d pending"
+msgstr ""
+
+#. translators: %d: schema version.
+#: src/Admin/Status/StatusView.php:474
+msgid "%d (current)"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:502
+msgid "Not scheduled"
+msgstr ""
+
+#. translators: %s: time span, such as "2 mins".
+#: src/Admin/Status/StatusView.php:508
+msgid "due %s ago"
+msgstr ""
+
+#. translators: %s: time span, such as "2 mins".
+#: src/Admin/Status/StatusView.php:510
+msgid "in %s"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:521
+msgid "Unknown: the encryption key constant is not 64 hexadecimal characters"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:524
+msgid "Unknown: the OpenSSL extension is missing"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:64
+msgid "Quelora Comments: persistent object cache"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:68
+msgid "Quelora Comments: background jobs"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:72
+msgid "Quelora Comments: capacity"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:93
+msgid "APCu is available here: an APCu object cache drop-in works for a site on one server."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:103
+msgid "Quelora Comments uses a persistent object cache"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:104
+msgid "Thread pages, profiles and statistics are cached between requests: most reads skip the database."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:112
+msgid "A persistent object cache would lighten Quelora Comments"
+msgstr ""
+
+#. translators: 1: requests a day, 2: milliseconds.
+#: src/Admin/Usage/UsageSiteHealth.php:115
+msgid "Over the last week the plugin answered about %1$s requests a day in %2$s ms on average."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:121
+msgid "Without a persistent object cache each of them reads the database again."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:124
+msgid "Ask the host for Redis or Memcached and install its drop-in: the first step as a site grows."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:132
+msgid "Quelora Comments does not need a persistent object cache yet"
+msgstr ""
+
+#. translators: %s: requests a day.
+#: src/Admin/Usage/UsageSiteHealth.php:135
+msgid "Over the last week the plugin answered about %s requests a day."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:137
+msgid "When traffic grows, a persistent object cache (Redis or Memcached) is the first step."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:158
+msgid "Set DISABLE_WP_CRON in wp-config.php and have the server run WP-Cron every minute."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:167
+msgid "A server cron runs the background jobs of Quelora Comments"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:168
+msgid "WP-Cron is off for visits and the job queue runs on time: its jobs never slow a visitor down."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:176
+msgid "WP-Cron is disabled and nothing runs it"
+msgstr ""
+
+#. translators: %s: minutes.
+#: src/Admin/Usage/UsageSiteHealth.php:179
+msgid "DISABLE_WP_CRON is set, but the job queue has been waiting for %s minutes."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:184
+msgid "Notification e-mails, purges and other jobs do not run."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:192
+msgid "A real cron is recommended for Quelora Comments"
+msgstr ""
+
+#. translators: 1: minutes, 2: number of jobs.
+#: src/Admin/Usage/UsageSiteHealth.php:195
+msgid "Over the last week the job queue ran up to %1$s minutes late, with up to %2$s jobs waiting."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:201
+msgid "WP-Cron runs only when someone visits, inside their request."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:209
+msgid "The background jobs of Quelora Comments run on time"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:210
+msgid "WP-Cron starts with visits, which is enough for now."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:213
+msgid "As the site grows, a real cron keeps that work out of visitors' requests."
+msgstr ""
+
+#. translators: 1: a share of the limit, 2: the memory limit.
+#: src/Admin/Usage/UsageSiteHealth.php:237
+msgid "Over the last week the plugin's busiest request used %1$s of the %2$s memory limit."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:243
+msgid "Raise WP_MEMORY_LIMIT in wp-config.php or ask the host for more memory."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:251
+msgid "Quelora Comments comes close to the memory limit"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:259
+msgid "Quelora Cloud serves the comments of this site"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:260
+msgid "Comment traffic runs on Quelora Cloud's infrastructure; this site still runs its sync jobs."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:270
+msgid "The site may need more infrastructure for Quelora Comments"
+msgstr ""
+
+#. translators: 1: requests a day, 2: milliseconds.
+#: src/Admin/Usage/UsageSiteHealth.php:273
+msgid "With an object cache and a real cron, it still answered %1$s requests a day in %2$s ms."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:279
+msgid "Lower the frequency of optional work first."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:282
+msgid "If that is not enough, the site needs a bigger server, or Quelora Cloud, which brings its own."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:292
+msgid "Optional work of Quelora Comments makes many outside calls"
+msgstr ""
+
+#. translators: %s: calls a day.
+#: src/Admin/Usage/UsageSiteHealth.php:295
+msgid "Over the last week the plugin made about %s calls a day to outside services."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:300
+msgid "The Usage tab shows which; turning off what the site can do without lightens every request."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:310
+msgid "Quelora Comments uses much of the memory limit"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:318
+msgid "Quelora Comments fits this hosting"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:319
+msgid "The plugin's requests, memory and outside calls are within what this hosting serves well."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:368
+msgid "Quelora Comments could not read its usage measures"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:369
+msgid "The usage table could not be read. Quelora status shows whether the database is up to date."
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:388
+msgid "Performance"
+msgstr ""
+
+#: src/Admin/Usage/UsageSiteHealth.php:393
+msgid "See Quelora → Usage"
+msgstr ""
+
+#: src/Api/Admin/Email/EmailSettingsController.php:268
+msgid "Thanks for the article! This is a sample comment."
+msgstr ""
+
+#: src/Api/Admin/Email/EmailSettingsController.php:269
+msgid "A sample post"
+msgstr ""
+
+#: src/Api/Admin/Push/PushController.php:272
+msgid "Push notifications work on this browser."
+msgstr ""
+
+#: src/Api/Public/PublicRoutes.php:210
+#: src/Plugin.php:1169
+#: src/Plugin.php:1769
+msgid "This comment was removed."
+msgstr ""
+
+#: src/Blocks/SiteBlocks.php:180
+msgid "In cloud mode this block is hidden from visitors: Quelora Cloud serves the comments."
+msgstr ""
+
+#. translators: 1: a member's name, 2: the title of the post the member commented on, as a link.
+#: src/Blocks/SiteBlocks.php:242
+msgid "%1$s on %2$s"
+msgstr ""
+
+#: src/Blocks/SiteBlocks.php:257
+msgid "No comments to show."
+msgstr ""
+
+#: src/Blocks/SiteBlocks.php:288
+msgid "No commented posts to show."
+msgstr ""
+
+#: src/Blocks/SiteBlocks.php:311
+msgid "No commenters to show."
+msgstr ""
+
+#: src/Blocks/SiteBlocks.php:402
+#: src/Frontend/RecentComments.php:257
+#: src/Integrations/Privacy/ExportItems.php:267
+#: src/Integrations/Privacy/ExportItems.php:298
+#: src/Integrations/Privacy/ExportItems.php:326
+msgid "Member"
+msgstr ""
+
+#: src/Blocks/SiteBlocks.php:413
+msgid "(no title)"
+msgstr ""
+
+#. translators: %s: number of comments on a post or by a member, in a block's list.
+#: src/Blocks/SiteBlocks.php:423
+msgctxt "count in a block"
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Cloud/Export/ExportDownload.php:66
+msgid "No export package is ready."
+msgstr ""
+
+#: src/Cloud/Privacy/CloudPrivacyTools.php:90
+#: src/Cloud/Privacy/CloudPrivacyTools.php:109
+msgid "Quelora Comments in Quelora Cloud"
+msgstr ""
+
+#: src/Cloud/Privacy/CloudPrivacyTools.php:134
+msgid "Quelora Cloud could not export this personal data. Run the export again."
+msgstr ""
+
+#. translators: %s: the address of Quelora Cloud's privacy policy.
+#: src/Cloud/Privacy/CloudPrivacyTools.php:156
+msgid "Quelora Cloud does not offer the erasure of personal data yet: nothing was erased. See %s"
+msgstr ""
+
+#: src/Cloud/Privacy/CloudPrivacyTools.php:180
+msgid "The Quelora Cloud account is suspended: the data it holds was not erased. Run it later."
+msgstr ""
+
+#: src/Cloud/Privacy/CloudPrivacyTools.php:189
+msgid "Quelora Cloud could not erase this personal data. Run the erasure again."
+msgstr ""
+
+#. translators: %s: the address of Quelora Cloud's privacy policy.
+#: src/Cloud/Privacy/CloudPrivacyTools.php:205
+msgid "Quelora Cloud kept some of this personal data, as its privacy policy says: %s"
+msgstr ""
+
+#: src/Domain/Notifications/Email/NotificationTemplate.php:163
+msgid "If the button does not work, copy this link:"
+msgstr ""
+
+#. translators: 1: a year, 2: the site's name.
+#: src/Domain/Notifications/Email/NotificationTemplate.php:168
+msgid "© %1$s %2$s. All rights reserved."
+msgstr ""
+
+#: src/Domain/Notifications/Email/NotificationTemplate.php:172
+#: src/Frontend/EmailUnsubscribe.php:77
+#: src/Frontend/EmailUnsubscribe.php:99
+msgid "Unsubscribe"
+msgstr ""
+
+#: src/Domain/Notifications/Email/NotificationTemplate.php:175
+msgid "Privacy Policy"
+msgstr ""
+
+#: src/Extensions/Gamification/Gamification.php:591
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:146
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:228
+msgid "Coins"
+msgstr ""
+
+#: src/Extensions/Gamification/Gamification.php:592
+msgid "Coin"
+msgstr ""
+
+#: src/Extensions/Gamification/Gamification.php:596
+msgid "Novice"
+msgstr ""
+
+#: src/Extensions/Gamification/Gamification.php:597
+msgid "Seed"
+msgstr ""
+
+#: src/Extensions/Gamification/Gamification.php:598
+msgid "Thread Walker"
+msgstr ""
+
+#: src/Extensions/Gamification/Gamification.php:599
+msgid "Signal Raiser"
+msgstr ""
+
+#: src/Extensions/Gamification/Gamification.php:600
+msgid "Master"
+msgstr ""
+
+#: src/Extensions/Gamification/Gamification.php:601
+msgid "Lore Keeper"
+msgstr ""
+
+#: src/Extensions/Gamification/Gamification.php:602
+msgid "Oracle"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:70
+msgid "Quelora Comments points and items"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:147
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:229
+msgid "Points"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:148
+msgid "Points this month"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:149
+msgid "Level"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:150
+msgid "Current streak (days)"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:151
+msgid "Longest streak (days)"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:152
+msgid "Last active day"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:153
+msgid "Last streak reward"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:154
+msgid "Streak freezes"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:155
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:206
+msgid "Updated"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:175
+msgid "Item"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:176
+msgid "Quantity"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:177
+msgid "In use"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:178
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:225
+#: src/Integrations/Privacy/ExportItems.php:148
+#: src/Integrations/Privacy/ExportItems.php:168
+#: src/Integrations/Privacy/ExportItems.php:199
+#: src/Integrations/Privacy/ExportItems.php:217
+#: src/Integrations/Privacy/ExportItems.php:237
+#: src/Integrations/Privacy/ExportItems.php:268
+#: src/Integrations/Privacy/ExportItems.php:300
+#: src/Integrations/Privacy/ExportItems.php:331
+#: src/Integrations/Privacy/ExportItems.php:353
+msgid "Date"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:200
+msgid "Quest"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:201
+#: build/blocks.js:1
+msgid "Period"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:202
+msgid "Progress"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:203
+msgid "Completed"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:204
+msgid "Reward claimed"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:205
+msgid "Claimed"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:226
+#: src/Integrations/Privacy/ExportItems.php:142
+msgid "Type"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:227
+#: src/Integrations/Privacy/ExportItems.php:330
+msgid "Source"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:230
+msgid "Description"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:296
+msgid "Points and coins"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:297
+msgid "Shop items"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:298
+msgid "Quests"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:299
+msgid "Points and coins history"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:302
+msgid "The member's points, coins, level and streak in the comments."
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:303
+msgid "The items the member bought with coins."
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:304
+msgid "The member's progress in the quests of the comments."
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:305
+msgid "Every change of the member's points and coins."
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:319
+#: src/Integrations/Privacy/ExportItems.php:147
+#: src/Integrations/Privacy/ExportItems.php:524
+msgid "Yes"
+msgstr ""
+
+#: src/Extensions/Gamification/Privacy/GamificationPersonalData.php:319
+#: src/Integrations/Privacy/ExportItems.php:524
+msgid "No"
+msgstr ""
+
+#: src/Frontend/EmailUnsubscribe.php:83
+msgid "This unsubscribe link is not valid."
+msgstr ""
+
+#: src/Frontend/EmailUnsubscribe.php:84
+msgid "Open the whole link from the e-mail, or turn notifications off in your profile settings."
+msgstr ""
+
+#. translators: %s: the site's name.
+#: src/Frontend/EmailUnsubscribe.php:96
+msgid "Stop receiving notification e-mails from %s?"
+msgstr ""
+
+#: src/Frontend/EmailUnsubscribe.php:109
+msgid "Your choice could not be saved. Please try again later."
+msgstr ""
+
+#. translators: %s: the site's name.
+#: src/Frontend/EmailUnsubscribe.php:121
+msgid "You will no longer receive notification e-mails from %s."
+msgstr ""
+
+#: src/Frontend/EmailUnsubscribe.php:123
+msgid "You can turn them back on in the notification settings of your profile."
+msgstr ""
+
+#: src/Frontend/RecentComments.php:241
+msgid "Show all comments"
+msgstr ""
+
+#: src/Frontend/RecentComments.php:242
+msgid "Turn on JavaScript to read all the comments and to join the conversation."
+msgstr ""
+
+#: src/Infrastructure/Http/Admin/AdminAccess.php:84
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: src/Infrastructure/Jobs/JobScheduler.php:71
+msgid "Every minute (Quelora Comments tasks)"
+msgstr ""
+
+#: src/Integrations/NativeComments/ImportCommand.php:79
+msgid "--batch must be a number from 1 to 500."
+msgstr ""
+
+#. translators: 1: native comment id, 2: number of comments, 3: number of comments.
+#: src/Integrations/NativeComments/ImportCommand.php:87
+msgid "Read up to comment %1$d: %2$d imported, %3$d skipped."
+msgstr ""
+
+#. translators: 1: number of comments, 2: number of comments, 3: the progress line.
+#: src/Integrations/NativeComments/ImportCommand.php:105
+msgid "Imported %1$d comments, skipped %2$d without text. %3$s"
+msgstr ""
+
+#: src/Integrations/NativeComments/ImportCommand.php:134
+msgid "The import was queued; WP-Cron runs it in the background."
+msgstr ""
+
+#. translators: %s: running, waiting, failed or idle.
+#: src/Integrations/NativeComments/ImportCommand.php:155
+msgid "Background import: %s."
+msgstr ""
+
+#. translators: 1-4: numbers of comments.
+#: src/Integrations/NativeComments/ImportCommand.php:183
+msgid "%1$d of %2$d importable comments imported, %3$d skipped, %4$d remaining."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:78
+msgid "Handle"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:79
+msgid "First name"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:80
+msgid "Last name"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:81
+msgid "Email"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:82
+msgid "Picture"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:83
+msgid "Background image"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:84
+msgid "Locale"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:85
+msgid "Interface language"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:86
+msgid "Theme"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:87
+msgid "Notifications in the comment area"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:88
+msgid "Email notifications"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:89
+msgid "Push notifications"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:90
+msgid "Notifications of replies"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:91
+msgid "Notifications of likes"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:92
+msgid "Activity visible to"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:93
+msgid "Banned"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:94
+msgid "Profile created"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:95
+msgid "Last activity"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:141
+#: src/Integrations/Privacy/ExportItems.php:143
+#: src/Integrations/Privacy/ExportItems.php:198
+#: src/Integrations/Privacy/ExportItems.php:325
+msgid "Comment"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:144
+#: src/Integrations/Privacy/ExportItems.php:498
+msgid "Reply"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:146
+msgid "Language"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:147
+msgid "Audio"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:167
+msgid "Comment ID"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:169
+msgid "Size"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:170
+msgid "Recording"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:196
+msgid "Liked"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:197
+#: src/Integrations/Privacy/ExportItems.php:469
+msgid "Post"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:236
+msgid "Blocked member"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:264
+msgid "Relation"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:265
+#: src/Integrations/Privacy/ExportItems.php:544
+msgid "Follows"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:266
+msgid "Followed by"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:295
+msgid "Request"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:296
+msgid "Sent"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:297
+msgid "Received"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:301
+msgid "Answered"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:323
+msgid "Reported"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:328
+msgid "Reason"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:329
+msgid "Details"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:350
+msgid "Notification"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:351
+msgid "From"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:352
+msgid "About"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:371
+msgid "Push service address"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:372
+msgid "Platform"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:373
+msgid "Subscribed"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:374
+msgid "Last updated"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:398
+msgid "Website"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:406
+msgid "Who can see WhatsApp"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:407
+msgid "Everyone"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:408
+msgid "Only me"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:409
+msgid "Followers"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:470
+msgid "Post URL"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:480
+msgid "Published"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:484
+msgid "Pending approval"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:488
+msgid "Deleted by its author"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:489
+msgid "Hidden by a moderator"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:499
+msgid "Like"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:500
+msgid "Mention"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:501
+msgid "Comment on a post"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:502
+msgid "Share"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:503
+msgid "New follower"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:504
+msgid "Follow request"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:505
+msgid "Follow request approved"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:516
+msgid "Approved"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:517
+msgid "Rejected"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:518
+msgid "Pending"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:538
+msgid "Comment profile"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:539
+msgid "Comments and replies"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:540
+msgid "Likes"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:541
+msgid "Bookmarks"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:542
+msgid "Shares"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:543
+msgid "Blocked members"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:545
+msgid "Follow requests"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:547
+msgid "Push notification subscriptions"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:548
+msgid "Profile links"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:549
+msgid "Audio recordings"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:550
+msgid "Comment notifications"
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:557
+msgid "The account's profile in the comment area, with its settings."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:558
+msgid "Comments and replies written in the comment area."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:559
+msgid "Posts and comments liked in the comment area."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:560
+msgid "Posts saved in the comment area."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:561
+msgid "Posts shared from the comment area."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:562
+msgid "Members blocked in the comment area."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:563
+msgid "Members followed, and members following, in the comment area."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:564
+msgid "Requests to follow sent and received in the comment area."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:565
+msgid "Comments and members reported to the moderators."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:566
+msgid "Browsers that receive push notifications of the comment area, by their push service address."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:570
+msgid "Social accounts and website added to the profile in the comment area."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:574
+msgid "Voice recordings of audio comments, as recorded in the browser."
+msgstr ""
+
+#: src/Integrations/Privacy/ExportItems.php:575
+msgid "Notifications of other members' replies, mentions, likes and follows."
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataEraser.php:83
+msgid "Quelora Comments could not erase this personal data. Run the erasure again."
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataEraser.php:99
+msgid "Quelora Comments kept the link between the account and its anonymized profile: the member is banned."
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:61
+msgid "Quelora Comments profile"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:62
+msgid "Quelora Comments comments"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:63
+msgid "Quelora Comments likes"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:64
+msgid "Quelora Comments bookmarks"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:65
+msgid "Quelora Comments shares"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:66
+msgid "Quelora Comments blocked members"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:67
+msgid "Quelora Comments follows"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:68
+msgid "Quelora Comments follow requests"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:69
+msgid "Quelora Comments reports"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:70
+msgid "Quelora Comments notifications"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:71
+msgid "Quelora Comments push subscriptions"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:72
+msgid "Quelora Comments audio recordings"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:73
+msgid "Quelora Comments profile links"
+msgstr ""
+
+#: src/Integrations/Privacy/PersonalDataExporter.php:133
+msgid "Quelora Comments could not read this personal data. Run the export again."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:30
+msgid "Quelora Comments keeps comments and community activity in the site's database."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:31
+msgid "Outside services receive data only when an administrator turns them on."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:32
+msgid "Keep the paragraphs of the services this site uses."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:35
+msgid "Suggested text:"
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:38
+msgid "When you comment while logged in, we store your comments and replies."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:39
+msgid "We also store your likes, bookmarks and shares and the members you block."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:40
+msgid "We store the members you follow, the members who follow you and your follow requests."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:44
+msgid "We store the reports you send and the notifications addressed to you."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:45
+msgid "All of it is linked to a comment profile created from your account."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:46
+msgid "The profile holds a public handle, your name, your email address and your avatar."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:50
+msgid "It also holds any image you upload, your language and your notification settings."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:54
+msgid "Your handle, name and picture are shown with your comments."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:55
+msgid "Social accounts, a website or a WhatsApp number you add are shown in your profile only."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:59
+msgid "Your privacy settings decide which members see them."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:62
+msgid "Replies, mentions and comments on your posts are notified by email."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:63
+msgid "So are new followers, follow requests and approved requests."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:64
+msgid "You can turn email notifications off in the comment area."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:65
+msgid "Every email has an unsubscribe link."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:68
+msgid "Keep the next paragraph only if push notifications are on in Quelora → Settings."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:74
+msgid "Push notifications: if you turn them on in the comment area, your browser subscribes to them."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:78
+msgid "We store the subscription: the address of your browser's push service and its keys."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:82
+msgid "The same notifications as the emails are then sent, encrypted, through that push service."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:86
+msgid "It is run by your browser's vendor, such as Google, Mozilla, Apple or Microsoft."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:90
+msgid "It cannot read the notifications, but it learns when they are sent."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:91
+msgid "Turning push off in the comment area deletes the subscription."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:94
+msgid "Keep the next paragraph only if audio comments are on in Quelora → Settings → Audio."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:100
+msgid "Audio comments: if you record a voice comment, we store the recording with its text."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:104
+msgid "A moderator listens to every audio comment before it is published, then everyone can play it."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:108
+msgid "Deleting the comment deletes the recording."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:111
+msgid "Keep the next paragraph only if transcription is on in Quelora → Settings → Audio."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:117
+msgid "Your browser turns the recording into text with its own speech recognition service."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:121
+msgid "That service receives your voice: it is run by your browser's vendor, such as Google for Chrome."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:125
+msgid "This site sends it nothing."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:128
+msgid "You can ask for an export or the erasure of this data."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:129
+msgid "On erasure, the text of your comments is replaced by a removal notice."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:130
+msgid "Their recordings are deleted."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:131
+msgid "Replies to your comments stay readable."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:132
+msgid "The rest of your activity is deleted and your comment profile is anonymized."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:133
+msgid "If you are banned from commenting, the anonymized profile stays linked to your account."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:137
+msgid "This keeps the ban in force."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:140
+msgid "We count the comment pages each IP address reads, to stop automated copying of the comments."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:144
+msgid "These counts are kept for 24 hours and are then deleted; they are not linked to your profile."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:150
+msgid "Avatars: the picture shown with your comments is the avatar of your account."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:151
+msgid "Browsers may load it from Gravatar, whose address for it holds a hash of your email address."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:157
+msgid "Keep the next paragraph only if this site is connected to Quelora Cloud."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:160
+msgid "Quelora Cloud: this site keeps its comments and community data in Quelora Cloud."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:164
+msgid "Your browser sends your comments and other actions there directly, with your IP address."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:168
+msgid "This site sends it the profile of every account on this site, whether or not it comments."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:172
+msgid "A profile holds the account's identifier, name, email address, avatar and language."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:176
+msgid "It also sends the title, excerpt and address of each post."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:177
+msgid "Quelora Cloud checks new comments and sends the notification emails."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:178
+msgid "Your export and erasure requests are passed on to Quelora Cloud."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:179
+msgid "The captcha, moderation, translation and GIF services below then work through Quelora Cloud."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:185
+msgid "Spam checks: if this site uses the Akismet plugin, new comments go to Akismet."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:189
+msgid "Akismet receives the text, your display name and your IP address."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:190
+msgid "It also receives your browser's user agent and the page address."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:193
+msgid "Captcha: your browser may load Cloudflare Turnstile or Google reCAPTCHA."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:194
+msgid "When you comment, your captcha answer and IP address go to that service."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:198
+msgid "Toxicity scoring: when it is on, new and edited comments are scored."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:199
+msgid "Their text goes to Google's Perspective API or to this site's Detoxifi service."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:205
+msgid "AI moderation: when it is on, new and edited comments are checked."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:206
+msgid "Their text goes to OpenAI, Google Gemini, xAI Grok or DeepSeek."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:209
+msgid "Name the language model service this site uses and link its privacy policy."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:212
+msgid "Translation: a comment someone asks to translate goes to Google Cloud Translation."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:216
+msgid "Language detection: on posts with automatic translation, new comments are checked."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:220
+msgid "Their text goes to Detect Language or Google Cloud Translation."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:223
+msgid "GIFs: when they are on, what you type in the GIF search goes to Giphy."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:224
+msgid "Your browser loads the GIF images from Giphy's servers."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:227
+msgid "Keep only the services turned on in Quelora → Settings → Embeds and code."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:230
+msgid "Comments may embed videos and tracks from YouTube, Vimeo, Spotify, SoundCloud or TikTok."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:234
+msgid "Nothing is loaded from these services until you click to load it."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:235
+msgid "Your browser then loads the service's player, which receives your IP address and browser data."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:239
+msgid "The service may set cookies and record what you play under its own privacy policy."
+msgstr ""
+
+#: src/Integrations/Privacy/PrivacyPolicyText.php:243
+msgid "YouTube videos load in privacy-enhanced mode and Vimeo videos with Do Not Track."
+msgstr ""
+
+#. translators: %s: addresses of the services' privacy policies, separated by commas.
+#: src/Integrations/Privacy/PrivacyPolicyText.php:292
+msgid "Privacy policies: %s."
+msgstr ""
+
+#: src/Plugin.php:937
+msgid "Guest"
+msgstr ""
+
+#: build/blocks.js:1
+msgid "Number of items"
+msgstr ""
+
+#: build/blocks.js:1
+msgid "All time"
+msgstr ""
+
+#: build/blocks.js:1
+msgid "Last 12 months"
+msgstr ""
+
+#: build/blocks.js:1
+msgid "Last 30 days"
+msgstr ""
+
+#: build/blocks.js:1
+msgid "Last 7 days"
+msgstr ""
+
+#: build/blocks.js:1
+msgid "Show avatars"
+msgstr ""
+
+#: build/blocks.js:1
+msgid "Words of each comment"
+msgstr ""
+
+#: build/blocks.js:1
+msgid "0 shows no text."
+msgstr ""
+
+#: build/editor-metabox.js:1
+#: build/editor-panel.js:1
+msgid "New comments are closed"
+msgstr ""
+
+#: build/editor-metabox.js:1
+#: build/editor-panel.js:1
+msgid "New comments are open"
+msgstr ""
+
+#: build/editor-metabox.js:1
+#: build/editor-panel.js:1
+msgid "AI moderation is on"
+msgstr ""
+
+#: build/editor-metabox.js:1
+#: build/editor-panel.js:1
+msgid "AI moderation is off"
+msgstr ""
+
+#: build/editor-metabox.js:1
+#: build/editor-panel.js:1
+msgid "The toxicity filter is on"
+msgstr ""
+
+#: build/editor-metabox.js:1
+#: build/editor-panel.js:1
+msgid "The toxicity filter is off"
+msgstr ""
+
+#. translators: 1: characters of a comment, 2: characters of a reply.
+#: build/editor-metabox.js:2
+#: build/editor-panel.js:2
+msgid "Up to %1$d characters per comment, %2$d per reply"
+msgstr ""
+
+#: build/editor-panel.js:2
+msgid "The post’s “Allow comments” setting; saved with the post."
+msgstr ""
+
+#: blocks/most-commented/block.json
+msgctxt "block title"
+msgid "Most commented posts"
+msgstr ""
+
+#: blocks/most-commented/block.json
+msgctxt "block description"
+msgid "The posts with the most comments, all time or in a recent period."
+msgstr ""
+
+#: blocks/most-commented/block.json
+#: blocks/recent-comments/block.json
+#: blocks/top-commenters/block.json
+msgctxt "block keyword"
+msgid "comments"
+msgstr ""
+
+#: blocks/most-commented/block.json
+msgctxt "block keyword"
+msgid "popular"
+msgstr ""
+
+#: blocks/most-commented/block.json
+msgctxt "block keyword"
+msgid "posts"
+msgstr ""
+
+#: blocks/recent-comments/block.json
+msgctxt "block title"
+msgid "Recent comments"
+msgstr ""
+
+#: blocks/recent-comments/block.json
+msgctxt "block description"
+msgid "The newest comments of the site's conversation, with their authors and the posts they are on."
+msgstr ""
+
+#: blocks/recent-comments/block.json
+msgctxt "block keyword"
+msgid "latest"
+msgstr ""
+
+#: blocks/recent-comments/block.json
+msgctxt "block keyword"
+msgid "conversation"
+msgstr ""
+
+#: blocks/top-commenters/block.json
+msgctxt "block title"
+msgid "Top commenters"
+msgstr ""
+
+#: blocks/top-commenters/block.json
+msgctxt "block description"
+msgid "The members who comment the most, all time or in a recent period. Members who keep their activity private are never listed."
+msgstr ""
+
+#: blocks/top-commenters/block.json
+msgctxt "block keyword"
+msgid "members"
+msgstr ""
+
+#: blocks/top-commenters/block.json
+msgctxt "block keyword"
+msgid "community"
+msgstr ""

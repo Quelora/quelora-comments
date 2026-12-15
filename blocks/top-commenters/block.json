@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "quelora-comments/top-commenters",
+	"version": "1.0.0",
+	"title": "Top commenters",
+	"category": "widgets",
+	"icon": "groups",
+	"description": "The members who comment the most, all time or in a recent period. Members who keep their activity private are never listed.",
+	"keywords": [ "comments", "members", "community" ],
+	"textdomain": "quelora-comments",
+	"attributes": {
+		"count": { "type": "integer", "default": 5 },
+		"period": {
+			"type": "string",
+			"enum": [ "all", "year", "month", "week" ],
+			"default": "all"
+		},
+		"showAvatars": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": { "background": true, "text": true, "link": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true, "lineHeight": true }
+	},
+	"editorScript": "quelora-comments-blocks",
+	"style": "quelora-comments-blocks"
+}

@@ -1,0 +1,21 @@
+{
+  "case": "public/comments/delete-invalid-id",
+  "request": {
+    "api": "public",
+    "method": "DELETE",
+    "path": "/comments/{{ENTITY}}/comment/not-a-comment/delete",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Invalid comment ID"
+    }
+  }
+}

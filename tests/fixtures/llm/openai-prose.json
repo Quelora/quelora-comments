@@ -1,0 +1,23 @@
+{
+  "id": "chatcmpl-synthetic-0004",
+  "object": "chat.completion",
+  "created": 1796688000,
+  "model": "gpt-6-luna",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "After careful review, this comment mentions Comment Rejected as a phrase but seems fine.",
+        "refusal": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 190,
+    "completion_tokens": 22,
+    "total_tokens": 212
+  }
+}

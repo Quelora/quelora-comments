@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": 403,
+    "message": "Cloud Translation API has not been used in project 000000000000 before or it is disabled.",
+    "errors": [
+      {
+        "message": "Cloud Translation API has not been used in project 000000000000 before or it is disabled.",
+        "domain": "usageLimits",
+        "reason": "accessNotConfigured"
+      }
+    ],
+    "status": "PERMISSION_DENIED"
+  }
+}

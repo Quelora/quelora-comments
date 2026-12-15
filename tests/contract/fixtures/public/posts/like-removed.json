@@ -1,0 +1,23 @@
+{
+  "case": "public/posts/like-removed",
+  "request": {
+    "api": "public",
+    "method": "PUT",
+    "path": "/posts/{{ENTITY}}/like",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "liked": false,
+      "likesCount": 0,
+      "message": "Like removed."
+    }
+  }
+}

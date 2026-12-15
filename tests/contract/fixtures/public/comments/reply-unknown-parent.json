@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/reply-unknown-parent",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/{{ENTITY}}/comment/{{UNKNOWN_ID}}/reply",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "text": "Contract fixture reply"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Parent comment not found."
+    }
+  }
+}

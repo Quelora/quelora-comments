@@ -1,0 +1,22 @@
+{
+  "case": "admin/client/users-ban-missing-cid",
+  "request": {
+    "api": "admin",
+    "method": "PATCH",
+    "path": "/client/users/{{AUTHOR_2}}/ban",
+    "query": null,
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "Client ID required"
+    }
+  }
+}

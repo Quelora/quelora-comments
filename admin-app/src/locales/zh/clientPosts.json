@@ -1,0 +1,23 @@
+{
+  "actions": "操作",
+  "cancel": "取消",
+  "category": "类别",
+  "confirmMoveToTrashText": "您确定要将此发布移动到回收站吗？",
+  "confirmMoveToTrashTitle": "移动到回收站？",
+  "date": "日期",
+  "moveToTrash": "移动到回收站",
+  "moveToTrashErrorText": "无法将帖子移动到回收站",
+  "movedToTrashSuccessText": "帖子已移至回收站",
+  "noTitle": "无标题",
+  "private": "私人",
+  "public": "公开",
+  "retry": "重试",
+  "search": "搜索...",
+  "sortAsc": "升序",
+  "sortBy": "排序方式",
+  "sortDesc": "降序",
+  "title": "客户发布",
+  "visibility": "可见性",
+  "view": "View",
+  "edit": "Edit"
+}

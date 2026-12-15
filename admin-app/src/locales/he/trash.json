@@ -1,0 +1,15 @@
+{
+  "actions": "פעולות",
+  "cancel": "בטל",
+  "category": "קטגוריה",
+  "confirmRestoreText": "האם אתה בטוח שברצונך לשחזר פריט זה?",
+  "confirmRestoreTitle": "אשר שחזור",
+  "deletedDate": "תאריך מחיקה",
+  "description": "תיאור",
+  "noDescription": "ללא תיאור",
+  "restore": "שחזר",
+  "restoreErrorText": "אירעה שגיאה בשחזור הפריט.",
+  "restoreSuccessText": "הפריט שוחזר בהצלחה.",
+  "retry": "נסה שוב",
+  "title": "פח מחזור"
+}

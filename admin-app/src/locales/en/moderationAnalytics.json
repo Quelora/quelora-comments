@@ -1,0 +1,12 @@
+{
+  "allTasks": "All Tasks",
+  "completionTokens": "Completion Tokens",
+  "filterByTask": "Filter by task",
+  "promptTokens": "Prompt Tokens",
+  "subtitle": "Token usage and associated costs with AI services.",
+  "task": "Task",
+  "title": "Moderation Analytics",
+  "tokensByTask": "Tokens by Task",
+  "tokensOverTime": "Token Usage (Over Time)",
+  "totalTokens": "Total Tokens"
+}

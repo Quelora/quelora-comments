@@ -1,0 +1,52 @@
+"use strict";(Array.isArray(globalThis.webpackChunkquelora_comments)?globalThis.webpackChunkquelora_comments:globalThis.webpackChunkquelora_comments=[]).push([[5243],{31694(r,e,t){var a=t(16290),o=t(10790);const n=(0,a.A)((0,o.jsx)("path",{d:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"}),"CheckCircle");t.d(e,["A",0,n])},67221(r,e,t){t.d(e,{A:()=>P});var a=t(51609),o=t(34164),n=t(21362),i=t(411),s=t(10382),l=t(26739),c=t(39241),u=t(1321),p=t(13202),d=t(39407),b=t(96148),m=t(1908);function f(r){return(0,m.Ay)("MuiLinearProgress",r)}(0,b.A)("MuiLinearProgress",["root","colorPrimary","colorSecondary","determinate","indeterminate","buffer","query","dashed","dashedColorPrimary","dashedColorSecondary","bar","bar1","bar2","barColorPrimary","barColorSecondary","bar1Indeterminate","bar1Determinate","bar1Buffer","bar2Indeterminate","bar2Buffer"]);var y=t(10790);const v=s.i7`
+  0% {
+    left: -35%;
+    right: 100%;
+  }
+
+  60% {
+    left: 100%;
+    right: -90%;
+  }
+
+  100% {
+    left: 100%;
+    right: -90%;
+  }
+`,h="string"!=typeof v?s.AH`
+        animation: ${v} 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+      `:null,g=s.i7`
+  0% {
+    left: -200%;
+    right: 100%;
+  }
+
+  60% {
+    left: 107%;
+    right: -8%;
+  }
+
+  100% {
+    left: 107%;
+    right: -8%;
+  }
+`,A="string"!=typeof g?s.AH`
+        animation: ${g} 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) 1.15s infinite;
+      `:null,C=s.i7`
+  0% {
+    opacity: 1;
+    background-position: 0 -23px;
+  }
+
+  60% {
+    opacity: 0;
+    background-position: 0 -23px;
+  }
+
+  100% {
+    opacity: 1;
+    background-position: -200px -23px;
+  }
+`,w="string"!=typeof C?s.AH`
+        animation: ${C} 3s infinite linear;
+      `:null,k=(r,e)=>r.vars?r.vars.palette.LinearProgress[`${e}Bg`]:"light"===r.palette.mode?r.lighten(r.palette[e].main,.62):r.darken(r.palette[e].main,.5),x=(0,l.A)("span",{name:"MuiLinearProgress",slot:"Root",overridesResolver:(r,e)=>{const{ownerState:t}=r;return[e.root,e[`color${(0,d.A)(t.color)}`],e[t.variant]]}})((0,c.A)(({theme:r})=>({position:"relative",overflow:"hidden",display:"block",height:4,zIndex:0,"@media print":{colorAdjust:"exact"},variants:[...Object.entries(r.palette).filter((0,u.A)()).map(([e])=>({props:{color:e},style:{backgroundColor:k(r,e)}})),{props:({ownerState:r})=>"inherit"===r.color&&"buffer"!==r.variant,style:{"&::before":{content:'""',position:"absolute",left:0,top:0,right:0,bottom:0,backgroundColor:"currentColor",opacity:.3}}},{props:{variant:"buffer"},style:{backgroundColor:"transparent"}},{props:{variant:"query"},style:{transform:"rotate(180deg)"}}]}))),S=(0,l.A)("span",{name:"MuiLinearProgress",slot:"Dashed",overridesResolver:(r,e)=>{const{ownerState:t}=r;return[e.dashed,e[`dashedColor${(0,d.A)(t.color)}`]]}})((0,c.A)(({theme:r})=>({position:"absolute",marginTop:0,height:"100%",width:"100%",backgroundSize:"10px 10px",backgroundPosition:"0 -23px",variants:[{props:{color:"inherit"},style:{opacity:.3,backgroundImage:"radial-gradient(currentColor 0%, currentColor 16%, transparent 42%)"}},...Object.entries(r.palette).filter((0,u.A)()).map(([e])=>{const t=k(r,e);return{props:{color:e},style:{backgroundImage:`radial-gradient(${t} 0%, ${t} 16%, transparent 42%)`}}})]})),w||{animation:`${C} 3s infinite linear`}),$=(0,l.A)("span",{name:"MuiLinearProgress",slot:"Bar1",overridesResolver:(r,e)=>{const{ownerState:t}=r;return[e.bar,e.bar1,e[`barColor${(0,d.A)(t.color)}`],("indeterminate"===t.variant||"query"===t.variant)&&e.bar1Indeterminate,"determinate"===t.variant&&e.bar1Determinate,"buffer"===t.variant&&e.bar1Buffer]}})((0,c.A)(({theme:r})=>({width:"100%",position:"absolute",left:0,bottom:0,top:0,transition:"transform 0.2s linear",transformOrigin:"left",variants:[{props:{color:"inherit"},style:{backgroundColor:"currentColor"}},...Object.entries(r.palette).filter((0,u.A)()).map(([e])=>({props:{color:e},style:{backgroundColor:(r.vars||r).palette[e].main}})),{props:{variant:"determinate"},style:{transition:"transform .4s linear"}},{props:{variant:"buffer"},style:{zIndex:1,transition:"transform .4s linear"}},{props:({ownerState:r})=>"indeterminate"===r.variant||"query"===r.variant,style:{width:"auto"}},{props:({ownerState:r})=>"indeterminate"===r.variant||"query"===r.variant,style:h||{animation:`${v} 2.1s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite`}}]}))),L=(0,l.A)("span",{name:"MuiLinearProgress",slot:"Bar2",overridesResolver:(r,e)=>{const{ownerState:t}=r;return[e.bar,e.bar2,e[`barColor${(0,d.A)(t.color)}`],("indeterminate"===t.variant||"query"===t.variant)&&e.bar2Indeterminate,"buffer"===t.variant&&e.bar2Buffer]}})((0,c.A)(({theme:r})=>({width:"100%",position:"absolute",left:0,bottom:0,top:0,transition:"transform 0.2s linear",transformOrigin:"left",variants:[...Object.entries(r.palette).filter((0,u.A)()).map(([e])=>({props:{color:e},style:{"--LinearProgressBar2-barColor":(r.vars||r).palette[e].main}})),{props:({ownerState:r})=>"buffer"!==r.variant&&"inherit"!==r.color,style:{backgroundColor:"var(--LinearProgressBar2-barColor, currentColor)"}},{props:({ownerState:r})=>"buffer"!==r.variant&&"inherit"===r.color,style:{backgroundColor:"currentColor"}},{props:{color:"inherit"},style:{opacity:.3}},...Object.entries(r.palette).filter((0,u.A)()).map(([e])=>({props:{color:e,variant:"buffer"},style:{backgroundColor:k(r,e),transition:"transform .4s linear"}})),{props:({ownerState:r})=>"indeterminate"===r.variant||"query"===r.variant,style:{width:"auto"}},{props:({ownerState:r})=>"indeterminate"===r.variant||"query"===r.variant,style:A||{animation:`${g} 2.1s cubic-bezier(0.165, 0.84, 0.44, 1) 1.15s infinite`}}]}))),P=a.forwardRef(function(r,e){const t=(0,p.b)({props:r,name:"MuiLinearProgress"}),{className:a,color:s="primary",value:l,valueBuffer:c,variant:u="indeterminate",...b}=t,m={...t,color:s,variant:u},v=(r=>{const{classes:e,variant:t,color:a}=r,o={root:["root",`color${(0,d.A)(a)}`,t],dashed:["dashed",`dashedColor${(0,d.A)(a)}`],bar1:["bar","bar1",`barColor${(0,d.A)(a)}`,("indeterminate"===t||"query"===t)&&"bar1Indeterminate","determinate"===t&&"bar1Determinate","buffer"===t&&"bar1Buffer"],bar2:["bar","bar2","buffer"!==t&&`barColor${(0,d.A)(a)}`,"buffer"===t&&`color${(0,d.A)(a)}`,("indeterminate"===t||"query"===t)&&"bar2Indeterminate","buffer"===t&&"bar2Buffer"]};return(0,n.A)(o,f,e)})(m),h=(0,i.I)(),g={},A={bar1:{},bar2:{}};if(("determinate"===u||"buffer"===u)&&void 0!==l){g["aria-valuenow"]=Math.round(l),g["aria-valuemin"]=0,g["aria-valuemax"]=100;let r=l-100;h&&(r=-r),A.bar1.transform=`translateX(${r}%)`}if("buffer"===u&&void 0!==c){let r=(c||0)-100;h&&(r=-r),A.bar2.transform=`translateX(${r}%)`}return(0,y.jsxs)(x,{className:(0,o.A)(v.root,a),ownerState:m,role:"progressbar",...g,ref:e,...b,children:["buffer"===u?(0,y.jsx)(S,{className:v.dashed,ownerState:m}):null,(0,y.jsx)($,{className:v.bar1,ownerState:m,style:A.bar1}),"determinate"===u?null:(0,y.jsx)(L,{className:v.bar2,ownerState:m,style:A.bar2})]})})},5076(r,e,t){t.d(e,{A:()=>x});var a=t(51609),o=t(34164),n=t(21362),i=t(49450),s=t(39407),l=t(26739),c=t(53356),u=t(39241),p=t(1321),d=t(13202),b=t(35124),m=t(96148),f=t(1908);function y(r){return(0,f.Ay)("MuiLink",r)}const v=(0,m.A)("MuiLink",["root","underlineNone","underlineHover","underlineAlways","button","focusVisible"]);var h=t(39612),g=t(79672);const A=({theme:r,ownerState:e})=>{const t=e.color;if("colorSpace"in r&&r.colorSpace){const a=(0,h.Yn)(r,`palette.${t}.main`)||(0,h.Yn)(r,`palette.${t}`)||e.color;return r.alpha(a,.4)}const a=(0,h.Yn)(r,`palette.${t}.main`,!1)||(0,h.Yn)(r,`palette.${t}`,!1)||e.color,o=(0,h.Yn)(r,`palette.${t}.mainChannel`)||(0,h.Yn)(r,`palette.${t}Channel`);return"vars"in r&&o?`rgba(${o} / 0.4)`:(0,g.X4)(a,.4)};var C=t(10790);const w={primary:!0,secondary:!0,error:!0,info:!0,success:!0,warning:!0,textPrimary:!0,textSecondary:!0,textDisabled:!0},k=(0,l.A)(b.A,{name:"MuiLink",slot:"Root",overridesResolver:(r,e)=>{const{ownerState:t}=r;return[e.root,e[`underline${(0,s.A)(t.underline)}`],"button"===t.component&&e.button]}})((0,u.A)(({theme:r})=>({variants:[{props:{underline:"none"},style:{textDecoration:"none"}},{props:{underline:"hover"},style:{textDecoration:"none","&:hover":{textDecoration:"underline"}}},{props:{underline:"always"},style:{textDecoration:"underline","&:hover":{textDecorationColor:"inherit"}}},{props:({underline:r,ownerState:e})=>"always"===r&&"inherit"!==e.color,style:{textDecorationColor:"var(--Link-underlineColor)"}},{props:({underline:r,ownerState:e})=>"always"===r&&"inherit"===e.color,style:r.colorSpace?{textDecorationColor:r.alpha("currentColor",.4)}:null},...Object.entries(r.palette).filter((0,p.A)()).map(([e])=>({props:{underline:"always",color:e},style:{"--Link-underlineColor":r.alpha((r.vars||r).palette[e].main,.4)}})),{props:{underline:"always",color:"textPrimary"},style:{"--Link-underlineColor":r.alpha((r.vars||r).palette.text.primary,.4)}},{props:{underline:"always",color:"textSecondary"},style:{"--Link-underlineColor":r.alpha((r.vars||r).palette.text.secondary,.4)}},{props:{underline:"always",color:"textDisabled"},style:{"--Link-underlineColor":(r.vars||r).palette.text.disabled}},{props:{component:"button"},style:{position:"relative",WebkitTapHighlightColor:"transparent",backgroundColor:"transparent",outline:0,border:0,margin:0,borderRadius:0,padding:0,cursor:"pointer",userSelect:"none",verticalAlign:"middle",MozAppearance:"none",WebkitAppearance:"none","&::-moz-focus-inner":{borderStyle:"none"},[`&.${v.focusVisible}`]:{outline:"auto"}}}]}))),x=a.forwardRef(function(r,e){const t=(0,d.b)({props:r,name:"MuiLink"}),l=(0,c.A)(),{className:u,color:p="primary",component:b="a",onBlur:m,onFocus:f,TypographyClasses:v,underline:h="always",variant:g="inherit",sx:x,...S}=t,[$,L]=a.useState(!1),P={...t,color:p,component:b,focusVisible:$,underline:h,variant:g},B=(r=>{const{classes:e,component:t,focusVisible:a,underline:o}=r,i={root:["root",`underline${(0,s.A)(o)}`,"button"===t&&"button",a&&"focusVisible"]};return(0,n.A)(i,y,e)})(P);return(0,C.jsx)(k,{color:p,className:(0,o.A)(B.root,u),classes:v,component:b,onBlur:r=>{(0,i.A)(r.target)||L(!1),m&&m(r)},onFocus:r=>{(0,i.A)(r.target)&&L(!0),f&&f(r)},ref:e,ownerState:P,variant:g,...S,sx:[...void 0===w[p]?[{color:p}]:[],...Array.isArray(x)?x:[x]],style:{...S.style,..."always"===h&&"inherit"!==p&&!w[p]&&{"--Link-underlineColor":A({theme:l,ownerState:P})}}})})}}]);

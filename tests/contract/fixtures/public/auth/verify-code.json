@@ -1,0 +1,50 @@
+{
+  "case": "public/auth/verify-code",
+  "note": "Auth routes are out of scope for the port (public-api §1 #41–#45, fixed error); recorded as original behaviour. Body contains the generated profile name (\"fixture\" + the first digits of RUN), which the normalizer does not mask; later cases rename the users to fixed handles.",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/auth/verify-code",
+    "query": null,
+    "auth": "none",
+    "body": {
+      "email": "{{FIXTURE_EMAIL}}",
+      "code": "{{OTP}}"
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Account created successfully.",
+      "token": "<jwt>",
+      "profile": {
+        "_id": "<oid:1>",
+        "author": "<hex:1>",
+        "given_name": "Fixture",
+        "family_name": "User",
+        "name": "fixtureuser",
+        "locale": "en",
+        "trust": {
+          "score": 0,
+          "level": 1,
+          "last_calc": "<datetime>"
+        },
+        "created_at": "<datetime>",
+        "updated_at": "<datetime>",
+        "visibility": "public",
+        "followerApproval": true,
+        "isFollowing": false,
+        "isFollowRequestSent": false,
+        "avatarFrameUrl": null,
+        "avatarFrameType": null,
+        "levelName": null,
+        "levelOrder": null
+      },
+      "expiresIn": "<volatile>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case": "public/comments/audio-no-audio",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/comments/audio/{{COMMENT_ID}}",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "This comment does not have an audio."
+    }
+  }
+}

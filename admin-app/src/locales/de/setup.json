@@ -1,0 +1,47 @@
+{
+  "wizard_steps": {
+    "step1": "Ihre Website",
+    "step2": "Authentifizierung",
+    "step3": "Inhalt",
+    "step4": "Loslegen"
+  },
+  "basics": {
+    "title": "Erzählen Sie uns von Ihrer Website",
+    "subtitle": "Diese Informationen helfen dabei, das Widget für Ihr Publikum zu konfigurieren.",
+    "site_name": "Website-Name",
+    "site_name_help": "z.B. Mein Nachrichtenportal",
+    "site_url": "Website-URL",
+    "language": "Standardsprache",
+    "err_site_name_required": "Website-Name ist erforderlich"
+  },
+  "auth": {
+    "title": "Authentifizierungseinrichtung",
+    "login_url": "Anmelde-URL"
+  },
+  "selectors": {
+    "title": "Wie ist Ihr Inhalt strukturiert?",
+    "subtitle": "Quelora muss wissen, wo Ihre Artikel zu finden sind.",
+    "mode_deterministic": "Ich gebe die Selektoren an",
+    "mode_deterministic_desc": "Sie geben genaue CSS-Selektoren an. Empfohlen für individuell entwickelte Websites.",
+    "selector_label": "Artikel-Container-Selektor",
+    "selector_help": "CSS-Selektor, der jeden Artikel umschließt (z.B. article, .post-card)",
+    "id_attribute_label": "Artikel-ID-Attribut",
+    "id_attribute_help": "HTML-Attribut zur eindeutigen Identifizierung jedes Artikels (z.B. id, data-url, href)",
+    "position_label": "Position der Interaktionsleiste",
+    "position_before": "Vor dem Artikel",
+    "position_after": "Nach dem Artikel",
+    "position_inside": "Im Artikel",
+    "relative_to_label": "Relativ zu positionieren",
+    "relative_to_help": "CSS-Selektor im Artikel, wo die Leiste eingefügt wird (z.B. .entry-footer)",
+    "err_selector_required": "Artikel-Selektor ist erforderlich"
+  },
+  "integration": {
+    "title": "Alles bereit!",
+    "go_dashboard": "Zum Dashboard"
+  },
+  "nav": {
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Einrichtung abschließen"
+  }
+}

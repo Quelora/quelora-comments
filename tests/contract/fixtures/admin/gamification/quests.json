@@ -1,0 +1,22 @@
+{
+  "case": "admin/gamification/quests",
+  "note": "Recorded from the reference cloud with read-only requests (task 7.6): a member with one comment (150 XP, 2 coins, a 1-day streak), the site currency Gambetas, the seven default levels with the first renamed Novicio.",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/gamification/quests",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": []
+  }
+}

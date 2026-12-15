@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/create-unknown-entity",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/{{UNKNOWN_ID}}/comment",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "text": "Contract fixture comment"
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Post not found."
+    }
+  }
+}

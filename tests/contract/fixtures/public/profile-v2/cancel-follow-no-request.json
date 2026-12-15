@@ -1,0 +1,22 @@
+{
+  "case": "public/profile-v2/cancel-follow-no-request",
+  "request": {
+    "api": "public",
+    "method": "DELETE",
+    "path": "/profile/{{AUTHOR_2}}/cancel-follow",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "status": "ok",
+      "message": "No pending request found."
+    }
+  }
+}

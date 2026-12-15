@@ -1,0 +1,52 @@
+# Smoke-test environment for the minimum supported versions: PHP 8.0, WordPress 6.6 (decision D62 in the plan),
+# MySQL 5.7 or MariaDB 10.3. Development-only credentials; bound to 127.0.0.1.
+#
+# The official images stopped publishing PHP 8.0 variants in November 2023: there is no WordPress 6.6 image on
+# PHP 8.0, and `wordpress:php8.0-apache` contains WordPress 6.4.x. tests/compat/smoke.sh updates core to the latest
+# 6.6.x through the `cli` service before testing.
+#
+# Usage (from the repository root): npm run verify:compat   (or: bash tests/compat/smoke.sh mysql:5.7)
+services:
+  db:
+    image: ${DB_IMAGE:-mysql:5.7}
+    platform: linux/amd64 # mysql:5.7 has no arm64 image
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wp
+      MYSQL_PASSWORD: wp
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  wordpress:
+    image: ${WP_IMAGE:-wordpress:php8.0-apache}
+    ports: ["127.0.0.1:8890:80"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DEBUG: "1"
+    volumes:
+      - html:/var/www/html
+      - ../../:/var/www/html/wp-content/plugins/quelora-comments:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  cli:
+    image: ${CLI_IMAGE:-wordpress:cli-php8.0}
+    user: "33:33"
+    environment:
+      HOME: /tmp
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - html:/var/www/html
+      - ../../:/var/www/html/wp-content/plugins/quelora-comments:ro
+    depends_on: [wordpress]
+volumes:
+  html:

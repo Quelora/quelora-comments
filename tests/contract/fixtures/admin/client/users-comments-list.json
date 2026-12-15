@@ -1,0 +1,147 @@
+{
+  "case": "admin/client/users-comments-list",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/users/{{AUTHOR}}/comments-list",
+    "query": {
+      "cid": "{{CID}}",
+      "page": 1,
+      "limit": 10
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": {
+        "comments": [
+          {
+            "_id": "<oid:1>",
+            "post": {
+              "_id": "<oid:4>",
+              "entity": "<oid:2>",
+              "title": "Contract fixture post"
+            },
+            "entity": "<oid:2>",
+            "parent": "<oid:3>",
+            "root": "<oid:6>",
+            "profile_id": "<oid:5>",
+            "author": "<hex:1>",
+            "text": "Contract fixture nested reply",
+            "language": "es",
+            "repliesCount": 0,
+            "likesCount": 0,
+            "visible": true,
+            "trust_snapshot": {
+              "level": 1,
+              "initial_score": 0
+            },
+            "hasAudio": false,
+            "ranking_score": 0,
+            "created_at": "<datetime>",
+            "updated_at": "<datetime>",
+            "translates": [],
+            "__v": 0
+          },
+          {
+            "_id": "<oid:7>",
+            "post": {
+              "_id": "<oid:4>",
+              "entity": "<oid:2>",
+              "title": "Contract fixture post"
+            },
+            "entity": "<oid:2>",
+            "parent": "<oid:6>",
+            "root": "<oid:6>",
+            "profile_id": "<oid:5>",
+            "author": "<hex:1>",
+            "text": "Contract fixture reply",
+            "language": "es",
+            "repliesCount": 0,
+            "likesCount": 0,
+            "visible": true,
+            "trust_snapshot": {
+              "level": 1,
+              "initial_score": 0
+            },
+            "hasAudio": false,
+            "ranking_score": 0,
+            "created_at": "<datetime>",
+            "updated_at": "<datetime>",
+            "translates": [],
+            "__v": 0
+          },
+          {
+            "_id": "<oid:8>",
+            "post": {
+              "_id": "<oid:4>",
+              "entity": "<oid:2>",
+              "title": "Contract fixture post"
+            },
+            "entity": "<oid:2>",
+            "parent": null,
+            "root": "<oid:8>",
+            "profile_id": "<oid:5>",
+            "author": "<hex:1>",
+            "text": "Contract fixture comment to delete",
+            "language": "es",
+            "repliesCount": 0,
+            "likesCount": 0,
+            "visible": false,
+            "trust_snapshot": {
+              "level": 1,
+              "initial_score": 0
+            },
+            "hasAudio": false,
+            "ranking_score": 0,
+            "created_at": "<datetime>",
+            "updated_at": "<datetime>",
+            "translates": [],
+            "__v": 0
+          },
+          {
+            "_id": "<oid:6>",
+            "post": {
+              "_id": "<oid:4>",
+              "entity": "<oid:2>",
+              "title": "Contract fixture post"
+            },
+            "entity": "<oid:2>",
+            "parent": null,
+            "root": "<oid:6>",
+            "profile_id": "<oid:5>",
+            "author": "<hex:1>",
+            "text": "Contract fixture comment (edited)",
+            "language": "es",
+            "repliesCount": 2,
+            "likesCount": 1,
+            "visible": true,
+            "trust_snapshot": {
+              "level": 1,
+              "initial_score": 0
+            },
+            "hasAudio": false,
+            "ranking_score": 0,
+            "created_at": "<datetime>",
+            "updated_at": "<datetime>",
+            "translates": [],
+            "__v": 0
+          }
+        ],
+        "pagination": {
+          "totalItems": 4,
+          "totalPages": 1,
+          "currentPage": 1,
+          "itemsPerPage": 10
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+name: Minimum versions
+
+# Activates the plugin on the oldest supported stack (tests/compat/docker-compose.yml). Manual runs only: run it
+# before a release, or when a change touches activation, the schema or tests/compat/. Needs no secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  activate:
+    name: PHP 8.0, WordPress 6.6, ${{ matrix.db }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        db: ['mysql:5.7', 'mariadb:10.3']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          coverage: none
+          tools: composer:v2
+      - name: Install the runtime autoloader only
+        run: composer install --no-dev --optimize-autoloader --no-progress
+      # Same script as `npm run verify:compat` locally.
+      - name: Activate on PHP 8.0 + WordPress 6.6, check the schema version, deactivate
+        run: bash tests/compat/smoke.sh '${{ matrix.db }}'

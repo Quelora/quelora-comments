@@ -1,0 +1,73 @@
+{
+  "title": "Jobs",
+  "subtitle": "Gestion des tâches planifiées",
+  "tabs": {
+    "jobs": "Jobs",
+    "logs": "Journaux d'exécution"
+  },
+  "columns": {
+    "job": "Job",
+    "queue": "File",
+    "enabled": "Activé",
+    "cron": "Cron",
+    "last_status": "Dernier statut",
+    "last_run": "Dernière exécution",
+    "duration": "Durée",
+    "actions": "Actions"
+  },
+  "actions": {
+    "trigger": "Déclencher",
+    "edit": "Modifier"
+  },
+  "status": {
+    "success": "Succès",
+    "failed": "Échec",
+    "running": "En cours",
+    "unknown": "Inconnu"
+  },
+  "edit_dialog": {
+    "title": "Modifier le Job",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "section_general": "Général",
+    "section_weights": "Pondérations"
+  },
+  "trigger_dialog": {
+    "title": "Déclencher le Job",
+    "message": "Déclencher manuellement \"{{jobKey}}\" ? Une exécution immédiate sera mise en file d'attente.",
+    "confirm": "Déclencher",
+    "cancel": "Annuler"
+  },
+  "logs": {
+    "columns": {
+      "job": "Job",
+      "client": "Client",
+      "status": "Statut",
+      "started": "Début",
+      "completed": "Fin",
+      "duration": "Durée",
+      "error": "Erreur",
+      "output": "Output"
+    },
+    "filters": {
+      "job_name": "Nom du Job",
+      "status": "Statut",
+      "all_statuses": "Tous les statuts"
+    },
+    "no_error": "—"
+  },
+  "readonly_badge": "Lecture seule",
+  "ms": "ms",
+  "errors": {
+    "load": "Échec du chargement des jobs",
+    "update": "Échec de la mise à jour du job",
+    "trigger": "Échec du déclenchement du job",
+    "logs": "Échec du chargement des journaux"
+  },
+  "success": {
+    "trigger": "Job déclenché avec succès",
+    "update": "Job mis à jour"
+  },
+  "refresh": "Actualiser",
+  "sidebar": "Jobs"
+}

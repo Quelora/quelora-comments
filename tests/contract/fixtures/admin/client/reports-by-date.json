@@ -1,0 +1,145 @@
+{
+  "case": "admin/client/reports-by-date",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/reports",
+    "query": {
+      "cid": "{{CID}}",
+      "page": 1,
+      "limit": 10,
+      "sort": "created_at",
+      "order": "asc"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": {
+        "reports": [
+          {
+            "reports": [
+              {
+                "report_type": "spam"
+              }
+            ],
+            "_id": "<oid:1>",
+            "target_id": "<oid:2>",
+            "target_type": "comment",
+            "context_id": "<oid:3>",
+            "status": "pending",
+            "created_at": "<datetime>",
+            "post": {
+              "_id": "<oid:3>",
+              "cid": "<cid>",
+              "title": "Contract fixture post"
+            },
+            "reported_profile_doc": {
+              "_id": "<oid:4>",
+              "cid": "<cid>",
+              "name": "fixturetwo",
+              "email": "<fixture-email-2>",
+              "isBanned": false,
+              "author": "<hex:1>"
+            },
+            "report_count": 1,
+            "comment": {
+              "_id": "<oid:2>",
+              "text": "Contract fixture comment from the second user",
+              "visible": true
+            }
+          },
+          {
+            "reports": [
+              {
+                "report_type": "other"
+              }
+            ],
+            "_id": "<oid:5>",
+            "target_id": "<oid:6>",
+            "target_type": "comment",
+            "context_id": "<oid:3>",
+            "status": "pending",
+            "created_at": "<datetime>",
+            "post": {
+              "_id": "<oid:3>",
+              "cid": "<cid>",
+              "title": "Contract fixture post"
+            },
+            "reported_profile_doc": {
+              "_id": "<oid:7>",
+              "cid": "<cid>",
+              "name": "fixtureone",
+              "email": "<fixture-email>",
+              "isBanned": false,
+              "author": "<hex:2>"
+            },
+            "report_count": 1,
+            "comment": {
+              "_id": "<oid:6>",
+              "text": "Contract fixture reply",
+              "visible": true
+            }
+          },
+          {
+            "reports": [
+              {
+                "report_type": "spam"
+              }
+            ],
+            "_id": "<oid:8>",
+            "target_id": "<oid:4>",
+            "target_type": "profile",
+            "context_id": null,
+            "status": "pending",
+            "created_at": "<datetime>",
+            "reported_profile_doc": {
+              "_id": "<oid:4>",
+              "cid": "<cid>",
+              "name": "fixturetwo",
+              "email": "<fixture-email-2>",
+              "isBanned": false,
+              "author": "<hex:1>"
+            },
+            "report_count": 1
+          },
+          {
+            "reports": [
+              {
+                "report_type": "offensive"
+              }
+            ],
+            "_id": "<oid:9>",
+            "target_id": "<oid:7>",
+            "target_type": "profile",
+            "context_id": null,
+            "status": "pending",
+            "created_at": "<datetime>",
+            "reported_profile_doc": {
+              "_id": "<oid:7>",
+              "cid": "<cid>",
+              "name": "fixtureone",
+              "email": "<fixture-email>",
+              "isBanned": false,
+              "author": "<hex:2>"
+            },
+            "report_count": 1
+          }
+        ],
+        "pagination": {
+          "totalItems": 4,
+          "totalPages": 1,
+          "currentPage": 1,
+          "itemsPerPage": 10
+        }
+      }
+    }
+  }
+}

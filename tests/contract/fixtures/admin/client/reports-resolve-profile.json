@@ -1,0 +1,48 @@
+{
+  "case": "admin/client/reports-resolve-profile",
+  "request": {
+    "api": "admin",
+    "method": "PATCH",
+    "path": "/client/reports/{{PROFILE_REPORT_ID}}/resolve",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "resolution_reason": "Synthetic resolution."
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": {
+        "_id": "<oid:1>",
+        "target_id": "<oid:2>",
+        "target_type": "profile",
+        "reported_profile": {
+          "_id": "<oid:2>",
+          "cid": "<cid>"
+        },
+        "context_id": null,
+        "reports": [
+          {
+            "profile_id": "<oid:4>",
+            "report_type": "spam",
+            "reason": "Synthetic member report.",
+            "source": "chat",
+            "created_at": "<datetime>",
+            "_id": "<oid:3>"
+          }
+        ],
+        "status": "resolved",
+        "resolution_reason": "Synthetic resolution.",
+        "created_at": "<datetime>",
+        "updated_at": "<datetime>",
+        "__v": 0
+      }
+    }
+  }
+}

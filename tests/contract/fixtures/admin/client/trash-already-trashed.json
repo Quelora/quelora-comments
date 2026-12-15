@@ -1,0 +1,24 @@
+{
+  "case": "admin/client/trash-already-trashed",
+  "request": {
+    "api": "admin",
+    "method": "PATCH",
+    "path": "/client/trash",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "entity": "f1f1f1f1f1f1f1f1f1f10004",
+      "cid": "{{CID}}"
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Post not found"
+    }
+  }
+}

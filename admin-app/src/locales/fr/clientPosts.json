@@ -1,0 +1,23 @@
+{
+  "actions": "Actions",
+  "cancel": "Annuler",
+  "category": "Catégorie",
+  "confirmMoveToTrashText": "Êtes-vous sûr de vouloir déplacer cette publication vers la corbeille ?",
+  "confirmMoveToTrashTitle": "Déplacer vers la corbeille ?",
+  "date": "Date",
+  "moveToTrash": "Déplacer vers la corbeille",
+  "moveToTrashErrorText": "Impossible de déplacer la publication vers la corbeille",
+  "movedToTrashSuccessText": "La publication a été déplacée vers la corbeille",
+  "noTitle": "Aucun titre",
+  "private": "Privé",
+  "public": "Public",
+  "retry": "Réessayer",
+  "search": "Rechercher...",
+  "sortAsc": "Ordre croissant",
+  "sortBy": "Trier par",
+  "sortDesc": "Ordre décroissant",
+  "title": "Publications du client",
+  "visibility": "Visibilité",
+  "view": "View",
+  "edit": "Edit"
+}

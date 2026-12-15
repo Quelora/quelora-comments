@@ -1,0 +1,13 @@
+{
+  "data": {
+    "detections": [
+      [
+        {
+          "language": "es",
+          "isReliable": false,
+          "confidence": 1
+        }
+      ]
+    ]
+  }
+}

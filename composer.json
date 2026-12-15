@@ -1,0 +1,79 @@
+{
+    "name": "quelora/quelora-comments",
+    "description": "Self-hosted Quelora comments for WordPress.",
+    "type": "wordpress-plugin",
+    "license": "MIT",
+    "homepage": "https://github.com/Quelora/quelora-comments",
+    "support": {
+        "issues": "https://github.com/Quelora/quelora-comments/issues",
+        "source": "https://github.com/Quelora/quelora-comments",
+        "security": "https://github.com/Quelora/quelora-comments/blob/main/SECURITY.md"
+    },
+    "require": {
+        "php": ">=8.0"
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^9.6",
+        "squizlabs/php_codesniffer": "^3.13",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "wp-coding-standards/wpcs": "^3.1",
+        "wp-phpunit/wp-phpunit": "^6.6 || ^7.0",
+        "yoast/phpunit-polyfills": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Quelora\\Comments\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Quelora\\Comments\\Tests\\Unit\\": "tests/unit/",
+            "Quelora\\Comments\\Tests\\Integration\\": "tests/integration/",
+            "Quelora\\Comments\\Tests\\Contract\\": "tests/contract/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.0.30"
+        },
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "lint": "phpcs",
+        "lint:fix": "phpcbf",
+        "lint:guard": "@php tests/phpcs/assert-rejects-unprepared-sql.php",
+        "analyse": "phpstan analyse --memory-limit=1G --no-progress",
+        "test:unit": "phpunit --testsuite unit",
+        "test:integration": [
+            "@putenv QUELORA_TESTS_SUITE=integration",
+            "phpunit --testsuite integration"
+        ],
+        "test:integration:multisite": [
+            "@putenv QUELORA_TESTS_SUITE=integration",
+            "@putenv WP_MULTISITE=1",
+            "phpunit --testsuite integration"
+        ],
+        "verify": [
+            "@lint",
+            "@lint:guard",
+            "@analyse",
+            "@test:unit"
+        ]
+    },
+    "scripts-descriptions": {
+        "lint": "Run PHPCS with the project ruleset.",
+        "lint:fix": "Fix what PHPCBF can fix automatically.",
+        "lint:guard": "Check that the ruleset rejects unprepared SQL.",
+        "analyse": "Run PHPStan (level 6, WordPress extension).",
+        "test:unit": "Run unit tests (no WordPress).",
+        "test:integration": "Run integration tests with the WordPress test suite (needs a database).",
+        "test:integration:multisite": "Run the integration tests again with WordPress in multisite mode.",
+        "verify": "Run every host-side PHP check: PHPCS, the unprepared-SQL guard, PHPStan and unit tests."
+    }
+}

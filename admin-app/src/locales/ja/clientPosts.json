@@ -1,0 +1,23 @@
+{
+  "actions": "アクション",
+  "cancel": "キャンセル",
+  "category": "カテゴリ",
+  "confirmMoveToTrashText": "この投稿をゴミ箱に移動してもよろしいですか？",
+  "confirmMoveToTrashTitle": "ゴミ箱に移動しますか？",
+  "date": "日付",
+  "moveToTrash": "ゴミ箱に移動",
+  "moveToTrashErrorText": "投稿をゴミ箱に移動できませんでした",
+  "movedToTrashSuccessText": "投稿がゴミ箱に移動されました",
+  "noTitle": "タイトルなし",
+  "private": "プライベート",
+  "public": "パブリック",
+  "retry": "再試行",
+  "search": "検索...",
+  "sortAsc": "昇順",
+  "sortBy": "並べ替え基準",
+  "sortDesc": "降順",
+  "title": "クライアントの投稿",
+  "visibility": "可視性",
+  "view": "View",
+  "edit": "Edit"
+}

@@ -1,0 +1,26 @@
+{
+  "case": "public/profile/report-unknown",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/profile/f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0/report",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "reason": "spam"
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": {
+        "message": "Profile not found",
+        "status": 500
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "case": "public/auth/verify-code-no-pending",
+  "note": "Auth routes are out of scope for the port (public-api §1 #41–#45, fixed error); recorded as original behaviour.",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/auth/verify-code",
+    "query": null,
+    "auth": "none",
+    "body": {
+      "email": "nobody-{{RUN}}@example.test",
+      "code": "123456"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": "{{codeExpired}}"
+    }
+  }
+}

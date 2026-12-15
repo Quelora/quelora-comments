@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": 400,
+    "message": "Attribute SEVERE_TOXICITY does not support request languages: xx",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.commentanalyzer.v1alpha1.Error",
+        "errorType": "LANGUAGE_NOT_SUPPORTED_BY_ATTRIBUTE",
+        "languageNotSupportedByAttributeError": { "detectedLanguages": ["xx"], "attribute": "SEVERE_TOXICITY" }
+      }
+    ]
+  }
+}

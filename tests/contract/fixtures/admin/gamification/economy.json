@@ -1,0 +1,195 @@
+{
+  "case": "admin/gamification/economy",
+  "note": "Recorded from the reference cloud with read-only requests (task 7.6): a member with one comment (150 XP, 2 coins, a 1-day streak), the site currency Gambetas, the seven default levels with the first renamed Novicio. The default range: the last 30 days and today.",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/gamification/economy",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": true,
+      "stats": {
+        "currency": {
+          "name": "Gambetas",
+          "symbol": "⚽",
+          "singularName": "Gambeta"
+        },
+        "totalCirculation": 2,
+        "totalLifetimeMinted": 150,
+        "flowStats": {
+          "minted_period": 2,
+          "burned_period": 0,
+          "transactions_period": 1
+        },
+        "dailyStats": [
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 0,
+            "burned": 0
+          },
+          {
+            "date": "<date>",
+            "minted": 2,
+            "burned": 0
+          }
+        ]
+      }
+    }
+  }
+}

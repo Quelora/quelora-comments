@@ -1,0 +1,21 @@
+{
+  "case": "public/comments/like-unauthenticated",
+  "request": {
+    "api": "public",
+    "method": "PUT",
+    "path": "/comments/{{ENTITY}}/comment/{{COMMENT_ID}}/like",
+    "query": null,
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Authorization token missing or malformed."
+    }
+  }
+}

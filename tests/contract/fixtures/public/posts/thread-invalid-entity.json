@@ -1,0 +1,21 @@
+{
+  "case": "public/posts/thread-invalid-entity",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/not-an-entity/thread",
+    "query": null,
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Invalid entity ID."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "case": "public/posts/nested-unknown-comment",
+  "note": "Original answers 500 shape C via next(error); public-api §4.3 allows 400/404 for the port.",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/{{ENTITY}}/nested",
+    "query": {
+      "commentId": "{{UNKNOWN_ID}}"
+    },
+    "auth": "none",
+    "body": null
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "error": {
+        "message": "Comment not found or not visible",
+        "status": 500
+      }
+    }
+  }
+}

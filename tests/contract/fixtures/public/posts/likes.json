@@ -1,0 +1,38 @@
+{
+  "case": "public/posts/likes",
+  "request": {
+    "api": "public",
+    "method": "GET",
+    "path": "/posts/likes/{{ENTITY}}",
+    "query": null,
+    "auth": "user2",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "totalLikes": 1,
+      "viewsCount": 0,
+      "displayedLikes": 1,
+      "likes": [
+        {
+          "profileId": "<oid:1>",
+          "author": "<hex:1>",
+          "name": "fixtureone",
+          "given_name": "Fixture",
+          "family_name": "User",
+          "picture": "",
+          "locale": "en",
+          "created_at": "<datetime>",
+          "isFollowing": false,
+          "isFollower": false,
+          "isFollowRequestSent": false
+        }
+      ]
+    }
+  }
+}

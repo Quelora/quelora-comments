@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "quelora-comments/most-commented",
+	"version": "1.0.0",
+	"title": "Most commented posts",
+	"category": "widgets",
+	"icon": "chart-bar",
+	"description": "The posts with the most comments, all time or in a recent period.",
+	"keywords": [ "comments", "popular", "posts" ],
+	"textdomain": "quelora-comments",
+	"attributes": {
+		"count": { "type": "integer", "default": 5 },
+		"period": {
+			"type": "string",
+			"enum": [ "all", "year", "month", "week" ],
+			"default": "all"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": { "background": true, "text": true, "link": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true, "lineHeight": true }
+	},
+	"editorScript": "quelora-comments-blocks",
+	"style": "quelora-comments-blocks"
+}

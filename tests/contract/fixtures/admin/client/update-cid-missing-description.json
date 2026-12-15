@@ -1,0 +1,25 @@
+{
+  "case": "admin/client/update-cid-missing-description",
+  "request": {
+    "api": "admin",
+    "method": "PUT",
+    "path": "/client/update-cid",
+    "query": null,
+    "auth": "admin",
+    "body": {
+      "cid": "{{CID}}",
+      "description": "   "
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "error": "Valid description is required"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "case": "admin/user/clients",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/user/clients",
+    "query": null,
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "clients": [
+        {
+          "cid": "<cid>",
+          "description": "Demo",
+          "apiUrl": "https://api.quelora.local",
+          "siteUrl": "https://demo.quelora.local",
+          "config": "<aes-cbc>",
+          "postConfig": "<aes-cbc>",
+          "vapid": "<aes-cbc>",
+          "email": "<aes-cbc>",
+          "turn": "<aes-cbc>",
+          "nostr": "<aes-cbc>",
+          "p2p": "<aes-cbc>",
+          "resilience": "<aes-cbc>",
+          "enterpriseModules": [],
+          "communityPlugins": []
+        }
+      ]
+    }
+  }
+}

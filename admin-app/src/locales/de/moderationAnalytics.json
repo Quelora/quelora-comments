@@ -1,0 +1,12 @@
+{
+  "allTasks": "Alle Aufgaben",
+  "completionTokens": "Vervollständigungs-Token",
+  "filterByTask": "Nach Aufgabe filtern",
+  "promptTokens": "Prompt-Token",
+  "subtitle": "Token-Nutzung und damit verbundene Kosten für KI-Dienste.",
+  "task": "Aufgabe",
+  "title": "Moderationsanalysen",
+  "tokensByTask": "Token nach Aufgabe",
+  "tokensOverTime": "Token-Nutzung (über die Zeit)",
+  "totalTokens": "Gesamt-Token"
+}

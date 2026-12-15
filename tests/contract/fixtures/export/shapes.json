@@ -1,0 +1,852 @@
+{
+	"generatedBy": "export-shapes recorder of the reference stack (not part of this repository)",
+	"note": "Field paths and BSON types only. Mixed subtrees are not descended. `always`: object paths (outside arrays) present in every sampled and model document.",
+	"mongoose": "8.24.12",
+	"collections": {
+		"posts": {
+			"sources": {
+				"mongoexport": 29,
+				"model": 2
+			},
+			"mixed": [
+				"config",
+				"metadata"
+			],
+			"always": [
+				"_id",
+				"cid",
+				"commentCount",
+				"created_at",
+				"deletion",
+				"deletion.movedBy",
+				"deletion.movedToTrashAt",
+				"deletion.scheduledPurgeAt",
+				"deletion.status",
+				"entity",
+				"image",
+				"likesCount",
+				"moreCommentsRef",
+				"sharesCount",
+				"updated_at",
+				"viewsCount"
+			],
+			"fields": {
+				"__v": [
+					"int"
+				],
+				"_id": [
+					"objectId"
+				],
+				"cid": [
+					"string"
+				],
+				"commentCount": [
+					"int"
+				],
+				"config": [
+					"object"
+				],
+				"created_at": [
+					"date"
+				],
+				"deletion": [
+					"object"
+				],
+				"deletion.movedBy": [
+					"null",
+					"objectId"
+				],
+				"deletion.movedToTrashAt": [
+					"date",
+					"null"
+				],
+				"deletion.scheduledPurgeAt": [
+					"date",
+					"null"
+				],
+				"deletion.status": [
+					"string"
+				],
+				"description": [
+					"string"
+				],
+				"entity": [
+					"objectId"
+				],
+				"image": [
+					"null",
+					"string"
+				],
+				"likesCount": [
+					"int"
+				],
+				"link": [
+					"string"
+				],
+				"metadata": [
+					"object"
+				],
+				"moreCommentsRef": [
+					"array"
+				],
+				"moreCommentsRef[]": [
+					"string"
+				],
+				"reference": [
+					"string"
+				],
+				"sharesCount": [
+					"int"
+				],
+				"title": [
+					"string"
+				],
+				"type": [
+					"string"
+				],
+				"updated_at": [
+					"date"
+				],
+				"viewsCount": [
+					"int"
+				]
+			}
+		},
+		"profiles": {
+			"sources": {
+				"mongoexport": 2000,
+				"model": 2
+			},
+			"mixed": [
+				"location"
+			],
+			"always": [
+				"_id",
+				"author",
+				"blockedCount",
+				"bookmarksCount",
+				"cid",
+				"commentsCount",
+				"created_at",
+				"followersCount",
+				"followingCount",
+				"geoHistory",
+				"geohash",
+				"isBanned",
+				"isDeleted",
+				"isVerified",
+				"lastActivityDate",
+				"lastActivityViewed",
+				"likesCount",
+				"name",
+				"pushSubscriptions",
+				"settings",
+				"settings.interface",
+				"settings.interface.defaultLanguage",
+				"settings.interface.defaultTheme",
+				"settings.notifications",
+				"settings.notifications.comments",
+				"settings.notifications.email",
+				"settings.notifications.newFollowers",
+				"settings.notifications.newPost",
+				"settings.notifications.postLikes",
+				"settings.notifications.push",
+				"settings.notifications.web",
+				"settings.privacy",
+				"settings.privacy._id",
+				"settings.privacy.followerApproval",
+				"settings.privacy.showActivity",
+				"settings.session",
+				"settings.session._id",
+				"settings.session.rememberSession",
+				"sharesCount",
+				"trust",
+				"trust.last_calc",
+				"trust.level",
+				"trust.score",
+				"updated_at"
+			],
+			"fields": {
+				"__v": [
+					"int"
+				],
+				"_id": [
+					"objectId"
+				],
+				"author": [
+					"string"
+				],
+				"background": [
+					"string"
+				],
+				"blockedCount": [
+					"int"
+				],
+				"bookmarksCount": [
+					"int"
+				],
+				"cid": [
+					"string"
+				],
+				"commentsCount": [
+					"int"
+				],
+				"created_at": [
+					"date"
+				],
+				"email": [
+					"string"
+				],
+				"family_name": [
+					"string"
+				],
+				"followersCount": [
+					"int"
+				],
+				"followingCount": [
+					"int"
+				],
+				"geoHistory": [
+					"array"
+				],
+				"geohash": [
+					"null",
+					"string"
+				],
+				"given_name": [
+					"string"
+				],
+				"isBanned": [
+					"bool"
+				],
+				"isDeleted": [
+					"bool"
+				],
+				"isVerified": [
+					"bool"
+				],
+				"lastActivityDate": [
+					"date"
+				],
+				"lastActivityViewed": [
+					"date"
+				],
+				"likesCount": [
+					"int"
+				],
+				"locale": [
+					"string"
+				],
+				"location": [
+					"object"
+				],
+				"name": [
+					"string"
+				],
+				"picture": [
+					"string"
+				],
+				"pushSubscriptions": [
+					"array"
+				],
+				"settings": [
+					"object"
+				],
+				"settings.interface": [
+					"object"
+				],
+				"settings.interface.defaultLanguage": [
+					"string"
+				],
+				"settings.interface.defaultTheme": [
+					"string"
+				],
+				"settings.notifications": [
+					"object"
+				],
+				"settings.notifications.comments": [
+					"bool"
+				],
+				"settings.notifications.email": [
+					"bool"
+				],
+				"settings.notifications.newFollowers": [
+					"bool"
+				],
+				"settings.notifications.newPost": [
+					"bool"
+				],
+				"settings.notifications.postLikes": [
+					"bool"
+				],
+				"settings.notifications.push": [
+					"bool"
+				],
+				"settings.notifications.web": [
+					"bool"
+				],
+				"settings.privacy": [
+					"object"
+				],
+				"settings.privacy._id": [
+					"objectId"
+				],
+				"settings.privacy.followerApproval": [
+					"bool"
+				],
+				"settings.privacy.showActivity": [
+					"string"
+				],
+				"settings.session": [
+					"object"
+				],
+				"settings.session._id": [
+					"objectId"
+				],
+				"settings.session.rememberSession": [
+					"bool"
+				],
+				"sharesCount": [
+					"int"
+				],
+				"trust": [
+					"object"
+				],
+				"trust.last_calc": [
+					"date"
+				],
+				"trust.level": [
+					"int"
+				],
+				"trust.score": [
+					"double",
+					"int"
+				],
+				"updated_at": [
+					"date"
+				]
+			}
+		},
+		"comments": {
+			"sources": {
+				"mongoexport": 2000,
+				"model": 2
+			},
+			"mixed": [],
+			"always": [
+				"_id",
+				"author",
+				"created_at",
+				"entity",
+				"hasAudio",
+				"language",
+				"likesCount",
+				"parent",
+				"post",
+				"profile_id",
+				"ranking_score",
+				"repliesCount",
+				"root",
+				"text",
+				"translates",
+				"trust_snapshot",
+				"trust_snapshot.initial_score",
+				"trust_snapshot.level",
+				"updated_at",
+				"visible"
+			],
+			"fields": {
+				"__v": [
+					"int"
+				],
+				"_id": [
+					"objectId"
+				],
+				"author": [
+					"string"
+				],
+				"created_at": [
+					"date"
+				],
+				"entity": [
+					"objectId"
+				],
+				"hasAudio": [
+					"bool"
+				],
+				"language": [
+					"string"
+				],
+				"likesCount": [
+					"int"
+				],
+				"parent": [
+					"null",
+					"objectId"
+				],
+				"post": [
+					"objectId"
+				],
+				"profile_id": [
+					"objectId"
+				],
+				"ranking_score": [
+					"double",
+					"int"
+				],
+				"reference": [
+					"string"
+				],
+				"repliesCount": [
+					"int"
+				],
+				"root": [
+					"null",
+					"objectId"
+				],
+				"text": [
+					"string"
+				],
+				"translates": [
+					"array"
+				],
+				"translates[]": [
+					"object"
+				],
+				"translates[]._id": [
+					"objectId"
+				],
+				"translates[].created_at": [
+					"date"
+				],
+				"translates[].language": [
+					"string"
+				],
+				"translates[].text": [
+					"string"
+				],
+				"trust_snapshot": [
+					"object"
+				],
+				"trust_snapshot.initial_score": [
+					"int"
+				],
+				"trust_snapshot.level": [
+					"int"
+				],
+				"updated_at": [
+					"date"
+				],
+				"visible": [
+					"bool"
+				]
+			}
+		},
+		"profilelikes": {
+			"sources": {
+				"mongoexport": 2000,
+				"model": 1
+			},
+			"mixed": [],
+			"always": [
+				"_id",
+				"created_at",
+				"fk_id",
+				"fk_type",
+				"profile_id"
+			],
+			"fields": {
+				"__v": [
+					"int"
+				],
+				"_id": [
+					"objectId"
+				],
+				"created_at": [
+					"date"
+				],
+				"fk_id": [
+					"objectId"
+				],
+				"fk_type": [
+					"string"
+				],
+				"profile_id": [
+					"objectId"
+				]
+			}
+		},
+		"profilebookmarks": {
+			"sources": {
+				"mongoexport": 0,
+				"model": 1
+			},
+			"mixed": [],
+			"always": [
+				"_id",
+				"created_at",
+				"post_id",
+				"profile_id"
+			],
+			"fields": {
+				"_id": [
+					"objectId"
+				],
+				"created_at": [
+					"date"
+				],
+				"post_id": [
+					"objectId"
+				],
+				"profile_id": [
+					"objectId"
+				]
+			}
+		},
+		"profileshares": {
+			"sources": {
+				"mongoexport": 0,
+				"model": 1
+			},
+			"mixed": [],
+			"always": [
+				"_id",
+				"created_at",
+				"post_id",
+				"profile_id"
+			],
+			"fields": {
+				"_id": [
+					"objectId"
+				],
+				"created_at": [
+					"date"
+				],
+				"post_id": [
+					"objectId"
+				],
+				"profile_id": [
+					"objectId"
+				]
+			}
+		},
+		"profileblocks": {
+			"sources": {
+				"mongoexport": 0,
+				"model": 1
+			},
+			"mixed": [],
+			"always": [
+				"_id",
+				"blocked_author",
+				"blocked_id",
+				"blocker_id",
+				"created_at",
+				"reason"
+			],
+			"fields": {
+				"_id": [
+					"objectId"
+				],
+				"blocked_author": [
+					"string"
+				],
+				"blocked_id": [
+					"objectId"
+				],
+				"blocker_id": [
+					"objectId"
+				],
+				"created_at": [
+					"date"
+				],
+				"reason": [
+					"string"
+				]
+			}
+		},
+		"profilecomments": {
+			"sources": {
+				"mongoexport": 2000,
+				"model": 1
+			},
+			"mixed": [],
+			"always": [
+				"_id",
+				"comment_id",
+				"created_at",
+				"post_id",
+				"profile_id"
+			],
+			"fields": {
+				"__v": [
+					"int"
+				],
+				"_id": [
+					"objectId"
+				],
+				"comment_id": [
+					"objectId"
+				],
+				"created_at": [
+					"date"
+				],
+				"post_id": [
+					"objectId"
+				],
+				"profile_id": [
+					"objectId"
+				]
+			}
+		},
+		"reports": {
+			"sources": {
+				"mongoexport": 0,
+				"model": 2
+			},
+			"mixed": [],
+			"always": [
+				"_id",
+				"context_id",
+				"created_at",
+				"reported_profile",
+				"reports",
+				"resolution_reason",
+				"status",
+				"target_id",
+				"target_type",
+				"updated_at"
+			],
+			"fields": {
+				"_id": [
+					"objectId"
+				],
+				"context_id": [
+					"null",
+					"objectId"
+				],
+				"created_at": [
+					"date"
+				],
+				"reported_profile": [
+					"objectId"
+				],
+				"reports": [
+					"array"
+				],
+				"reports[]": [
+					"object"
+				],
+				"reports[]._id": [
+					"objectId"
+				],
+				"reports[].created_at": [
+					"date"
+				],
+				"reports[].profile_id": [
+					"objectId"
+				],
+				"reports[].reason": [
+					"null",
+					"string"
+				],
+				"reports[].report_type": [
+					"string"
+				],
+				"reports[].source": [
+					"null",
+					"string"
+				],
+				"resolution_reason": [
+					"null",
+					"string"
+				],
+				"status": [
+					"string"
+				],
+				"target_id": [
+					"objectId"
+				],
+				"target_type": [
+					"string"
+				],
+				"updated_at": [
+					"date"
+				]
+			}
+		},
+		"activities": {
+			"sources": {
+				"mongoexport": 0,
+				"model": 2
+			},
+			"mixed": [],
+			"always": [
+				"_id",
+				"action_type",
+				"author",
+				"author_username",
+				"cid",
+				"created_at",
+				"profile_id",
+				"references",
+				"references.commentId",
+				"references.entity",
+				"references.profileId",
+				"references.replyId",
+				"target_profile_id"
+			],
+			"fields": {
+				"_id": [
+					"objectId"
+				],
+				"action_type": [
+					"string"
+				],
+				"author": [
+					"string"
+				],
+				"author_username": [
+					"string"
+				],
+				"cid": [
+					"string"
+				],
+				"created_at": [
+					"date"
+				],
+				"picture": [
+					"string"
+				],
+				"profile_id": [
+					"objectId"
+				],
+				"references": [
+					"object"
+				],
+				"references.commentId": [
+					"null",
+					"objectId"
+				],
+				"references.entity": [
+					"null",
+					"objectId"
+				],
+				"references.profileId": [
+					"null",
+					"objectId"
+				],
+				"references.replyId": [
+					"null",
+					"objectId"
+				],
+				"target": [
+					"object"
+				],
+				"target.author": [
+					"string"
+				],
+				"target.id": [
+					"objectId"
+				],
+				"target.preview": [
+					"string"
+				],
+				"target.type": [
+					"string"
+				],
+				"target_profile_id": [
+					"objectId"
+				]
+			}
+		},
+		"profilefollowers": {
+			"sources": {
+				"mongoexport": 0,
+				"model": 1
+			},
+			"mixed": [],
+			"always": [
+				"_id",
+				"created_at",
+				"follower_id",
+				"profile_id"
+			],
+			"fields": {
+				"_id": [
+					"objectId"
+				],
+				"created_at": [
+					"date"
+				],
+				"follower_id": [
+					"objectId"
+				],
+				"profile_id": [
+					"objectId"
+				]
+			}
+		},
+		"profilefollowings": {
+			"sources": {
+				"mongoexport": 0,
+				"model": 1
+			},
+			"mixed": [],
+			"always": [
+				"_id",
+				"created_at",
+				"following_id",
+				"profile_id"
+			],
+			"fields": {
+				"_id": [
+					"objectId"
+				],
+				"created_at": [
+					"date"
+				],
+				"following_id": [
+					"objectId"
+				],
+				"profile_id": [
+					"objectId"
+				]
+			}
+		},
+		"profilefollowrequests": {
+			"sources": {
+				"mongoexport": 0,
+				"model": 2
+			},
+			"mixed": [],
+			"always": [
+				"_id",
+				"created_at",
+				"profile_id",
+				"status",
+				"target_id"
+			],
+			"fields": {
+				"_id": [
+					"objectId"
+				],
+				"created_at": [
+					"date"
+				],
+				"profile_id": [
+					"objectId"
+				],
+				"responded_at": [
+					"date"
+				],
+				"status": [
+					"string"
+				],
+				"target_id": [
+					"objectId"
+				]
+			}
+		}
+	}
+}

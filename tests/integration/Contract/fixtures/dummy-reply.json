@@ -1,0 +1,20 @@
+{
+  "case": "harness/dummy-reply",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/contract-test/comments/{{COMMENT_ID}}/reply",
+    "query": null,
+    "auth": "user",
+    "body": { "text": "Synthetic reply {{RUN}}" }
+  },
+  "response": {
+    "status": 201,
+    "headers": { "content-type": "application/json; charset=utf-8" },
+    "envelope": "plain",
+    "body": {
+      "message": "Reply added.",
+      "reply": { "_id": "<oid:1>", "parent": "<oid:2>", "text": "Synthetic reply <run>" }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "case": "public/profile/unblock-not-blocked",
+  "request": {
+    "api": "public",
+    "method": "DELETE",
+    "path": "/profile/{{AUTHOR_2}}/cancel-block",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "success": false,
+      "message": "User not blocked"
+    }
+  }
+}

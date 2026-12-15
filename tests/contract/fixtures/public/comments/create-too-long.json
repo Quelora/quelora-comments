@@ -1,0 +1,23 @@
+{
+  "case": "public/comments/create-too-long",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/comments/{{ENTITY}}/comment",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "text": "Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long. Synthetic fixture text that is far too long."
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Text must not exceed 200 characters."
+    }
+  }
+}

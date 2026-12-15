@@ -1,0 +1,22 @@
+{
+  "case": "public/profile-v2/unfollow",
+  "request": {
+    "api": "public",
+    "method": "DELETE",
+    "path": "/profile/{{AUTHOR_2}}/follow",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "status": "ok",
+      "message": "Unfollowed successfully."
+    }
+  }
+}

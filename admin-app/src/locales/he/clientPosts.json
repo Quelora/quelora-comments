@@ -1,0 +1,23 @@
+{
+  "actions": "פעולות",
+  "cancel": "בטל",
+  "category": "קטגוריה",
+  "confirmMoveToTrashText": "האם אתה בטוח שברצונך להעביר פוסט זה לפח?",
+  "confirmMoveToTrashTitle": "להעביר לפח?",
+  "date": "תאריך",
+  "moveToTrash": "העבר לפח",
+  "moveToTrashErrorText": "לא ניתן היה להעביר את הפוסט לפח",
+  "movedToTrashSuccessText": "הפוסט הועבר לפח",
+  "noTitle": "ללא כותרת",
+  "private": "פרטי",
+  "public": "ציבורי",
+  "retry": "נסה שוב",
+  "search": "חפש...",
+  "sortAsc": "סדר עולה",
+  "sortBy": "מיין לפי",
+  "sortDesc": "סדר יורד",
+  "title": "פוסטים של לקוח",
+  "visibility": "נראות",
+  "view": "View",
+  "edit": "Edit"
+}

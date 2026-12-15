@@ -1,0 +1,22 @@
+{
+  "case": "public/profile/bookmark-again",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/profile/{{ENTITY}}/bookmark",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "status": "ok",
+      "attach": true
+    }
+  }
+}

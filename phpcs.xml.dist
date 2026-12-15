@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<ruleset name="Quelora Comments">
+    <description>PSR-12 plus the WordPress security, database and i18n sniffs, checked for PHP 8.0 compatibility.</description>
+
+    <file>.</file>
+
+    <exclude-pattern>/vendor/*</exclude-pattern>
+    <exclude-pattern>/node_modules/*</exclude-pattern>
+    <exclude-pattern>/build/*</exclude-pattern>
+    <exclude-pattern>/widget/*</exclude-pattern>
+    <exclude-pattern>/admin-app/*</exclude-pattern>
+    <exclude-pattern>/tests/contract/fixtures/*</exclude-pattern>
+    <!-- Declarations of third-party APIs for PHPStan, written in their shape rather than the project's. -->
+    <exclude-pattern>/tests/phpstan/stubs/*</exclude-pattern>
+
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+    <arg name="parallel" value="8"/>
+    <arg name="cache" value=".phpcs.cache"/>
+
+    <!-- Minimum versions: PHP from docs/product.md, WordPress from decision D62 (6.6). -->
+    <config name="testVersion" value="8.0-"/>
+    <config name="minimum_wp_version" value="6.6"/>
+
+    <rule ref="PSR12"/>
+
+    <rule ref="WordPress.Security"/>
+    <rule ref="WordPress.DB"/>
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="quelora-comments"/>
+            </property>
+        </properties>
+    </rule>
+
+    <rule ref="PHPCompatibilityWP"/>
+
+    <!-- The planned layout puts the public API in src/Api/Public (namespace ...\Api\Public). Since PHP 8.0, the
+         minimum, a namespaced name is one token and may contain a reserved word; the sniff only matters before 8.0. -->
+    <rule ref="PHPCompatibility.Keywords.ForbiddenNames.publicFound">
+        <exclude-pattern>/src/Api/Public/*</exclude-pattern>
+        <exclude-pattern>/tests/*/Api/Public/*</exclude-pattern>
+    </rule>
+
+    <!-- Entry points (plugin file, uninstall, test bootstraps and config) define constants and run code by design. -->
+    <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
+        <exclude-pattern>/quelora-comments\.php$</exclude-pattern>
+        <exclude-pattern>/uninstall\.php$</exclude-pattern>
+        <exclude-pattern>/tests/integration/bootstrap\.php$</exclude-pattern>
+        <exclude-pattern>/tests/integration/wp-tests-config\.php$</exclude-pattern>
+        <exclude-pattern>/tests/phpstan/bootstrap\.php$</exclude-pattern>
+    </rule>
+
+    <!-- Exception messages in tests reach a terminal, never a browser. -->
+    <rule ref="WordPress.Security.EscapeOutput.ExceptionNotEscaped">
+        <exclude-pattern>/tests/*</exclude-pattern>
+    </rule>
+
+    <!-- Tests read the database directly to check what the code under test wrote. -->
+    <rule ref="WordPress.DB.DirectDatabaseQuery">
+        <exclude-pattern>/tests/*</exclude-pattern>
+    </rule>
+
+    <!-- SQL statements mirrored from specs/schema.sql keep the spec's lines. -->
+    <rule ref="Generic.Files.LineLength">
+        <exclude-pattern>/src/Infrastructure/Database/Schema/TablesV\d+\.php$</exclude-pattern>
+    </rule>
+
+    <!-- The WordPress test suite names its fixture methods in snake_case (set_up, tear_down). -->
+    <rule ref="PSR1.Methods.CamelCapsMethodName.NotCamelCaps">
+        <exclude-pattern>/tests/integration/*</exclude-pattern>
+    </rule>
+</ruleset>

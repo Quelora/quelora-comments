@@ -1,0 +1,21 @@
+{
+  "case": "public/posts/like-invalid-entity",
+  "request": {
+    "api": "public",
+    "method": "PUT",
+    "path": "/posts/not-an-entity/like",
+    "query": null,
+    "auth": "user",
+    "body": null
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "Invalid entity ID."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "case": "admin/gamification/status-unknown",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/gamification/status/0123456789abcdef01234567",
+    "query": {
+      "cid": "{{CID}}"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "message": "User not found"
+    }
+  }
+}

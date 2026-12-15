@@ -1,0 +1,84 @@
+{
+  "case": "admin/client/users-search",
+  "request": {
+    "api": "admin",
+    "method": "GET",
+    "path": "/client/users",
+    "query": {
+      "cid": "{{CID}}",
+      "page": 1,
+      "limit": 10,
+      "search": "fixturetwo"
+    },
+    "auth": "admin",
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "success": true,
+      "data": {
+        "users": [
+          {
+            "_id": "<oid:1>",
+            "cid": "<cid>",
+            "name": "fixturetwo",
+            "given_name": "Fixture",
+            "family_name": "Second",
+            "email": "<fixture-email-2>",
+            "locale": "en",
+            "bookmarksCount": 0,
+            "commentsCount": 2,
+            "followersCount": 1,
+            "followingCount": 0,
+            "likesCount": 1,
+            "sharesCount": 0,
+            "isBanned": false,
+            "settings": {
+              "notifications": {
+                "email": true,
+                "web": true,
+                "push": true,
+                "newFollowers": true,
+                "postLikes": true,
+                "comments": true,
+                "newPost": true
+              },
+              "interface": {
+                "defaultLanguage": "es",
+                "defaultTheme": "system"
+              },
+              "privacy": {
+                "_id": "<oid:2>",
+                "followerApproval": true,
+                "showActivity": "everyone"
+              },
+              "session": {
+                "_id": "<oid:3>",
+                "rememberSession": true
+              }
+            },
+            "geohash": null,
+            "pushSubscriptions": [],
+            "lastActivityViewed": "<datetime>",
+            "created_at": "<datetime>",
+            "updated_at": "<datetime>",
+            "author": "<hex:1>"
+          }
+        ],
+        "pagination": {
+          "totalItems": 1,
+          "totalPages": 1,
+          "currentPage": 1,
+          "itemsPerPage": 10,
+          "hasNext": false,
+          "hasPrevious": false
+        }
+      }
+    }
+  }
+}

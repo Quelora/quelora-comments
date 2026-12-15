@@ -1,0 +1,262 @@
+{
+  "case": "public/profile/update-media",
+  "note": "profile.picture embeds Date.now() (not masked by the normalizer).",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/profile/update-media",
+    "query": null,
+    "auth": "user",
+    "body": {
+      "multipart": [
+        "picture"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "plain",
+    "body": {
+      "status": "ok",
+      "message": "Image uploaded successfully.",
+      "profile": {
+        "_id": "<oid:1>",
+        "author": "<hex:1>",
+        "given_name": "Fixture",
+        "family_name": "Renamed",
+        "name": "fixtureone",
+        "picture": "https://api.quelora.local/assets/avatars/<hex:1>-<epoch-ms>.webp",
+        "locale": "en",
+        "trust": {
+          "score": 0,
+          "level": 1,
+          "last_calc": "<datetime>"
+        },
+        "created_at": "<datetime>",
+        "updated_at": "<datetime>",
+        "visibility": "public",
+        "followerApproval": true,
+        "isFollowing": false,
+        "isFollowRequestSent": false,
+        "avatarFrameUrl": null,
+        "avatarFrameType": null,
+        "levelName": null,
+        "levelOrder": null,
+        "gamification": null,
+        "settings": {
+          "notifications": {
+            "web": true,
+            "email": false,
+            "push": true,
+            "newFollowers": true,
+            "postLikes": true,
+            "comments": true,
+            "newPost": true
+          },
+          "interface": {
+            "defaultLanguage": "es",
+            "defaultTheme": "system"
+          },
+          "privacy": {
+            "followerApproval": true,
+            "showActivity": "everyone",
+            "_id": "<oid:13>"
+          },
+          "session": {
+            "rememberSession": true,
+            "_id": "<oid:14>"
+          }
+        },
+        "followRequests": [],
+        "followers": [],
+        "following": [],
+        "blocked": [],
+        "activity": {
+          "likes": [
+            {
+              "_id": "<oid:8>",
+              "fk_type": "post",
+              "madeAt": "<datetime>",
+              "created_at": "<datetime>",
+              "author": {
+                "_id": "<oid:1>",
+                "name": "fixtureone",
+                "given_name": "Fixture",
+                "family_name": "Renamed",
+                "author": "<hex:1>",
+                "picture": "https://api.quelora.local/assets/avatars/<hex:1>-<epoch-ms>.webp"
+              },
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post",
+                "description": "Synthetic post for contract fixtures."
+              },
+              "title": "Contract fixture post",
+              "link": "https://example.test/contract-post",
+              "description": "Synthetic post for contract fixtures."
+            },
+            {
+              "_id": "<oid:9>",
+              "fk_type": "comment",
+              "madeAt": "<datetime>",
+              "created_at": "<datetime>",
+              "text": "Contract fixture reply from the second user",
+              "author": {
+                "_id": "<oid:10>",
+                "name": "fixturetwo",
+                "given_name": "Fixture",
+                "family_name": "Second",
+                "author": "<hex:2>",
+                "isFollowing": false,
+                "isFollower": false,
+                "isFollowRequestSent": false
+              },
+              "authorOwner": false,
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post"
+              },
+              "entity": "<oid:3>",
+              "replyId": "<oid:7>"
+            }
+          ],
+          "comments": [
+            {
+              "_id": "<oid:2>",
+              "replyId": "<oid:5>",
+              "entity": "<oid:3>",
+              "text": "Contract fixture nested reply",
+              "created_at": "<datetime>",
+              "madeAt": "<datetime>",
+              "author": {
+                "_id": "<oid:1>",
+                "name": "fixtureone",
+                "given_name": "Fixture",
+                "family_name": "Renamed",
+                "author": "<hex:1>",
+                "picture": "https://api.quelora.local/assets/avatars/<hex:1>-<epoch-ms>.webp",
+                "isFollowing": false,
+                "isFollower": false,
+                "isFollowRequestSent": false
+              },
+              "authorOwner": true,
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post",
+                "description": "Synthetic post for contract fixtures."
+              }
+            },
+            {
+              "_id": "<oid:6>",
+              "replyId": "<oid:7>",
+              "entity": "<oid:3>",
+              "text": "Contract fixture reply",
+              "created_at": "<datetime>",
+              "madeAt": "<datetime>",
+              "author": {
+                "_id": "<oid:1>",
+                "name": "fixtureone",
+                "given_name": "Fixture",
+                "family_name": "Renamed",
+                "author": "<hex:1>",
+                "picture": "https://api.quelora.local/assets/avatars/<hex:1>-<epoch-ms>.webp",
+                "isFollowing": false,
+                "isFollower": false,
+                "isFollowRequestSent": false
+              },
+              "authorOwner": true,
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post",
+                "description": "Synthetic post for contract fixtures."
+              }
+            },
+            {
+              "_id": "<oid:7>",
+              "replyId": null,
+              "entity": "<oid:3>",
+              "text": "Contract fixture comment (edited)",
+              "created_at": "<datetime>",
+              "madeAt": "<datetime>",
+              "author": {
+                "_id": "<oid:1>",
+                "name": "fixtureone",
+                "given_name": "Fixture",
+                "family_name": "Renamed",
+                "author": "<hex:1>",
+                "picture": "https://api.quelora.local/assets/avatars/<hex:1>-<epoch-ms>.webp",
+                "isFollowing": false,
+                "isFollower": false,
+                "isFollowRequestSent": false
+              },
+              "authorOwner": true,
+              "referer": {
+                "_id": "<oid:4>",
+                "title": "Contract fixture post",
+                "link": "https://example.test/contract-post",
+                "description": "Synthetic post for contract fixtures."
+              }
+            }
+          ],
+          "shares": [
+            {
+              "_id": "<oid:11>",
+              "madeAt": "<datetime>",
+              "entity": {
+                "_id": "<oid:4>",
+                "created_at": "<datetime>",
+                "description": "Synthetic post for contract fixtures.",
+                "link": "https://example.test/contract-post",
+                "title": "Contract fixture post",
+                "type": "article",
+                "author": {
+                  "author": "unknown",
+                  "name": "Unknown User",
+                  "picture": "",
+                  "given_name": "Unknown",
+                  "family_name": ""
+                }
+              }
+            }
+          ]
+        },
+        "bookmarks": [
+          {
+            "_id": "<oid:12>",
+            "created_at": "<datetime>",
+            "post": {
+              "_id": "<oid:4>",
+              "created_at": "<datetime>",
+              "description": "Synthetic post for contract fixtures.",
+              "link": "https://example.test/contract-post",
+              "title": "Contract fixture post",
+              "type": "article",
+              "author": {
+                "author": "unknown",
+                "name": "Unknown User",
+                "picture": "",
+                "given_name": "Unknown",
+                "family_name": ""
+              }
+            }
+          }
+        ],
+        "counts": {
+          "followers": 0,
+          "following": 0,
+          "likes": 2,
+          "comments": 4,
+          "shares": 1,
+          "bookmarks": 1
+        }
+      }
+    }
+  }
+}

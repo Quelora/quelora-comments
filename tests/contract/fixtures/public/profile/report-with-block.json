@@ -1,0 +1,27 @@
+{
+  "case": "public/profile/report-with-block",
+  "request": {
+    "api": "public",
+    "method": "POST",
+    "path": "/profile/{{AUTHOR}}/report",
+    "query": null,
+    "auth": "user2",
+    "body": {
+      "reason": "offensive",
+      "observation": "",
+      "blockUser": true,
+      "source": "chat"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "envelope": "compressed",
+    "body": {
+      "message": "Member reported successfully.",
+      "blocked": true
+    }
+  }
+}

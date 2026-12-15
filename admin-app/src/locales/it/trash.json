@@ -1,0 +1,15 @@
+{
+  "actions": "Azioni",
+  "cancel": "Annulla",
+  "category": "Categoria",
+  "confirmRestoreText": "Sei sicuro di voler ripristinare questo elemento?",
+  "confirmRestoreTitle": "Conferma Ripristino",
+  "deletedDate": "Data Eliminazione",
+  "description": "Descrizione",
+  "noDescription": "Nessuna descrizione",
+  "restore": "Ripristina",
+  "restoreErrorText": "Si è verificato un errore durante il ripristino dell'elemento.",
+  "restoreSuccessText": "L'elemento è stato ripristinato con successo.",
+  "retry": "Riprova",
+  "title": "Cestino"
+}

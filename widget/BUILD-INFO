@@ -1,0 +1,5 @@
+repository: https://github.com/Quelora/quelora-comments-widget
+tag: v1.0.0
+commit: 366e2fd8fc59fd92315901e954777a9ecf189565
+build: npm ci && npm run build:community (Node v26.15.0)
+built: 2026-12-15T12:57:57Z

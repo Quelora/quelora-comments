@@ -1,0 +1,148 @@
+{
+  "tab": "Uso",
+  "title": "Uso y capacidad",
+  "lead": "Todo lo que hace el plugin se ejecuta en este sitio. A medida que la comunidad crece, sus comentarios exigen más al servidor: esta página muestra ese coste día a día y avisa antes de que el alojamiento se quede corto.",
+  "order": "Cuando ocurra, actúa en este orden: una caché de objetos persistente, después un cron real en lugar de WP-Cron y después menos trabajo opcional. Quelora Cloud va al final, para un sitio que ha superado su alojamiento; no desbloquea nada que el plugin se reserve.",
+  "sampling": "Se mide una de cada {{rate}} peticiones y cuenta por {{rate}}, así que los recuentos de peticiones son estimaciones. Las mediciones se guardan {{days}} días y no contienen direcciones IP ni miembros.",
+  "sampling_off": "El muestreo de peticiones está desactivado en este sitio. Las llamadas externas y la cola de tareas se siguen midiendo.",
+  "cloud_note": "Quelora Cloud sirve los comentarios de este sitio y soporta su carga. Las cifras siguientes muestran lo que aún se ejecuta aquí: las peticiones de la administración, la cola de tareas que se sincroniza con la nube, WP-Cron y las llamadas externas que el sitio aún hace.",
+  "empty": "Todavía no hay nada medido. Los gráficos se llenan a medida que el sitio sirve comentarios.",
+  "error": "No se pudo cargar el uso.",
+  "refresh": "Actualizar",
+  "welcome": "A medida que la comunidad crece, sus comentarios exigen más a este servidor. La pestaña Uso muestra ese coste a lo largo del tiempo y qué hacer antes de que el alojamiento se quede corto.",
+  "welcome_link": "Ver el uso",
+  "cloud_tab": "El cambio tiene sentido cuando el sitio ha superado su alojamiento, no para desbloquear funciones: todo lo que hace el plugin funciona aquí. La pestaña Uso muestra lo que los comentarios cuestan a este servidor y qué probar primero.",
+  "cloud_tab_link": "Ver el uso",
+  "advice": {
+    "title": "Qué hacer, en orden",
+    "no_services": "ninguno",
+    "status": {
+      "good": "Hecho",
+      "info": "Aún no es necesario",
+      "recommended": "Recomendado",
+      "critical": "Urgente"
+    },
+    "object_cache": {
+      "title": "1. Caché de objetos persistente",
+      "good": "Hay una caché de objetos persistente en uso: las páginas de hilos, los perfiles y las estadísticas se guardan en caché entre peticiones.",
+      "info": "Unas {{requests}} peticiones al día, en {{ms}} ms de media. Una caché de objetos persistente es el primer paso cuando crece el tráfico.",
+      "recommended": "Unas {{requests}} peticiones al día, en {{ms}} ms de media, y cada una vuelve a leer la base de datos.",
+      "action": "Pide Redis o Memcached al proveedor de alojamiento e instala su drop-in de caché de objetos (por ejemplo, el plugin Redis Object Cache). Con APCu en un único servidor, también sirve un drop-in de APCu."
+    },
+    "real_cron": {
+      "title": "2. Cron real en lugar de WP-Cron",
+      "good": "Un cron del servidor ejecuta WP-Cron y la cola de tareas va al día.",
+      "info": "WP-Cron se inicia con las visitas, lo que por ahora basta.",
+      "recommended": "La cola de tareas llegó a ir {{minutes}} minutos con retraso, con hasta {{jobs}} tareas en espera. WP-Cron solo se ejecuta cuando alguien visita el sitio, dentro de su petición.",
+      "critical": "WP-Cron está desactivado y nada lo ejecuta: la cola de tareas lleva {{minutes}} minutos esperando, así que los correos y otras tareas no salen.",
+      "action": "Define DISABLE_WP_CRON como true en wp-config.php y haz que el cron del servidor llame a wp-cron.php (o ejecute \"wp cron event run --due-now\") cada minuto."
+    },
+    "optional_work": {
+      "title": "3. Trabajo opcional menos frecuente",
+      "good": "Las llamadas externas son pocas: unas {{calls}} al día.",
+      "recommended": "Unas {{calls}} llamadas al día a servicios externos, la mayoría a: {{services}}.",
+      "action": "En Ajustes, desactiva o limita los servicios opcionales de los que el sitio pueda prescindir (traducción automática, puntuación de toxicidad o moderación con IA, búsqueda de GIF, gamificación): cada una de sus llamadas espera dentro de la petición de un visitante o de una tarea."
+    },
+    "cloud": {
+      "title": "4. Quelora Cloud",
+      "good": "Quelora Cloud sirve los comentarios de este sitio desde su propia infraestructura.",
+      "info": "No es necesario: este alojamiento sirve bien los comentarios, o los pasos anteriores van primero.",
+      "recommended": "Con una caché de objetos y un cron real en marcha, el sitio aún alcanza unas {{requests}} peticiones al día, {{ms}} ms por petición o el {{share}}% del límite de memoria.",
+      "action": "Reduce primero el trabajo opcional. Si no basta, el sitio necesita un servidor más grande, o Quelora Cloud, que sirve los comentarios desde su propia infraestructura mientras la moderación sigue aquí."
+    }
+  },
+  "facts": {
+    "title": "Este alojamiento",
+    "object_cache": "Caché de objetos persistente",
+    "apcu": "APCu",
+    "cron": "WP-Cron",
+    "queue": "Cola de tareas",
+    "memory": "Límite de memoria de las peticiones del widget",
+    "present": "En uso",
+    "absent": "Ninguna",
+    "available": "Disponible",
+    "unavailable": "No disponible",
+    "cron_server": "Lo ejecuta el cron del servidor",
+    "cron_visits": "Se inicia con las visitas",
+    "cron_stopped": "Desactivado y sin ejecutarse a tiempo",
+    "queue_value": "{{due}} pendientes ahora, la más antigua espera desde hace {{minutes}} min",
+    "memory_value": "{{limit}} MB; petición más pesada esta semana {{peak}} MB ({{share}}%)",
+    "memory_unlimited": "Sin límite; petición más pesada esta semana {{peak}} MB",
+    "audio": "Grabaciones de audio",
+    "audio_value": "{{count}} guardadas, {{size}} MB"
+  },
+  "charts": {
+    "trend": "Tendencia",
+    "requests": "Peticiones al plugin por día (estimadas)",
+    "reads": "Lecturas",
+    "writes": "Escrituras",
+    "time": "Tiempo y consultas por petición",
+    "time_ms": "Tiempo medio (ms)",
+    "queries": "Consultas",
+    "memory": "Pico de memoria de una petición",
+    "memory_mb": "Pico (MB)",
+    "limit": "Límite {{limit}} MB",
+    "jobs": "Cola de tareas y WP-Cron",
+    "backlog": "Tareas en espera",
+    "late": "Minutos de retraso",
+    "calls": "Llamadas a servicios externos por día"
+  },
+  "families": {
+    "title": "Peticiones por tipo, últimos 7 días",
+    "none": "No se midieron peticiones en los últimos 7 días.",
+    "family": "Tipo",
+    "reads": "Lecturas",
+    "writes": "Escrituras",
+    "time": "ms de media",
+    "queries": "Consultas",
+    "memory": "Pico MB"
+  },
+  "family": {
+    "config": "Configuración del widget",
+    "threads": "Hilos y respuestas",
+    "stats": "Contadores de entradas",
+    "comments": "Comentarios",
+    "reactions": "Likes, compartidos y marcadores",
+    "notifications": "Comprobación de notificaciones",
+    "profiles": "Perfiles y seguimientos",
+    "services": "GIF, traducción y audio",
+    "gamification": "Gamificación",
+    "admin": "Administración",
+    "other": "Otros"
+  },
+  "service": {
+    "translation": "Traducción",
+    "language": "Detección de idioma",
+    "giphy": "Búsqueda de GIF",
+    "captcha": "Captcha",
+    "moderation": "Moderación",
+    "email": "Correos",
+    "push": "Notificaciones push"
+  },
+  "readers": {
+    "title": "Principales lectores",
+    "lead": "Las direcciones que más listas de comentarios leen sin iniciar sesión. Los recuentos de lectura se guardan {{hours}} horas, así que los periodos más largos necesitan una retención mayor.",
+    "rounded": "Con una caché de objetos o APCu, los recuentos se redondean hacia abajo a decenas por minuto y no aparecen las direcciones con menos de diez lecturas por minuto.",
+    "sampled": "Sin caché de objetos ni APCu, de una dirección muy por debajo de los límites de lectura se cuenta una lectura de cada diez, así que su recuento es una estimación.",
+    "window": "Periodo",
+    "windows": {
+      "hour": "Última hora",
+      "day": "Último día",
+      "week": "Última semana"
+    },
+    "none": "No se contaron lecturas anónimas en este periodo.",
+    "address": "Dirección",
+    "reads": "Lecturas",
+    "last_seen": "Última lectura",
+    "action": "Acción",
+    "block": "Bloquear",
+    "block_label": "Bloquear {{address}}",
+    "blocked": "Bloqueada",
+    "confirm_title": "¿Bloquear {{address}}?",
+    "confirm_text": "Sus lecturas anónimas de comentarios se rechazan a partir de ahora, hasta que la dirección se quite en Ajustes → Protección de acceso.",
+    "note": "Bloqueada desde Uso → Principales lectores",
+    "blocked_notice": "{{address}} está en la lista de bloqueo. Ajustes → Protección de acceso la muestra y puede quitarla.",
+    "error": "No se pudieron cargar los principales lectores.",
+    "block_error": "No se pudo bloquear la dirección."
+  }
+}
