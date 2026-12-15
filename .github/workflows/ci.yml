@@ -155,6 +155,10 @@ jobs:
       - name: Pin the WordPress test suite to WordPress ${{ matrix.wp }}
         if: matrix.wp != 'latest'
         run: composer update wp-phpunit/wp-phpunit --with "wp-phpunit/wp-phpunit:${{ matrix.wp }}.*" --no-progress
+      # composer.lock may hold an older release than the newest one, which wp-env and the end-to-end tests run.
+      - name: Update the WordPress test suite to the latest WordPress
+        if: matrix.wp == 'latest'
+        run: composer update wp-phpunit/wp-phpunit --no-progress
       - name: Download the matching WordPress core
         run: |
           version=$(composer show wp-phpunit/wp-phpunit --format=json | jq -r '.versions[0]')
