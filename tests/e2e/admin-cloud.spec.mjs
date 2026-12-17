@@ -405,9 +405,11 @@ test(
 			).toBeVisible();
 			await page.getByTestId( 'qlc-notice-whats-new-open' ).click();
 			const dialog = page.getByTestId( 'qlc-whats-new' );
+			// Newest release first; every release since the version last seen is listed.
 			await expect(
 				dialog.getByTestId( 'qlc-whats-new-release' ).first()
-			).toContainText( 'First release' );
+			).toContainText( 'MySQL 8' );
+			await expect( dialog ).toContainText( 'First release' );
 			await page.getByTestId( 'qlc-whats-new-close' ).click();
 			await expect(
 				page.getByTestId( 'qlc-notice-whats-new' )
