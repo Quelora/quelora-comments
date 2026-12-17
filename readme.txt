@@ -4,7 +4,7 @@ Tags: comments, moderation, discussion, notifications, reactions
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -571,12 +571,18 @@ for confirmation and applies at once), or set the option:
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: on MySQL 8 the post list, a member's statistics and the activity of followed members answered with an error.
+
 = 1.0.0 =
 * First release: threaded comments with likes, mentions, edits and deletion; moderation, reports and bans;
   following members; notifications in the widget and by e-mail; per-post settings in the post editor; statistics; import of WordPress
   comments; personal data export and erasure; 12 languages.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes errors on MySQL 8 in the post list, member statistics and followed members' activity.
 
 = 1.0.0 =
 First release.
