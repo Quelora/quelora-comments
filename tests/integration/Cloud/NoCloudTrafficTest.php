@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Quelora\Comments\Tests\Integration\Cloud;
 
 use Quelora\Comments\Admin\AdminMenu;
+use Quelora\Comments\Cloud\Availability\CloudAvailability;
 use Quelora\Comments\Cloud\Connection\CloudConnection;
 use Quelora\Comments\Cloud\Connection\CloudConnectionStore;
 use Quelora\Comments\Cloud\Connection\CloudDevOverrides;
@@ -24,6 +25,8 @@ use WP_Error;
  * Consent (specs/cloud-mode.md §1.2 rules 1 and 4): the loaded plugin sends no request before an administrator saves
  * a connection, and a saved connection is only called by an administrator's Connect or Test, never by loading the
  * plugin, a page view, the admin pages or the settings routes; no page and no settings answer holds a cloud secret.
+ * The one exception is Quelora Cloud's availability switch (decision D165), which the Cloud tab's status reads for a
+ * site without a connection and which carries no site data; a page view and the admin pages never read it.
  *
  * In local mode no cloud hook exists (specs/cloud-mode.md §6.1, stages 5.4 and 5.5): the WordPress events the cloud
  * sync follows, a page view and WordPress's personal data tools queue no cloud job and send nothing, even on a
@@ -69,9 +72,17 @@ final class NoCloudTrafficTest extends AdminRoutesTestCase
 
     public function test_an_unconnected_site_sends_nothing(): void
     {
+        delete_transient(CloudAvailability::TRANSIENT);
+        do_action('init');
+        $this->postPage();
+        $this->logIn('administrator');
+        $this->adminPages();
+        $this->assertSame([], $this->requests, 'A page view and the admin pages read nothing, the switch included.');
+
         $html = $this->everything();
 
-        $this->assertSame([], $this->requests);
+        // The Cloud tab's status reads the availability switch, without site data (D165), and nothing else.
+        $this->assertSame(['GET ' . CloudAvailability::URL], $this->requests);
         $this->assertStringContainsString('QUELORA_CONFIG', $html, 'The page and the admin pages were rendered.');
     }
 
