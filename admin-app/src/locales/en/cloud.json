@@ -75,6 +75,10 @@
     "resume": "Continue the move",
     "learn": "Learn more"
   },
+  "unavailable": {
+    "title": "Quelora Cloud is not available yet",
+    "text": "Quelora Cloud is not taking new sites for now. Everything the plugin does keeps working on this site."
+  },
   "account": {
     "title": "Your Quelora Cloud account",
     "lead": "Comments, members and moderation are stored by Quelora Cloud ({{host}}). You keep working with them here in wp-admin.",
@@ -434,6 +438,7 @@
     "package_schema_version": "The package was made by a newer Quelora Cloud: update the plugin, then import it.",
     "package_direction": "This package was made for Quelora Cloud by a site: import a package exported from Quelora Cloud.",
     "quelora_cloud_terms_required": "Accept the Quelora Cloud Terms of Service and Privacy Policy first: nothing is sent to Quelora Cloud before a site administrator accepts them.",
+    "quelora_cloud_closed": "Quelora Cloud is not available for new sites yet. Everything keeps working on this site.",
     "terms_outdated": "The Terms of Service or the Privacy Policy changed since this page was loaded. Reload it.",
     "invalid_terms": "The versions of the terms are missing.",
     "quelora_cloud_suspended": "Your Quelora Cloud account is suspended. Pay the outstanding balance in the portal, or export your data and return to local mode.",

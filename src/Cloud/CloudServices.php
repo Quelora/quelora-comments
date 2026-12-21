@@ -11,6 +11,7 @@ namespace Quelora\Comments\Cloud;
 use Closure;
 use Quelora\Comments\Cloud\Admin\AdminSite;
 use Quelora\Comments\Cloud\Admin\CloudLoginSetup;
+use Quelora\Comments\Cloud\Availability\CloudAvailability;
 use Quelora\Comments\Cloud\Connection\CloudConnectionStore;
 use Quelora\Comments\Cloud\Connection\CloudDevOverrides;
 use Quelora\Comments\Cloud\Http\CloudClient;
@@ -57,6 +58,8 @@ final class CloudServices
     private ?AdminSite $site = null;
 
     private ?CloudTerms $terms = null;
+
+    private ?CloudAvailability $availability = null;
 
     private ?SiteVerification $siteVerification = null;
 
@@ -134,6 +137,20 @@ final class CloudServices
     public function terms(): CloudTerms
     {
         return $this->terms ??= new CloudTerms($this->options, static fn (): int => time());
+    }
+
+    /**
+     * Whether Quelora Cloud takes new sites (decision D165): the Quelora team's switch, read when an administrator
+     * opens the Cloud tab or connects, kept for hours.
+     */
+    public function availability(): CloudAvailability
+    {
+        return $this->availability ??= new CloudAvailability(
+            $this->http,
+            new WordPressTransients(),
+            static fn (): int => time(),
+            'Quelora-Comments/' . (defined('QUELORA_COMMENTS_VERSION') ? QUELORA_COMMENTS_VERSION : 'dev')
+        );
     }
 
     /**

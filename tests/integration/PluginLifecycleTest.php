@@ -37,7 +37,7 @@ final class PluginLifecycleTest extends WP_UnitTestCase
     public function test_plugin_is_loaded(): void
     {
         $this->assertTrue(defined('QUELORA_COMMENTS_FILE'));
-        $this->assertSame('1.0.1', QUELORA_COMMENTS_VERSION);
+        $this->assertSame('1.0.2', QUELORA_COMMENTS_VERSION);
         $this->assertTrue(class_exists(Plugin::class));
     }
 

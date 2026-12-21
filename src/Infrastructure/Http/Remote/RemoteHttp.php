@@ -45,7 +45,7 @@ interface RemoteHttp
      * a query string that carries a key never reaches another host.
      *
      * @param string                $url     The endpoint, query included.
-     * @param array<string, string> $headers Request headers.
+     * @param array<string, string> $headers Request headers; a `User-Agent` replaces WordPress's, which names the site.
      * @param float                 $timeout Seconds to wait for the whole answer.
      * @throws RemoteFailure When no answer arrived (timeout, connection refused, DNS failure, refused URL).
      */

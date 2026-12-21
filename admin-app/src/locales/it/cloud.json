@@ -75,6 +75,10 @@
     "resume": "Continua il trasferimento",
     "learn": "Scopri di più"
   },
+  "unavailable": {
+    "title": "Quelora Cloud non è ancora disponibile",
+    "text": "Per ora Quelora Cloud non accetta nuovi siti. Tutto ciò che fa il plugin continua a funzionare su questo sito."
+  },
   "account": {
     "title": "Il tuo account Quelora Cloud",
     "lead": "Commenti, membri e moderazione sono archiviati da Quelora Cloud ({{host}}). Continui a gestirli qui in wp-admin.",
@@ -434,6 +438,7 @@
     "package_schema_version": "Il pacchetto è stato creato da una versione più recente di Quelora Cloud: aggiorna il plugin, poi importalo.",
     "package_direction": "Questo pacchetto è stato creato da un sito per Quelora Cloud: importa un pacchetto esportato da Quelora Cloud.",
     "quelora_cloud_terms_required": "Accetta prima i termini di servizio e l'informativa sulla privacy di Quelora Cloud: nulla viene inviato a Quelora Cloud prima che un amministratore del sito li accetti.",
+    "quelora_cloud_closed": "Quelora Cloud non è ancora disponibile per i nuovi siti. Tutto continua a funzionare su questo sito.",
     "terms_outdated": "I termini di servizio o l'informativa sulla privacy sono cambiati da quando questa pagina è stata caricata. Ricaricala.",
     "invalid_terms": "Mancano le versioni dei termini.",
     "quelora_cloud_suspended": "Il tuo account Quelora Cloud è sospeso. Salda l’importo dovuto nel portale, oppure esporta i tuoi dati e torna alla modalità locale.",

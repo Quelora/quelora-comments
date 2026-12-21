@@ -75,6 +75,10 @@
     "resume": "Poursuivre la migration",
     "learn": "En savoir plus"
   },
+  "unavailable": {
+    "title": "Quelora Cloud n’est pas encore disponible",
+    "text": "Pour l’instant, Quelora Cloud n’accepte pas de nouveaux sites. Tout ce que fait l’extension continue de fonctionner sur ce site."
+  },
   "account": {
     "title": "Votre compte Quelora Cloud",
     "lead": "Les commentaires, les membres et la modération sont stockés par Quelora Cloud ({{host}}). Vous continuez à les gérer ici dans wp-admin.",
@@ -434,6 +438,7 @@
     "package_schema_version": "Le paquet a été créé par une version plus récente de Quelora Cloud : mettez à jour l’extension, puis importez-le.",
     "package_direction": "Ce paquet a été créé par un site à destination de Quelora Cloud : importez un paquet exporté depuis Quelora Cloud.",
     "quelora_cloud_terms_required": "Acceptez d'abord les conditions d'utilisation et la politique de confidentialité de Quelora Cloud : rien n'est envoyé à Quelora Cloud avant qu'un administrateur du site les accepte.",
+    "quelora_cloud_closed": "Quelora Cloud n’est pas encore disponible pour les nouveaux sites. Tout continue de fonctionner sur ce site.",
     "terms_outdated": "Les conditions d'utilisation ou la politique de confidentialité ont changé depuis le chargement de cette page. Rechargez-la.",
     "invalid_terms": "Les versions des conditions sont manquantes.",
     "quelora_cloud_suspended": "Votre compte Quelora Cloud est suspendu. Réglez le solde dû dans le portail, ou exportez vos données et revenez au mode local.",

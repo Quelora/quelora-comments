@@ -13,6 +13,9 @@
  * Above the Connection and Move sections, and on the Overview while a newer version waits, the acceptance of Quelora
  * Cloud's terms (decision D149): nothing is sent to the cloud before it, so their buttons wait for it.
  *
+ * While Quelora Cloud takes no new site (decision D165, `availability` of the status), a site without a connection
+ * sees a short notice instead of the connection, the move and the terms, and the promotion without its move button.
+ *
  * The tab has no settings form, so no Save bar: each action applies at once, the destructive ones after a question,
  * and a typed connection string that was not connected asks before it is left behind. The connection's routes answer
  * in every mode; nothing here calls the cloud from the browser.
@@ -34,6 +37,7 @@ import SectionNav from '../components/Common/SectionNav';
 import AccountCard from '../components/Cloud/AccountCard';
 import {
 	MODES,
+	cloudUnavailable,
 	routeOf,
 	sectionGroups,
 	sectionOf,
@@ -44,6 +48,7 @@ import MoveFlow from '../components/Cloud/MoveFlow';
 import PromotionCard from '../components/Cloud/PromotionCard';
 import StatusCard from '../components/Cloud/StatusCard';
 import TermsConsent from '../components/Cloud/TermsConsent';
+import UnavailableNotice from '../components/Cloud/UnavailableNotice';
 import useCloudText from '../components/Cloud/useCloudText';
 import { getBootstrap } from '../platform/bootstrap';
 import { useAdminRoute } from '../platform/router/useAdminRoute';
@@ -136,8 +141,10 @@ export default function CloudPage() {
 		( bootstrap.mode || MODES.local ) !== mode &&
 		( mode === MODES.cloud || bootstrap.mode === MODES.cloud );
 
+	const unavailable = cloudUnavailable( status );
 	// The terms where an action needs them, and wherever a newer version waits for an administrator.
 	const showTerms =
+		! unavailable &&
 		Boolean( status.terms ) &&
 		( [ 'connection', 'move' ].includes( open.key ) ||
 			( ! status.terms.current &&
@@ -159,10 +166,18 @@ export default function CloudPage() {
 						}
 					/>
 				) : (
-					<PromotionCard moving={ mode === MODES.migrating } />
+					<>
+						{ unavailable && <UnavailableNotice /> }
+						<PromotionCard
+							moving={ mode === MODES.migrating }
+							canMove={ ! unavailable }
+						/>
+					</>
 				) }
 			</Box>
 		);
+	} else if ( unavailable && [ 'connection', 'move' ].includes( open.key ) ) {
+		content = <UnavailableNotice />;
 	} else if ( open.key === 'connection' ) {
 		content = (
 			<ConnectionSection
