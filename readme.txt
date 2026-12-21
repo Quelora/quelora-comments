@@ -575,12 +575,20 @@ for confirmation and applies at once), or set the option:
 
 == Screenshots ==
 
-1. The comment widget under a post: threads, replies and likes, with the member's composer.
-2. The Quelora dashboard in wp-admin: members, posts, comments, likes and shares, and the day's activity.
-3. The posts screen: each post's likes, shares and comments, and its settings.
-4. A post's comments in wp-admin, with the moderation actions.
-5. The settings: toxicity scoring, one of the optional moderation providers.
-6. Reporting a comment from the widget: the reasons in a dialog, which a phone shows as a sheet from the bottom of the screen.
+1. The comment widget beside a post: threads, replies and likes, with the member's composer.
+2. The thread in the page on desktop, in place of the theme's comment area (Settings → General → Show comments).
+3. The widget on a phone: the comments open as a drawer from the bottom of the screen.
+4. A video link shown as a click-to-load placeholder, and a highlighted code block, in a comment.
+5. A member's notifications: new followers, likes and replies.
+6. A member's profile: their comments, likes, level and followers.
+7. Optional gamification in the widget: level, points, streak, quests and the leaderboard.
+8. Reporting a comment from the widget: the reasons in a dialog.
+9. The Quelora dashboard in wp-admin: members, posts, comments, likes and shares, and the day's activity.
+10. The posts screen: each post's likes, shares and comments, and its settings.
+11. A post's comments in wp-admin, with the moderation actions.
+12. The settings: toxicity scoring, one of the optional moderation providers.
+13. Gamification in wp-admin: the overview of the XP and coins members earn.
+14. The usage screen: how much the site's hosting serves, and when Quelora Cloud would help.
 
 == Changelog ==
 
