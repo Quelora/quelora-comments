@@ -63,6 +63,11 @@ test.describe( 'admin post comments', () => {
 		sql(
 			`UPDATE wp_quelora_comments SET text = '${ TEXT_HTML }' WHERE _id = '${ comments.second }'`
 		);
+		// Newest first breaks a tie on the time by the id, whose tail is random: the two comments can share the
+		// time, so the first one is made a minute older.
+		sql(
+			`UPDATE wp_quelora_comments SET created_at = created_at - INTERVAL 1 MINUTE WHERE _id = '${ comments.first }'`
+		);
 	} );
 
 	test.afterAll( async () => {
