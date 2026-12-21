@@ -31,6 +31,56 @@ const PEOPLE = {
 	omar: [ 'Omar', 'Haddad' ],
 };
 
+/** A phone's viewport, for the screenshot of the widget on a phone. */
+const MOBILE = { width: 390, height: 844 };
+
+/** The site settings store, through WP-CLI (tests/e2e/inline-thread.spec.mjs). */
+const STORE =
+	'( new \\Quelora\\Comments\\Infrastructure\\Settings\\Site\\SiteSettingsStore(' +
+	' new \\Quelora\\Comments\\Infrastructure\\Settings\\WordPressOptionStore(),' +
+	' new \\Quelora\\Comments\\Infrastructure\\Crypto\\SecretCipher(' +
+	' new \\Quelora\\Comments\\Infrastructure\\Crypto\\WordPressKeySource() ) ) )';
+
+/** The comment with a video link and a code block (embeds and highlighting, on by default), within the 200 characters. */
+const RICH = [
+	"Last year's festival in two minutes: https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+	'',
+	'For the website countdown:',
+	'',
+	'```js',
+	'const days = Math.ceil( ( festival - Date.now() ) / 864e5 );',
+	'```',
+].join( '\n' );
+
+/**
+ * Saves "Show comments": the panel (`drawer`) or the thread in the page on desktop (`inline_desktop`).
+ *
+ * @param {string} value The value.
+ */
+function setDisplay( value ) {
+	wp( [
+		'eval',
+		`${ STORE }->saveThread( [ 'display' => '${ value }' ] );`,
+	] );
+}
+
+/**
+ * Turns gamification on, as Quelora → Extensions does (tests/e2e/gamification-widget.spec.mjs).
+ */
+function enableGamification() {
+	wp( [
+		'eval',
+		"\\Quelora\\Comments\\Plugin::extensions( $GLOBALS['wpdb'], new \\Quelora\\Comments\\Infrastructure\\Settings\\WordPressOptionStore(), new \\Quelora\\Comments\\Extensions\\ExtensionPoints( static function () {} ) )->enable( 'gamification' );",
+	] );
+}
+
+/**
+ * Runs the site's job queue once, as WP-Cron would: points, notifications and counters.
+ */
+function runJobs() {
+	wp( [ 'cron', 'event', 'run', 'quelora_comments_run_jobs' ] );
+}
+
 /** The posts, the first one with the discussion of the widget's screenshot. */
 const POSTS = [
 	{
@@ -208,9 +258,11 @@ test.describe( 'WordPress.org screenshots', () => {
 		for ( const post of POSTS ) {
 			posts.push( publish( post ) );
 		}
+		// On before the first comment, so the members earn points for the discussion.
+		enableGamification();
 		const [ first, second ] = posts;
 
-		for ( const key of [ 'a', 'b', 'admin', 'clara', 'omar' ] ) {
+		const member = async ( key ) => {
 			const context = await browser.newContext();
 			const visitor = new Visitor(
 				context,
@@ -219,7 +271,54 @@ test.describe( 'WordPress.org screenshots', () => {
 			);
 			visitor.post = { id: first.id, url: first.url };
 			await visitor.logIn();
-			members[ key ] = visitor;
+			return visitor;
+		};
+		for ( const key of [ 'a', 'b', 'admin', 'clara', 'omar' ] ) {
+			members[ key ] = await member( key );
+			// The first request creates the member's profile.
+			await asMember( members[ key ], 'GET', 'profile/get' );
+		}
+		// A profile's handle comes from the login, which the global setup fixed (`quelora-e2e-a`); the widget shows the
+		// handle, and comments, notifications and points copy it when made, so the screenshots get one made from the
+		// member's name before the first of them.
+		for ( const [ key, names ] of Object.entries( PEOPLE ) ) {
+			const handle = names.join( '' ).toLowerCase();
+			sql(
+				`UPDATE wp_quelora_profiles SET name = '${ handle }' WHERE email = '${ users[ key ].login }@example.test'`
+			);
+		}
+		// Each browser keeps the profiles it saw, its own under the old handle: the members start again in new ones.
+		for ( const key of Object.keys( members ) ) {
+			await members[ key ].close();
+			members[ key ] = await member( key );
+		}
+		// Two quests for the gamification panel (tests/e2e/gamification-widget.spec.mjs).
+		for ( const [ title, icon, frequency, action, count, xp, coins ] of [
+			[
+				'Join a discussion today',
+				'comment',
+				'DAILY',
+				'COMMENT_CREATED',
+				1,
+				30,
+				10,
+			],
+			[
+				'Like five comments this week',
+				'favorite',
+				'WEEKLY',
+				'LIKE_GIVEN',
+				5,
+				50,
+				20,
+			],
+		] ) {
+			sql(
+				'INSERT INTO wp_quelora_gamification_quests (_id, title, icon, frequency, active, ' +
+					'criteria_actionType, criteria_targetCount, rewards_xp, rewards_coins, sort_order, created_at) ' +
+					`VALUES ('${ createHash( 'sha256' ).update( title ).digest( 'hex' ).slice( 0, 24 ) }', '${ title }', ` +
+					`'${ icon }', '${ frequency }', 1, '${ action }', ${ count }, ${ xp }, ${ coins }, -1, UTC_TIMESTAMP(3))`
+			);
 		}
 
 		const write = async ( key, path, body = {}, method = 'POST' ) => {
@@ -274,14 +373,43 @@ test.describe( 'WordPress.org screenshots', () => {
 			second,
 			'Could one bed be for herbs? The cooking club would look after it.'
 		);
-		// A profile's handle comes from the login, which the global setup fixed (`quelora-e2e-a`); the widget shows the
-		// handle, so the screenshots get one made from the member's name.
-		for ( const [ key, names ] of Object.entries( PEOPLE ) ) {
-			const handle = names.join( '' ).toLowerCase();
-			sql(
-				`UPDATE wp_quelora_profiles SET name = '${ handle }' WHERE email = '${ users[ key ].login }@example.test'`
-			);
+		// The festival post: a video link and a code block.
+		await say( 'omar', posts[ 2 ], RICH );
+		await say(
+			'clara',
+			posts[ 2 ],
+			'The open-air cinema gets my vote. The square is perfect for it.'
+		);
+		// Ada's notifications: a reply to her question and a like on it.
+		const question = comments.find(
+			( made ) => made.text === DISCUSSION[ 3 ][ 1 ]
+		);
+		await say(
+			'admin',
+			first,
+			'Yes: the summary is on the club page, and the next meeting will be recorded.',
+			question._id
+		);
+		await like( 'clara', first, question._id );
+		await like( 'b', first, question._id );
+		// Ada's followers: without approval each follow is stored at once.
+		const author = ( await asMember( members.a, 'GET', 'profile/get' ) )
+			.body.profile.author;
+		sql(
+			`UPDATE wp_quelora_profiles SET settings_privacy_followerApproval = 0 WHERE author = '${ author }'`
+		);
+		for ( const key of [ 'b', 'clara', 'omar' ] ) {
+			await write( key, `profile/${ author }/follow` );
 		}
+		// The points are paid by the tick: its WP-Cron event queues a run, the runner applies it.
+		wp( [
+			'cron',
+			'event',
+			'run',
+			'quelora_comments_job_gamification-tick',
+		] );
+		runJobs();
+		runJobs();
 	} );
 
 	test.afterAll( async () => {
@@ -305,40 +433,137 @@ test.describe( 'WordPress.org screenshots', () => {
 		await save( visitor.page, 1 );
 	} );
 
-	test( '2-5: the admin screens', async ( { page } ) => {
-		await logIn( page, 'admin' );
-
-		await page.goto( APP_PATH );
-		await expect(
-			page.locator( `${ ROOT } .recharts-surface` ).first()
-		).toBeVisible();
-		await save( page, 2 );
-
-		await page.goto( `${ APP_PATH }&tab=posts` );
-		await expect(
-			page.locator( ROOT ).getByText( POSTS[ 0 ].title )
-		).toBeVisible();
-		await save( page, 3 );
-
-		const postId = sql(
-			`SELECT _id FROM wp_quelora_posts WHERE entity = '${ posts[ 0 ].entity }'`
-		);
-		await page.goto(
-			`${ APP_PATH }&tab=posts&view=comments&post=${ postId }`
-		);
-		await expect(
-			page.locator( ROOT ).getByText( DISCUSSION[ 0 ][ 1 ] )
-		).toBeVisible();
-		await save( page, 4 );
-
-		await page.goto( `${ APP_PATH }&tab=settings&section=toxicity` );
-		await expect(
-			page.getByTestId( 'qlc-settings-tab-toxicity' )
-		).toBeVisible();
-		await save( page, 5 );
+	test( '2: the thread in the page on desktop', async ( { browser } ) => {
+		setDisplay( 'inline_desktop' );
+		const visitor = await Visitor.create( browser, 'a' );
+		try {
+			visitor.post = { id: posts[ 0 ].id, url: posts[ 0 ].url };
+			await visitor.logIn();
+			await visitor.page.goto( posts[ 0 ].url );
+			await visitor.openPost();
+			const box = visitor.page.locator( '#ql-inline-root' );
+			await expect(
+				visitor.page.locator( '[data-quelora-inline-state="active"]' )
+			).toHaveCount( 1 );
+			await expect( box.getByText( DISCUSSION[ 0 ][ 1 ] ) ).toBeVisible();
+			await visitor.page.evaluate( () =>
+				document
+					.getElementById( 'ql-inline-root' )
+					.scrollIntoView( { block: 'start' } )
+			);
+			await visitor.page.mouse.wheel( 0, -120 );
+			await save( visitor.page, 2 );
+		} finally {
+			setDisplay( 'drawer' );
+			await visitor.close();
+		}
 	} );
 
-	test( '6: the report dialog', async () => {
+	test( '3: the widget on a phone', async ( { browser } ) => {
+		const visitor = await Visitor.create( browser, 'b', {
+			viewport: MOBILE,
+			isMobile: true,
+			hasTouch: true,
+			deviceScaleFactor: 2,
+		} );
+		try {
+			visitor.post = { id: posts[ 0 ].id, url: posts[ 0 ].url };
+			await visitor.logIn();
+			await visitor.page.goto( posts[ 0 ].url );
+			await visitor.openPost();
+			await visitor.openThread();
+			await expect(
+				visitor.page
+					.locator( '#ql-comments' )
+					.getByText( DISCUSSION[ 1 ][ 1 ] )
+			).toBeVisible();
+			await save( visitor.page, 3 );
+		} finally {
+			await visitor.close();
+		}
+	} );
+
+	test( '4: a video link and a code block in a comment', async () => {
+		const visitor = members.clara;
+		visitor.post = { id: posts[ 2 ].id, url: posts[ 2 ].url };
+		await visitor.page.goto( posts[ 2 ].url );
+		await visitor.openPost();
+		await visitor.openThread();
+		const thread = visitor.page.locator( '#ql-comments' );
+		await expect(
+			thread.locator( '.ql-embed[data-embed="youtube"]' )
+		).toBeVisible();
+		await expect( thread.locator( 'pre code' ).first() ).toBeVisible();
+		await save( visitor.page, 4 );
+		visitor.post = { id: posts[ 0 ].id, url: posts[ 0 ].url };
+	} );
+
+	test( '5: the notifications', async () => {
+		const visitor = members.a;
+		await visitor.page.goto( posts[ 0 ].url );
+		await visitor.openPost();
+		await visitor.openThread();
+		await visitor.page
+			.locator( '#ql-comment-bar .profile-settings' )
+			.click();
+		await visitor.page
+			.locator( '.ql-profile-dropup__item[data-action="activity"]' )
+			.click();
+		const list = visitor.page.locator( '#community-ql-notification-list' );
+		await expect( list ).toBeVisible();
+		await expect(
+			list.locator( 'li.ql-notification-item[data-type="reply"]' ).first()
+		).toBeVisible();
+		await save( visitor.page, 5 );
+	} );
+
+	test( '6: a member profile', async () => {
+		const visitor = members.a;
+		await visitor.page.goto( posts[ 0 ].url );
+		await visitor.openPost();
+		await visitor.openThread();
+		await visitor.page
+			.locator( '#ql-comment-bar .profile-settings' )
+			.click();
+		await visitor.page
+			.locator(
+				'.ql-profile-dropup .ql-profile-dropup__item[data-action="view-profile"]'
+			)
+			.click();
+		const profile = visitor.page.locator( '#ql-profile' );
+		await expect( profile.locator( '.ql-profile__name' ) ).toBeVisible();
+		await expect(
+			profile.locator(
+				'.ql-profile__dropdown-item[data-tab="follower"] .ql-profile__dropdown-badge'
+			)
+		).toHaveText( '3' );
+		await save( visitor.page, 6 );
+	} );
+
+	test( '7: gamification in the widget', async () => {
+		const visitor = members.clara;
+		await visitor.page.goto( posts[ 0 ].url );
+		await visitor.openPost();
+		await visitor.openThread();
+		await visitor.page.locator( '#ql-comments .profile-settings' ).click();
+		await visitor.page
+			.locator(
+				'#ql-comments .ql-profile-dropup__item[data-action="gamification"]'
+			)
+			.click();
+		const panel = visitor.page.locator( '#ql-gamification' );
+		await expect( panel ).toHaveClass( /\bactive\b/ );
+		await expect( panel.locator( '.ql-gamification' ) ).toHaveAttribute(
+			'aria-busy',
+			'false'
+		);
+		await expect(
+			panel.locator( '.ql-gamification__level-badge' )
+		).toBeVisible();
+		await save( visitor.page, 7 );
+	} );
+
+	test( '8: the report dialog', async () => {
 		const visitor = members.a;
 		await visitor.page.goto( posts[ 0 ].url );
 		await visitor.openPost();
@@ -360,6 +585,49 @@ test.describe( 'WordPress.org screenshots', () => {
 		await expect(
 			dialog.locator( 'button.ql-btn--primary.report-button' )
 		).toBeEnabled();
-		await save( visitor.page, 6 );
+		await save( visitor.page, 8 );
+	} );
+
+	test( '9-14: the admin screens', async ( { page } ) => {
+		await logIn( page, 'admin' );
+
+		await page.goto( APP_PATH );
+		await expect(
+			page.locator( `${ ROOT } .recharts-surface` ).first()
+		).toBeVisible();
+		await save( page, 9 );
+
+		await page.goto( `${ APP_PATH }&tab=posts` );
+		await expect(
+			page.locator( ROOT ).getByText( POSTS[ 0 ].title )
+		).toBeVisible();
+		await save( page, 10 );
+
+		const postId = sql(
+			`SELECT _id FROM wp_quelora_posts WHERE entity = '${ posts[ 0 ].entity }'`
+		);
+		await page.goto(
+			`${ APP_PATH }&tab=posts&view=comments&post=${ postId }`
+		);
+		await expect(
+			page.locator( ROOT ).getByText( DISCUSSION[ 0 ][ 1 ] )
+		).toBeVisible();
+		await save( page, 11 );
+
+		await page.goto( `${ APP_PATH }&tab=settings&section=toxicity` );
+		await expect(
+			page.getByTestId( 'qlc-settings-tab-toxicity' )
+		).toBeVisible();
+		await save( page, 12 );
+
+		await page.goto( `${ APP_PATH }&tab=gamification&section=overview` );
+		await expect(
+			page.getByTestId( 'qlc-gamification-overview' )
+		).toBeVisible();
+		await save( page, 13 );
+
+		await page.goto( `${ APP_PATH }&tab=usage` );
+		await expect( page.getByTestId( 'qlc-usage-readers' ) ).toBeVisible();
+		await save( page, 14 );
 	} );
 } );
