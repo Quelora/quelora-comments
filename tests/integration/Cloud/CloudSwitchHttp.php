@@ -32,10 +32,11 @@ final class CloudSwitchHttp
     public static array $requests = [];
 
     /**
-     * Back to the open switch, with no request recorded.
+     * Back to the open switch, with no request recorded and no answer kept.
      */
     public static function reset(): void
     {
+        delete_transient(CloudAvailability::TRANSIENT);
         self::$body = self::OPEN;
         self::$status = 200;
         self::$failure = false;

@@ -33,6 +33,8 @@ final class CloudConnectionRoutesTest extends AdminRoutesTestCase
         $cloud->allowedOrigins = [self::siteOrigin()];
         $this->http = new MockCloudHttp($cloud);
         $this->http->register();
+        CloudSwitchHttp::reset();
+        delete_transient(CloudAvailability::TRANSIENT);
         $this->log = (string) tempnam(sys_get_temp_dir(), 'qlc-cloud-log');
         $this->previousLog = (string) ini_set('error_log', $this->log);
         $this->acceptCloudTerms();
@@ -101,6 +103,9 @@ final class CloudConnectionRoutesTest extends AdminRoutesTestCase
     public function test_while_the_cloud_is_closed_an_unconnected_site_is_told_so_and_cannot_connect(): void
     {
         CloudSwitchHttp::$body = CloudSwitchHttp::CLOSED;
+        // Set up accepted the terms, whose answer read the open switch: that answer is forgotten.
+        delete_transient(CloudAvailability::TRANSIENT);
+        CloudSwitchHttp::$requests = [];
         $this->logIn('administrator');
 
         $status = $this->body($this->call('GET', '/cloud/status'));
@@ -131,6 +136,9 @@ final class CloudConnectionRoutesTest extends AdminRoutesTestCase
     public function test_an_unreachable_switch_means_closed_and_is_asked_again_within_the_hour(): void
     {
         CloudSwitchHttp::$failure = true;
+        // Set up accepted the terms, whose answer read the open switch: that answer is forgotten.
+        delete_transient(CloudAvailability::TRANSIENT);
+        CloudSwitchHttp::$requests = [];
         $this->logIn('administrator');
 
         $status = $this->body($this->call('GET', '/cloud/status'));
