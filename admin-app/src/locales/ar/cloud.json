@@ -75,6 +75,10 @@
     "resume": "متابعة الانتقال",
     "learn": "معرفة المزيد"
   },
+  "unavailable": {
+    "title": "Quelora Cloud غير متاحة بعد",
+    "text": "لا تقبل Quelora Cloud مواقع جديدة في الوقت الحالي. كل ما تقوم به الإضافة يستمر في العمل على هذا الموقع."
+  },
   "account": {
     "title": "حسابك في Quelora Cloud",
     "lead": "يخزّن Quelora Cloud ({{host}}) التعليقات والأعضاء والإشراف. وتواصل العمل عليها هنا في wp-admin.",
@@ -434,6 +438,7 @@
     "package_schema_version": "أُنشئت الحزمة بإصدار أحدث من Quelora Cloud: حدّث الإضافة، ثم استوردها.",
     "package_direction": "أنشأ موقعٌ هذه الحزمة لـ Quelora Cloud: استورد حزمة مصدَّرة من Quelora Cloud.",
     "quelora_cloud_terms_required": "وافق أولًا على شروط الخدمة وسياسة الخصوصية لـ Quelora Cloud: لا يُرسل أي شيء إلى Quelora Cloud قبل أن يوافق عليها أحد مديري الموقع.",
+    "quelora_cloud_closed": "Quelora Cloud غير متاحة للمواقع الجديدة بعد. يستمر كل شيء في العمل على هذا الموقع.",
     "terms_outdated": "تغيّرت شروط الخدمة أو سياسة الخصوصية منذ تحميل هذه الصفحة. أعد تحميلها.",
     "invalid_terms": "إصدارات الشروط مفقودة.",
     "quelora_cloud_suspended": "حسابك في Quelora Cloud موقوف. ادفع الرصيد المستحق في البوابة، أو صدّر بياناتك وارجع إلى الوضع المحلي.",

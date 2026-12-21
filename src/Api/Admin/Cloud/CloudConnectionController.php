@@ -9,6 +9,8 @@ declare(strict_types=1);
 namespace Quelora\Comments\Api\Admin\Cloud;
 
 use Closure;
+use Quelora\Comments\Cloud\Availability\CloudAvailability;
+use Quelora\Comments\Cloud\Availability\CloudClosed;
 use Quelora\Comments\Cloud\CloudMode;
 use Quelora\Comments\Cloud\Connection\CloudConnectionStore;
 use Quelora\Comments\Cloud\Connection\CloudDevOverrides;
@@ -41,7 +43,10 @@ use WP_REST_Response;
  *   decision D98 included) and `storage` (`{"outsideWebRoot", "webServer"}`: where export and import packages are
  *   kept and which web server WordPress detected, for the Cloud tab's advice, task 5.9) and `terms` (CloudTerms:
  *   the Terms of Service and Privacy Policy asked for, whether their acceptance is current, and the stored one with
- *   the accepting administrator's display name, `userName`, decision D149). Calls nothing remote.
+ *   the accepting administrator's display name, `userName`, decision D149) and `availability`
+ *   (`{"available", "signUpUrl", "checked"}`: whether Quelora Cloud takes new sites, decision D165). The one remote
+ *   read is that switch (CloudAvailability), and only for a site in local mode without a connection, kept for hours;
+ *   a connected site or one in cloud mode is never cut off by it and answers `{"available": true, "checked": false}`.
  * - `POST /cloud/terms` `{"termsVersion", "privacyVersion"}`: the current user, an administrator, accepts the
  *   versions the Cloud tab showed; 409 `terms_outdated` when they are not the ones this release asks for (a page
  *   loaded before an update). Answers the status. Calls nothing remote.
@@ -54,7 +59,8 @@ use WP_REST_Response;
  * - `DELETE /cloud/connect`: Disconnect, local mode only.
  *
  * Connect and Test connection send site data, so without the accepted terms they answer 409
- * `quelora_cloud_terms_required` and call nothing (D149).
+ * `quelora_cloud_terms_required` and call nothing (D149). Connect without a saved connection answers 409
+ * `quelora_cloud_closed` while the cloud takes no new site (D165).
  *
  * Errors are `{"success": false, "code": "<code>", "error": "<English text>"}`; the Cloud tab (stage 5.9) translates
  * by code. No response carries the connection string, the site key's secret or the widget secret.
@@ -108,6 +114,8 @@ final class CloudConnectionController extends AdminController
      * @param Closure(int): ?string $userName A user's display name; null for a user that no longer exists.
      * @param (Closure(): array{outsideWebRoot: bool, webServer: string})|null $storage Where packages are kept; null
      *                                       where it is not under test.
+     * @param CloudAvailability|null $availability Whether the cloud takes new sites (D165); null where it is not
+     *                                       under test (always available).
      */
     public function __construct(
         private CloudConnectionStore $store,
@@ -122,7 +130,8 @@ final class CloudConnectionController extends AdminController
         private CloudTerms $terms,
         private Closure $userId,
         private Closure $userName,
-        private ?Closure $storage = null
+        private ?Closure $storage = null,
+        private ?CloudAvailability $availability = null
     ) {
     }
 
@@ -187,6 +196,8 @@ final class CloudConnectionController extends AdminController
         }
         try {
             $connected = $this->connector->connect($string, $dashboard);
+        } catch (CloudClosed) {
+            return $this->failure(409, CloudClosed::CODE, CloudClosed::MESSAGE);
         } catch (CloudTermsRequired) {
             return $this->termsRequired();
         } catch (ConnectFailure $failure) {
@@ -345,7 +356,23 @@ final class CloudConnectionController extends AdminController
             'switchToCloud' => ($this->switchToCloud)(),
             'storage' => null === $this->storage ? null : ($this->storage)(),
             'terms' => $this->describeTerms(),
+            'availability' => $this->describeAvailability(null !== $connection),
         ];
+    }
+
+    /**
+     * Whether the cloud takes new sites, read only for a site in local mode without a connection (D165).
+     *
+     * @return array{available: bool, signUpUrl: string|null, checked: bool}
+     */
+    private function describeAvailability(bool $connected): array
+    {
+        if (null === $this->availability || $connected || !$this->mode->isLocal()) {
+            return ['available' => true, 'signUpUrl' => null, 'checked' => false];
+        }
+        $answer = $this->availability->check();
+
+        return ['available' => $answer['available'], 'signUpUrl' => $answer['signUpUrl'], 'checked' => true];
     }
 
     /**

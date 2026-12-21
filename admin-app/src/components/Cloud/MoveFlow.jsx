@@ -108,12 +108,13 @@ function reloadIntoCloudTab() {
  * Step 1: a plan and an account.
  *
  * @param {Object}     props
- * @param {() => void} props.onReady The administrator has an account.
+ * @param {() => void} props.onReady      The administrator has an account.
+ * @param {?Object}    props.availability `GET /cloud/status` `availability`: the sign-up page it names.
  * @return {Element} The step.
  */
-function AccountStep( { onReady } ) {
-	const { t } = useTranslation();
-	const { signUpUrl } = cloudLinks();
+function AccountStep( { onReady, availability } ) {
+	const { t, i18n } = useTranslation();
+	const { signUpUrl } = cloudLinks( undefined, availability, i18n.language );
 	return (
 		<Box data-testid="qlc-cloud-step-account-content">
 			<Typography variant="body2" sx={ { mb: 1.5 } }>
@@ -788,7 +789,12 @@ export default function MoveFlow( {
 	};
 
 	const content = {
-		account: <AccountStep onReady={ ready } />,
+		account: (
+			<AccountStep
+				onReady={ ready }
+				availability={ status.availability }
+			/>
+		),
 		connect: (
 			<ConnectStep
 				migration={ migration }

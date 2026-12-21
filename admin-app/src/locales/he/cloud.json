@@ -75,6 +75,10 @@
     "resume": "המשך ההעברה",
     "learn": "מידע נוסף"
   },
+  "unavailable": {
+    "title": "Quelora Cloud עדיין לא זמין",
+    "text": "כרגע Quelora Cloud לא מקבל אתרים חדשים. כל מה שהתוסף עושה ממשיך לעבוד באתר הזה."
+  },
   "account": {
     "title": "החשבון שלכם ב-Quelora Cloud",
     "lead": "התגובות, החברים והניטור מאוחסנים ב-Quelora Cloud ({{host}}). אתם ממשיכים לעבוד איתם כאן ב-wp-admin.",
@@ -434,6 +438,7 @@
     "package_schema_version": "החבילה נוצרה בגרסה חדשה יותר של Quelora Cloud: יש לעדכן את התוסף ואז לייבא אותה.",
     "package_direction": "חבילה זו נוצרה על ידי אתר עבור Quelora Cloud: יש לייבא חבילה שיוצאה מ-Quelora Cloud.",
     "quelora_cloud_terms_required": "קבלו תחילה את תנאי השירות ומדיניות הפרטיות של Quelora Cloud: דבר אינו נשלח ל-Quelora Cloud לפני שמנהל האתר מקבל אותם.",
+    "quelora_cloud_closed": "Quelora Cloud עדיין לא זמין לאתרים חדשים. הכול ממשיך לעבוד באתר הזה.",
     "terms_outdated": "תנאי השירות או מדיניות הפרטיות השתנו מאז שדף זה נטען. טענו אותו מחדש.",
     "invalid_terms": "גרסאות התנאים חסרות.",
     "quelora_cloud_suspended": "חשבון Quelora Cloud שלך מושעה. יש לשלם את היתרה הפתוחה בפורטל, או לייצא את הנתונים ולחזור למצב מקומי.",

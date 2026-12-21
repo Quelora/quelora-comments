@@ -71,6 +71,14 @@ tests_add_filter(
     3
 );
 
+// Quelora Cloud's availability switch (decision D165), open unless a test says otherwise (CloudSwitchHttp).
+tests_add_filter(
+    'pre_http_request',
+    [\Quelora\Comments\Tests\Integration\Cloud\CloudSwitchHttp::class, 'answer'],
+    20,
+    3
+);
+
 // The Akismet plugin as the spam filter sees it, in Akismet's test mode, which adds `is_test` to every check.
 require __DIR__ . '/akismet.php';
 define('AKISMET_TEST_MODE', true);

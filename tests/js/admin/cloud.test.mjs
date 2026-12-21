@@ -9,10 +9,12 @@ import assert from 'node:assert/strict';
 const {
 	checklistSummary,
 	cloudLinks,
+	cloudUnavailable,
 	earlyChecks,
 	enterpriseModules,
 	failureOf,
 	flowState,
+	inLanguage,
 	isPlainLink,
 	isVerificationToken,
 	nextSlice,
@@ -279,10 +281,78 @@ test( 'promotion links carry no tracking (decision D101)', () => {
 	}
 } );
 
+test( "the sign-up page comes from the availability switch, in the administrator's language (decision D165)", () => {
+	const switchOpen = {
+		available: true,
+		signUpUrl: 'https://comments.quelora.org/en/sign-up',
+		checked: true,
+	};
+	const empty = { productUrl: '', signUpUrl: '' };
+	assert.equal(
+		cloudLinks( empty, switchOpen, 'es' ).signUpUrl,
+		'https://comments.quelora.org/es/sign-up'
+	);
+	assert.equal(
+		cloudLinks( empty, switchOpen, 'pt-BR' ).signUpUrl,
+		'https://comments.quelora.org/pt/sign-up'
+	);
+	for ( const language of [ 'en', 'en-US', 'ja', 'he', '' ] ) {
+		assert.equal(
+			cloudLinks( empty, switchOpen, language ).signUpUrl,
+			'https://comments.quelora.org/en/sign-up',
+			language
+		);
+	}
+	// The build's link comes first; a switch link that is not plain is left out.
+	assert.equal(
+		cloudLinks(
+			{ productUrl: '', signUpUrl: 'https://cloud.example.test/join' },
+			switchOpen,
+			'es'
+		).signUpUrl,
+		'https://cloud.example.test/join'
+	);
+	assert.equal(
+		cloudLinks(
+			empty,
+			{
+				...switchOpen,
+				signUpUrl: 'https://comments.quelora.org/en/sign-up?ref=x',
+			},
+			'es'
+		).signUpUrl,
+		null
+	);
+	assert.equal( cloudLinks( empty, null, 'es' ).signUpUrl, null );
+	// Only a path that starts with the English segment changes.
+	assert.equal(
+		inLanguage( 'https://comments.quelora.org/sign-up/en/', 'fr' ),
+		'https://comments.quelora.org/sign-up/en/'
+	);
+	assert.equal(
+		inLanguage( 'https://comments.quelora.org/en/sign-up', 'de_DE' ),
+		'https://comments.quelora.org/de/sign-up'
+	);
+} );
+
+test( 'the Cloud tab tells a closed cloud from an open or unknown one (decision D165)', () => {
+	assert.equal(
+		cloudUnavailable( { availability: { available: false } } ),
+		true
+	);
+	assert.equal(
+		cloudUnavailable( { availability: { available: true } } ),
+		false
+	);
+	assert.equal( cloudUnavailable( { availability: null } ), false );
+	assert.equal( cloudUnavailable( null ), false );
+} );
+
 test( 'the shell shows one notice: the cloud refusal, then what is new, then the promotion', () => {
 	const admin = {
 		caps: { manage_options: true },
 		mode: 'local',
+		cloudOpen: true,
 		configured: true,
 		notices: {
 			promotionDismissed: false,
@@ -294,6 +364,12 @@ test( 'the shell shows one notice: the cloud refusal, then what is new, then the
 
 	assert.equal( id( admin ), 'cloud-promotion' );
 	assert.equal( id( admin, 'posts' ), null, 'The Dashboard tab only.' );
+	assert.equal(
+		id( { ...admin, cloudOpen: false } ),
+		null,
+		'Not while Quelora Cloud takes no new site, or before the Cloud tab learned it does (D165).'
+	);
+	assert.equal( id( { ...admin, cloudOpen: undefined } ), null );
 	assert.equal( id( admin, 'dashboard', { 'cloud-promotion': true } ), null );
 	assert.equal(
 		id( {

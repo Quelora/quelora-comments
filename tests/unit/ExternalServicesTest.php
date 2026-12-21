@@ -35,6 +35,8 @@ final class ExternalServicesTest extends TestCase
      * Hosts the plugin, or a browser showing its pages, contacts: each must be named in the readme's section.
      */
     private const CONTACTED = [
+        'comments.quelora.org' => 'Quelora Cloud\'s availability switch (cloud.json), from the server, when an'
+            . ' administrator opens the Cloud tab of a site that is not connected (decision D165)',
         'api.giphy.com' => 'GIF search and trending, from the server',
         'media.giphy.com' => 'GIF images, from the browsers',
         'challenges.cloudflare.com' => 'Turnstile script (browsers) and verification (server)',
@@ -119,6 +121,7 @@ final class ExternalServicesTest extends TestCase
      * describes its service.
      */
     private const SENDERS = [
+        'src/Cloud/Availability/CloudAvailability.php' => '= Quelora Cloud availability',
         'src/Cloud/Http/CloudClient.php' => '= Quelora Cloud',
         'src/Domain/Moderation/Llm/LlmTransport.php' => '= OpenAI, Google Gemini, xAI Grok, DeepSeek',
         'src/Domain/Moderation/Toxicity/DetoxifiProvider.php' => '= Detoxifi',

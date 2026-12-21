@@ -75,6 +75,10 @@
     "resume": "移行を続ける",
     "learn": "詳細を見る"
   },
+  "unavailable": {
+    "title": "Quelora Cloud はまだご利用いただけません",
+    "text": "現在、Quelora Cloud は新しいサイトを受け付けていません。プラグインの機能はすべて、このサイトで引き続き動作します。"
+  },
   "account": {
     "title": "Quelora Cloud アカウント",
     "lead": "コメント、メンバー、モデレーションは Quelora Cloud（{{host}}）に保存されます。操作はこれまでどおりここ wp-admin で行えます。",
@@ -434,6 +438,7 @@
     "package_schema_version": "このパッケージは新しいバージョンの Quelora Cloud で作成されています。プラグインを更新してからインポートしてください。",
     "package_direction": "このパッケージは、サイトが Quelora Cloud 向けに作成したものです。Quelora Cloud からエクスポートされたパッケージをインポートしてください。",
     "quelora_cloud_terms_required": "まず Quelora Cloud の利用規約とプライバシーポリシーに同意してください。サイトの管理者が同意するまで、Quelora Cloud には何も送信されません。",
+    "quelora_cloud_closed": "Quelora Cloud は新しいサイトではまだご利用いただけません。このサイトではすべて引き続き動作します。",
     "terms_outdated": "このページの読み込み後に利用規約またはプライバシーポリシーが変更されました。再読み込みしてください。",
     "invalid_terms": "規約のバージョンがありません。",
     "quelora_cloud_suspended": "Quelora Cloud のアカウントは停止されています。ポータルで未払い残高を支払うか、データをエクスポートしてローカルモードに戻してください。",

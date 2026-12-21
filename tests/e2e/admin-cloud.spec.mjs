@@ -113,6 +113,84 @@ function forgetNotices( userId ) {
 }
 
 test(
+	'while Quelora Cloud takes no new site, the Cloud tab says so and nothing promotes or connects it (D165)',
+	GLOBAL_STATE,
+	async ( { page } ) => {
+		const { users } = site();
+		forgetNotices( users.admin.id );
+		wp( [ 'option', 'update', 'quelora_e2e_cloud_closed', '1' ] );
+		wp( [ 'transient', 'delete', 'quelora_comments_cloud_availability' ] );
+		try {
+			await logIn( page, 'admin' );
+			// Before the Cloud tab learned anything, the Dashboard tab does not promote the cloud, nor ask the switch.
+			await openScreen( page, '', 'qlc-dashboard' );
+			await expect(
+				page.getByTestId( 'qlc-notice-cloud-promotion' )
+			).toHaveCount( 0 );
+			expect(
+				wp( [
+					'transient',
+					'get',
+					'quelora_comments_cloud_availability',
+				] )
+			).toBe( '' );
+
+			await openScreen( page, '&tab=cloud', 'qlc-cloud' );
+			await expect(
+				page.getByTestId( 'qlc-cloud-unavailable' )
+			).toContainText( 'Quelora Cloud is not available yet' );
+			await expect(
+				page.getByTestId( 'qlc-cloud-promotion' )
+			).toBeVisible();
+			await expect(
+				page.getByTestId( 'qlc-cloud-promotion-move' )
+			).toHaveCount( 0 );
+			for ( const section of [ 'connection', 'move' ] ) {
+				await openScreen(
+					page,
+					`&tab=cloud&section=${ section }`,
+					'qlc-cloud-unavailable'
+				);
+				await expect(
+					page.getByTestId( 'qlc-cloud-connect-form' )
+				).toHaveCount( 0 );
+				await expect(
+					page.getByTestId( 'qlc-cloud-terms' )
+				).toHaveCount( 0 );
+			}
+			await openScreen( page, '', 'qlc-dashboard' );
+			await expect(
+				page.getByTestId( 'qlc-notice-cloud-promotion' )
+			).toHaveCount( 0 );
+
+			// Opened: the next read of the Cloud tab offers it again, and the Dashboard tab follows.
+			wp( [ 'option', 'delete', 'quelora_e2e_cloud_closed' ] );
+			wp( [
+				'transient',
+				'delete',
+				'quelora_comments_cloud_availability',
+			] );
+			await openScreen( page, '&tab=cloud', 'qlc-cloud-promotion-move' );
+			await expect(
+				page.getByTestId( 'qlc-cloud-unavailable' )
+			).toHaveCount( 0 );
+			await openScreen( page, '', 'qlc-dashboard' );
+			await expect(
+				page.getByTestId( 'qlc-notice-cloud-promotion' )
+			).toBeVisible();
+		} finally {
+			wp( [ 'option', 'delete', 'quelora_e2e_cloud_closed' ] );
+			wp( [
+				'transient',
+				'delete',
+				'quelora_comments_cloud_availability',
+			] );
+			forgetNotices( users.admin.id );
+		}
+	}
+);
+
+test(
 	'an administrator moves to Quelora Cloud through the guided flow and comes back',
 	GLOBAL_STATE,
 	async ( { page }, testInfo ) => {
@@ -120,6 +198,11 @@ test(
 		const { users, post } = site();
 		forgetNotices( users.admin.id );
 		wp( [ 'option', 'update', 'quelora_e2e_cloud', '1' ] );
+		// As if the Cloud tab had learned that Quelora Cloud takes new sites: the Dashboard line waits for it (D165).
+		wp( [
+			'eval',
+			"set_transient( 'quelora_comments_cloud_availability', [ 'available' => true, 'signUpUrl' => null, 'checkedAt' => time(), 'failed' => false ], 3600 );",
+		] );
 		expect( cloud( 'terms', 'forget', users.admin.login ) ).toBe( 'false' );
 		const recorded = record( page );
 		try {
@@ -408,7 +491,9 @@ test(
 			// Newest release first; every release since the version last seen is listed.
 			await expect(
 				dialog.getByTestId( 'qlc-whats-new-release' ).first()
-			).toContainText( 'MySQL 8' );
+			).toContainText(
+				'Quelora Cloud is offered only while it takes new sites'
+			);
 			await expect( dialog ).toContainText( 'First release' );
 			await page.getByTestId( 'qlc-whats-new-close' ).click();
 			await expect(

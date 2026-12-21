@@ -340,22 +340,76 @@ export function isPlainLink( url ) {
 	}
 }
 
+/** The languages of the portal's pages (`/<language>/sign-up`); the switch names the English one. */
+export const PORTAL_LANGUAGES = Object.freeze( [
+	'en',
+	'es',
+	'pt',
+	'fr',
+	'de',
+] );
+
 /**
- * The links out of the promotion and the move, from the build's settings (app/cloudLinks.js): the product page
- * (`productUrl`) and the cloud's plans and sign-up page (`signUpUrl`). A link that is not plain is left out, and the
- * screens say what to do without it.
+ * The portal page in the administrator's language: `/en/` at the start of the path becomes the language's, when the
+ * portal has it (PORTAL_LANGUAGES); otherwise the page as given.
  *
- * @param {Object} [settings] The settings; the build's by default.
+ * @param {string} url      A plain link (isPlainLink()).
+ * @param {string} language The admin app's language, such as `pt-BR`.
+ * @return {string} The link.
+ */
+export function inLanguage( url, language ) {
+	const base = String( language || '' )
+		.split( /[-_]/ )[ 0 ]
+		.toLowerCase();
+	if ( base === 'en' || ! PORTAL_LANGUAGES.includes( base ) ) {
+		return url;
+	}
+	const parsed = new URL( url );
+	if ( ! parsed.pathname.startsWith( '/en/' ) ) {
+		return url;
+	}
+	parsed.pathname = `/${ base }/${ parsed.pathname.slice( 4 ) }`;
+	return parsed.toString();
+}
+
+/**
+ * Whether Quelora Cloud takes no new site (decision D165; `GET /cloud/status` `availability`): the Cloud tab then says
+ * so instead of offering the connection and the move. A connected site, or one in cloud mode, always reads available.
+ *
+ * @param {?Object} status `GET /cloud/status`.
+ * @return {boolean} Whether the cloud is not offered.
+ */
+export function cloudUnavailable( status ) {
+	return status?.availability?.available === false;
+}
+
+/**
+ * The links out of the promotion and the move: the product page (`productUrl`, from the build's settings,
+ * app/cloudLinks.js) and the cloud's plans and sign-up page (`signUpUrl`): the build's, or else the one Quelora
+ * Cloud's availability switch names (decision D165), in the administrator's language. A link that is not plain is left
+ * out, and the screens say what to do without it.
+ *
+ * @param {Object}  [settings]     The settings; the build's by default.
+ * @param {?Object} [availability] `GET /cloud/status` `availability`.
+ * @param {string}  [language]     The admin app's language.
  * @return {{productUrl: ?string, signUpUrl: ?string}} The links.
  */
-export function cloudLinks( settings = links ) {
+export function cloudLinks(
+	settings = links,
+	availability = null,
+	language = ''
+) {
+	let signUpUrl = isPlainLink( settings?.signUpUrl )
+		? settings.signUpUrl
+		: null;
+	if ( ! signUpUrl && isPlainLink( availability?.signUpUrl ) ) {
+		signUpUrl = inLanguage( availability.signUpUrl, language );
+	}
 	return {
 		productUrl: isPlainLink( settings?.productUrl )
 			? settings.productUrl
 			: null,
-		signUpUrl: isPlainLink( settings?.signUpUrl )
-			? settings.signUpUrl
-			: null,
+		signUpUrl,
 	};
 }
 
@@ -458,7 +512,8 @@ export const tenantReadOnly = ( status ) =>
  * Cloud account in cloud mode (decision D150, every user of the app: their screens fail), a refused cloud key in
  * cloud mode, a read-only account in cloud mode (decision D154, every user of the app: readers cannot comment), then
  * "What's new" after an update, then, on the Dashboard tab only, the line about Quelora Cloud
- * (decision D101: local mode, a set-up site, administrators, until dismissed).
+ * (decision D101: local mode, a set-up site, administrators, until dismissed; decision D165: once the Cloud tab
+ * learned that Quelora Cloud takes new sites, `cloudOpen`).
  *
  * @param {Object}                  options
  * @param {Object}                  options.bootstrap The bootstrap object.
@@ -485,6 +540,7 @@ export function shellNotice( { bootstrap, tab, dismissed = {} } ) {
 		tab === 'dashboard' &&
 		admin &&
 		( bootstrap?.mode || MODES.local ) === MODES.local &&
+		bootstrap?.cloudOpen === true &&
 		bootstrap?.configured !== false &&
 		bootstrap?.notices &&
 		! notices.promotionDismissed &&

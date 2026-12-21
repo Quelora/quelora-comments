@@ -119,7 +119,8 @@ final class CloudRoutes
                     $this->clientId,
                     fn (): bool => $this->hasCommunityData(),
                     $this->cloud->terms(),
-                    $this->cloud->loginSetup()
+                    $this->cloud->loginSetup(),
+                    $this->cloud->availability()
                 ),
                 new ConnectionTest(
                     $clients,
@@ -141,7 +142,8 @@ final class CloudRoutes
                 static fn (): array => [
                     'outsideWebRoot' => ExportStorage::forSite()->outsideWebRoot(),
                     'webServer' => ExportStorage::webServer(),
-                ]
+                ],
+                $this->cloud->availability()
             ),
         ];
     }

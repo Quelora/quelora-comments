@@ -32,13 +32,15 @@ export const visuallyHidden = {
 
 /**
  * @param {Object}  props
- * @param {Object}  [props.links]  The links out (cloudLinks()); the build's by default.
- * @param {boolean} [props.moving] Whether the move has started (the button resumes it).
+ * @param {Object}  [props.links]   The links out (cloudLinks()); the build's by default.
+ * @param {boolean} [props.moving]  Whether the move has started (the button resumes it).
+ * @param {boolean} [props.canMove] Whether Quelora Cloud takes new sites (decision D165): without it, no move button.
  * @return {Element} The card.
  */
 export default function PromotionCard( {
 	links = cloudLinks(),
 	moving = false,
+	canMove = true,
 } ) {
 	const { t } = useTranslation();
 	return (
@@ -100,16 +102,18 @@ export default function PromotionCard( {
 						/>
 					</Box>
 					<Box sx={ { display: 'flex', flexWrap: 'wrap', gap: 1 } }>
-						<Button
-							variant="contained"
-							component={ AdminLink }
-							to={ routeOf( 'move' ) }
-							data-testid="qlc-cloud-promotion-move"
-						>
-							{ moving
-								? t( 'cloud.promotion.resume' )
-								: t( 'cloud.promotion.move' ) }
-						</Button>
+						{ canMove && (
+							<Button
+								variant="contained"
+								component={ AdminLink }
+								to={ routeOf( 'move' ) }
+								data-testid="qlc-cloud-promotion-move"
+							>
+								{ moving
+									? t( 'cloud.promotion.resume' )
+									: t( 'cloud.promotion.move' ) }
+							</Button>
+						) }
 						{ links.productUrl && (
 							<Button
 								href={ links.productUrl }

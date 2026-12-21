@@ -38,6 +38,9 @@
  * `quelora_e2e_cloud_read_only` (`1`) makes the mock's tenant read-only (tests/e2e/cloud-read-only.spec.mjs). The
  * mock's migration routes (uploads and exports, decision D158) keep their state in `quelora_e2e_cloud_migration`.
  *
+ * Quelora Cloud's availability switch (decision D165, `https://comments.quelora.org/cloud.json`) answers open, or
+ * closed while `quelora_e2e_cloud_closed` is `1` (tests/e2e/admin-cloud.spec.mjs), and never reaches the network.
+ *
  * Inert unless the `quelora_e2e` option is set: the PHPUnit suites run in the same environment, with their own
  * tables, and must not see it.
  *
@@ -313,6 +316,34 @@ add_filter(
             'headers' => [],
             'body' => '',
             'response' => ['code' => $status, 'message' => ''],
+            'cookies' => [],
+            'filename' => null,
+        ];
+    },
+    10,
+    3
+);
+
+add_filter(
+    'pre_http_request',
+    /**
+     * @param false|array<string, mixed>|WP_Error $preempt
+     * @param array<string, mixed>                $args
+     * @return false|array<string, mixed>|WP_Error
+     */
+    static function ($preempt, array $args, string $url) {
+        if ('https://comments.quelora.org/cloud.json' !== $url) {
+            return $preempt;
+        }
+        $open = '1' !== get_option('quelora_e2e_cloud_closed');
+
+        return [
+            'headers' => ['content-type' => 'application/json'],
+            'body' => (string) wp_json_encode([
+                'schema' => 1,
+                'cloud' => ['available' => $open, 'signup_url' => 'https://comments.quelora.org/en/sign-up'],
+            ]),
+            'response' => ['code' => 200, 'message' => 'OK'],
             'cookies' => [],
             'filename' => null,
         ];

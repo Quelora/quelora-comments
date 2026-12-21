@@ -10,6 +10,8 @@ namespace Quelora\Comments\Cloud\Connection;
 
 use Closure;
 use Quelora\Comments\Cloud\Admin\CloudLoginSetup;
+use Quelora\Comments\Cloud\Availability\CloudAvailability;
+use Quelora\Comments\Cloud\Availability\CloudClosed;
 use Quelora\Comments\Cloud\Http\CloudClient;
 use Quelora\Comments\Cloud\Http\CloudClients;
 use Quelora\Comments\Cloud\Http\CloudFailure;
@@ -57,6 +59,8 @@ final class Connector
      * @param Closure(): bool      $hasCommunityData Whether the site has a comment or a profile.
      * @param CloudTerms           $terms            The acceptance of the cloud's terms (D149).
      * @param CloudLoginSetup|null $login            Sets the cloud client's login and CORS values; null for none.
+     * @param CloudAvailability|null $availability   Whether the cloud takes new sites (D165); null where it is not
+     *                                               under test.
      */
     public function __construct(
         private CloudConnectionStore $store,
@@ -66,7 +70,8 @@ final class Connector
         private ClientId $clientId,
         Closure $hasCommunityData,
         private CloudTerms $terms,
-        private ?CloudLoginSetup $login = null
+        private ?CloudLoginSetup $login = null,
+        private ?CloudAvailability $availability = null
     ) {
         $this->hasCommunityData = $hasCommunityData;
     }
@@ -78,11 +83,16 @@ final class Connector
      * @param string|null $dashboardApiUrl  The advanced dashboard API URL, for an older string; null or `""` for none.
      * @return array{cid: string, cidAdopted: bool, siteKey: bool, dashboardApiUrl: string, publicApiUrl: string,
      *               cloudSettings: array{applied: bool, code?: string}}
+     * @throws CloudClosed   When the cloud takes no new site and the site has no connection yet (D165): a
+     *                            connected site may connect again (a new key); nothing was sent or saved.
      * @throws CloudTermsRequired Without the accepted terms; nothing was sent or saved.
      * @throws ConnectFailure     When nothing was saved.
      */
     public function connect(string $connectionString, ?string $dashboardApiUrl): array
     {
+        if (null !== $this->availability && null === $this->store->load($this->clientId->current())) {
+            $this->availability->require();
+        }
         $this->terms->require();
         try {
             $parsed = ConnectionString::parse($connectionString, $this->dev->honoured());

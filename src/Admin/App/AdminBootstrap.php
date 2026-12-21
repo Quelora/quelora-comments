@@ -10,11 +10,13 @@ namespace Quelora\Comments\Admin\App;
 
 use Closure;
 use Quelora\Comments\Admin\Notices\UserNotices;
+use Quelora\Comments\Cloud\Availability\CloudAvailability;
 use Quelora\Comments\Cloud\CloudMode;
 use Quelora\Comments\Cloud\Http\CloudStatus;
 use Quelora\Comments\Cloud\Sync\CloudSyncPause;
 use Quelora\Comments\Extensions\AdminScreen;
 use Quelora\Comments\Extensions\ExtensionPoints;
+use Quelora\Comments\Infrastructure\Cache\WordPressTransients;
 use Quelora\Comments\Infrastructure\Settings\SetupState;
 
 /**
@@ -31,7 +33,10 @@ use Quelora\Comments\Infrastructure\Settings\SetupState;
  * the cloud manages (decision D100), `cloudProblem` the code of the refusal that paused the cloud jobs, or null
  * (the app shell's notice slot points to the Cloud tab), `cloudSuspended` whether the site's tenant is known to be
  * suspended (decision D150, the same slot), and `cloudReadOnly` whether it is known to be read-only (decision D154,
- * the same slot). `notices` (the admin page only, UserNotices): whether the
+ * the same slot). `cloudOpen` is whether the last answer of Quelora Cloud's availability switch the Cloud tab kept
+ * says the cloud takes new sites (decision D165; read from the kept answer, never asked here; true outside local
+ * mode): the Dashboard tab's line about Quelora Cloud waits for it. `notices` (the admin page only, UserNotices):
+ * whether the
  * user dismissed the Dashboard tab's line about Quelora Cloud (decision D101) and the plugin version whose "What's new"
  * they last saw (decision D102). Nothing secret: the page is shown only to users who may open it.
  */
@@ -130,6 +135,9 @@ final class AdminBootstrap
             // Decision D154: a read-only tenant takes no new comments; the same slot says it.
             $data['cloudReadOnly'] = CloudMode::CLOUD === $data['mode']
                 && true === $this->cloudStatus?->tenantReadOnly();
+            // Decision D165: the promotion waits for an open cloud, known from the Cloud tab's kept answer.
+            $data['cloudOpen'] = CloudMode::LOCAL !== $data['mode']
+                || CloudAvailability::knownOpen(new WordPressTransients());
         }
         if (null !== $this->notices) {
             $data['notices'] = $this->notices->forUser($user->ID, true);

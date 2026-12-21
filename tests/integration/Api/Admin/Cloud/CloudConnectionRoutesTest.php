@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace Quelora\Comments\Tests\Integration\Api\Admin\Cloud;
 
+use Quelora\Comments\Cloud\Availability\CloudAvailability;
+use Quelora\Comments\Cloud\Availability\CloudClosed;
 use Quelora\Comments\Infrastructure\Settings\OptionNames;
 use Quelora\Comments\Tests\Integration\Api\Admin\AdminRoutesTestCase;
+use Quelora\Comments\Tests\Integration\Cloud\CloudSwitchHttp;
 use Quelora\Comments\Tests\Integration\Cloud\MockCloudHttp;
 use Quelora\Comments\Tests\Unit\Doubles\MockCloud;
 
@@ -38,6 +41,7 @@ final class CloudConnectionRoutesTest extends AdminRoutesTestCase
     public function tear_down(): void
     {
         $this->http->unregister();
+        CloudSwitchHttp::reset();
         ini_set('error_log', $this->previousLog);
         $log = (string) file_get_contents($this->log);
         unlink($this->log);
@@ -86,6 +90,75 @@ final class CloudConnectionRoutesTest extends AdminRoutesTestCase
         $this->assertSame(409, $test->get_status());
         $this->assertSame('not_connected', $this->body($test)['code']);
         $this->assertSame([], $this->http->cloud->requests);
+        // The one remote read is the availability switch (D165), which carries no site data.
+        $this->assertSame(
+            ['available' => true, 'signUpUrl' => 'https://comments.quelora.org/en/sign-up', 'checked' => true],
+            $status['availability']
+        );
+        $this->assertCount(1, CloudSwitchHttp::$requests);
+    }
+
+    public function test_while_the_cloud_is_closed_an_unconnected_site_is_told_so_and_cannot_connect(): void
+    {
+        CloudSwitchHttp::$body = CloudSwitchHttp::CLOSED;
+        $this->logIn('administrator');
+
+        $status = $this->body($this->call('GET', '/cloud/status'));
+        $connected = $this->connect(MockCloud::v2String());
+        $cli = $this->call('POST', '/cloud/connect', ['connectionString' => MockCloud::legacyString()]);
+
+        $this->assertSame(
+            ['available' => false, 'signUpUrl' => 'https://comments.quelora.org/en/sign-up', 'checked' => true],
+            $status['availability']
+        );
+        $this->assertSame(409, $connected->get_status());
+        $this->assertSame(CloudClosed::CODE, $this->body($connected)['code']);
+        $this->assertSame(CloudClosed::MESSAGE, $this->body($connected)['error']);
+        $this->assertSame(409, $cli->get_status());
+        // Nothing reached the cloud and nothing was saved; the switch was read once and kept.
+        $this->assertSame([], $this->http->cloud->requests);
+        $this->assertFalse($this->body($this->call('GET', '/cloud/status'))['connected']);
+        $this->assertCount(1, CloudSwitchHttp::$requests);
+        $args = CloudSwitchHttp::$requests[0]['args'];
+        $this->assertSame('GET', $args['method']);
+        $this->assertSame('Quelora-Comments/' . QUELORA_COMMENTS_VERSION, $args['user-agent']);
+        $siteHost = (string) wp_parse_url(home_url(), PHP_URL_HOST);
+        $this->assertStringNotContainsString($siteHost, (string) wp_json_encode($args));
+        $this->assertSame(CloudAvailability::TIMEOUT, (float) $args['timeout']);
+        $this->assertSame(0, $args['redirection']);
+    }
+
+    public function test_an_unreachable_switch_means_closed_and_is_asked_again_within_the_hour(): void
+    {
+        CloudSwitchHttp::$failure = true;
+        $this->logIn('administrator');
+
+        $status = $this->body($this->call('GET', '/cloud/status'));
+
+        $this->assertFalse($status['availability']['available']);
+        $this->assertSame(CloudClosed::CODE, $this->body($this->connect(MockCloud::v2String()))['code']);
+        $expires = (int) get_option('_transient_timeout_' . CloudAvailability::TRANSIENT);
+        $this->assertGreaterThan(time(), $expires);
+        $this->assertLessThanOrEqual(time() + CloudAvailability::FAILURE_TTL, $expires);
+    }
+
+    public function test_a_connected_site_is_never_cut_off_by_the_switch(): void
+    {
+        $this->http->cloud->complete();
+        $this->logIn('administrator');
+        $this->assertSame(200, $this->connect(MockCloud::v2String())->get_status());
+        CloudSwitchHttp::$body = CloudSwitchHttp::CLOSED;
+        CloudSwitchHttp::$requests = [];
+        delete_transient(CloudAvailability::TRANSIENT);
+
+        $status = $this->body($this->call('GET', '/cloud/status'));
+        $again = $this->connect(MockCloud::v2String());
+        $tested = $this->call('POST', '/cloud/test');
+
+        $this->assertSame(['available' => true, 'signUpUrl' => null, 'checked' => false], $status['availability']);
+        $this->assertSame(200, $again->get_status(), 'A connected site connects again, with a new key.');
+        $this->assertTrue($this->body($tested)['success']);
+        $this->assertSame([], CloudSwitchHttp::$requests, 'A connected site never asks.');
     }
 
     public function test_an_older_string_connects_and_is_shown_masked(): void

@@ -60,12 +60,19 @@ final class WordPressRemoteHttp implements RemoteHttp
     public function get(string $url, array $headers, float $timeout): RemoteResponse
     {
         // `wp_safe_remote_get` sets `reject_unsafe_urls`: private hosts and redirects to them are refused.
-        $response = wp_safe_remote_get($url, [
+        $args = [
             'timeout' => $timeout,
             'headers' => $headers,
             'redirection' => 0,
             'limit_response_size' => self::MAX_GET_BODY_BYTES,
-        ]);
+        ];
+        // A caller's User-Agent replaces WordPress's, which names the site's address (`WordPress/x.y; <home URL>`):
+        // the HTTP API sends its `user-agent` argument, not a header of that name, on every transport.
+        if (isset($headers['User-Agent'])) {
+            $args['user-agent'] = $headers['User-Agent'];
+            unset($args['headers']['User-Agent']);
+        }
+        $response = wp_safe_remote_get($url, $args);
 
         return self::answer($response);
     }

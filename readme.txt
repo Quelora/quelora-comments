@@ -4,7 +4,7 @@ Tags: comments, moderation, discussion, notifications, reactions
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -42,18 +42,21 @@ Memcached) is recommended for busy sites.
 
 The plugin works without any outside service. Each service below is contacted only in the case described, from the
 site's server unless the text says the visitor's browser. Keys are the site's own, entered in Quelora → Settings, and
-are sent only to the service they belong to. The provider tests in Quelora → Settings send the text an administrator
+go only to their service. The provider tests in Quelora → Settings send the text an administrator
 types to the chosen toxicity or moderation service. While the site is in cloud mode (see "Quelora Cloud"), Quelora
 Cloud calls the captcha, toxicity, AI moderation, translation and GIF search services instead of the site, with the
 settings and keys saved in Quelora → Settings, and Akismet is not used. Addresses in the code that nothing contacts:
 see the FAQ.
 
+= Quelora Cloud availability =
+Opening Quelora → Cloud on a site that is not connected reads https://comments.quelora.org/cloud.json (whether
+the cloud takes new sites), kept 12 hours; the request carries no site data (see the FAQ).
+
 = Quelora Cloud (optional hosting of the community data) =
-Quelora Cloud is an optional service of the Quelora project that can host a site's comments and community data
-instead of its database. Nothing is sent to it until an administrator pastes the connection string the cloud issued
-in Quelora → Cloud (or WP-CLI) and connects; disconnecting stops every call. The site calls the addresses in that
-connection string, the cloud's dashboard API and public API; Quelora → Status lists them under "External services".
-The requests are signed with the site's key, which never reaches a browser.
+Quelora Cloud, an optional Quelora service, can host a site's community data instead of its database. Nothing is
+sent to it until an administrator pastes the connection string the cloud issued in Quelora → Cloud (or WP-CLI) and
+connects; disconnecting stops every call. The site calls the dashboard and public APIs that string names (listed in
+Quelora → Status), signing requests with the site's key, which never reaches a browser.
 
 * Connected, while the comments stay on the site (local mode): connecting and "Test connection" send the site's client
   identifier and check the key; connecting also saves the site's origin and its WordPress login, logout,
@@ -76,11 +79,10 @@ The requests are signed with the site's key, which never reaches a browser.
   Data. The Quelora screens in wp-admin read and change the cloud's data (lists,
   statistics, moderation, settings and providers' keys) through the site's server, and the site reads each post's
   latest comments at most once an hour for the page's HTML.
-* Back to local mode, the site downloads the cloud's export of its data when an administrator asks for it (or the
-  administrator uploads that package).
+* Back to local mode, the site downloads the cloud's export of its data when an administrator asks (or uploads it).
 
 Terms of service: https://quelora.org/comments/terms. Privacy policy: https://quelora.org/comments/privacy.
-The plugin sends nothing to Quelora Cloud until a site administrator accepts them in Quelora → Cloud.
+Nothing is sent before an administrator accepts them in Quelora → Cloud.
 
 = Gravatar (member pictures) =
 A member's picture is the avatar WordPress gives their account (`get_avatar_url()`), as in WordPress's own comments:
@@ -161,8 +163,8 @@ Service: https://giphy.com. Terms: https://giphy.com/terms. Privacy policy:
 https://giphy.com/privacy.
 
 = Gamification packs (download from an address) =
-Used only when an administrator imports a pack of gamification items from an address in Quelora → Gamification →
-Packs (or with WP-CLI). The site's server downloads that one `https` address, and the redirects it gives, with
+Used only when an administrator imports a gamification pack from an address in Quelora → Gamification → Packs
+(or WP-CLI). The site's server downloads that one `https` address, and the redirects it gives, with
 WordPress's HTTP request (its user agent names the WordPress version and the site's address); nothing else is sent.
 The address is the one the administrator entered, so the terms and privacy policy are those of the site that hosts
 the pack. Uploading a pack file instead contacts nothing.
@@ -170,8 +172,7 @@ the pack. Uploading a pack file instead contacts nothing.
 = Embedded players: YouTube, Vimeo, Spotify, SoundCloud, TikTok =
 Used when the service is on in Quelora → Settings → Embeds and code (YouTube, Vimeo, Spotify and SoundCloud are on by
 default, TikTok off). A link to one of these services in a comment shows as a placeholder with the service's name and
-the link. The site never fetches the link, and the visitor's browser contacts nothing until the visitor clicks the
-placeholder's button. The browser then loads that service's player in a frame: the service receives the visitor's IP
+the link; the site never fetches it, and the browser contacts nothing until the visitor clicks the placeholder. The browser then loads that service's player in a frame: the service receives the visitor's IP
 address, browser data and the site's address, and may set cookies and record the playback under its own terms. In
 cloud mode Quelora Cloud's
 settings decide; it shows no players yet.
@@ -283,11 +284,23 @@ profiles and statistics are cached between requests (a guest's thread page costs
 five) and the rate limits count per address on every public request. Without one, the plugin works the same and
 counts its rate limits in the database (the read limits in APCu when the server has it).
 
+= Why does Quelora → Cloud say Quelora Cloud is not available? =
+
+Quelora Cloud is not open to new sites yet. Whether it takes them is a switch the Quelora team publishes as a small
+static file, so the cloud opens without a plugin update. When an administrator opens Quelora → Cloud on a site that is
+not connected, the site's server reads https://comments.quelora.org/cloud.json with a plain GET that carries no site
+data: no query, no cookie, and the plugin's own User-Agent (`Quelora-Comments/<version>`) instead of WordPress's,
+which would name the site's address. The answer is kept for 12 hours (1 hour after a failure). While the file says
+the cloud is not open, or cannot be read, the tab says so and offers no connection; nothing else changes. The file is
+never read on activation, on the public site, by a scheduled job or by a site that is already connected, which keeps
+working whatever the file says. The Dashboard tab mentions Quelora Cloud only once the Cloud tab learned it is open.
+
 = Does it send data to other services? =
 
 Not by default. A service is contacted only when an administrator turns it on and enters the site's own key, connects
 the site to Quelora Cloud or imports a gamification pack from an address, or when the Akismet plugin is active with a
-key. Visitors' browsers load members' avatars as WordPress shows them (usually from Gravatar) and the images of GIFs
+key. Opening Quelora → Cloud reads whether Quelora Cloud takes new sites, a request that carries no site data (see
+"Quelora Cloud availability"). Visitors' browsers load members' avatars as WordPress shows them (usually from Gravatar) and the images of GIFs
 in comments from Giphy, and, after a visitor clicks a video or audio placeholder, the player of that service. Push
 notifications, once an administrator turns them on, go through the push services of the browsers of the members who
 turn them on. If an administrator allows audio comments with transcription, members' browsers transcribe their
@@ -571,6 +584,10 @@ for confirmation and applies at once), or set the option:
 
 == Changelog ==
 
+= 1.0.2 =
+* Quelora Cloud is offered only while it takes new sites: Quelora → Cloud reads a switch the Quelora team publishes
+  (no site data is sent) and, until the cloud opens, says it is not available yet. A connected site is never cut off.
+
 = 1.0.1 =
 * Fix: on MySQL 8 the post list, a member's statistics and the activity of followed members answered with an error.
 
@@ -580,6 +597,9 @@ for confirmation and applies at once), or set the option:
   comments; personal data export and erasure; 12 languages.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Quelora Cloud is offered only once it takes new sites; nothing changes for sites on their own hosting.
 
 = 1.0.1 =
 Fixes errors on MySQL 8 in the post list, member statistics and followed members' activity.

@@ -75,6 +75,10 @@
     "resume": "继续迁移",
     "learn": "了解更多"
   },
+  "unavailable": {
+    "title": "Quelora Cloud 暂未开放",
+    "text": "Quelora Cloud 目前不接受新站点。插件的所有功能在本站点上照常运行。"
+  },
   "account": {
     "title": "您的 Quelora Cloud 账户",
     "lead": "评论、成员和审核数据由 Quelora Cloud（{{host}}）存储。您仍在此处的 wp-admin 中处理它们。",
@@ -434,6 +438,7 @@
     "package_schema_version": "此数据包由更新版本的 Quelora Cloud 生成：请先更新插件，再导入。",
     "package_direction": "此数据包是网站为 Quelora Cloud 生成的：请导入从 Quelora Cloud 导出的数据包。",
     "quelora_cloud_terms_required": "请先接受 Quelora Cloud 的服务条款和隐私政策：在网站管理员接受之前，不会向 Quelora Cloud 发送任何内容。",
+    "quelora_cloud_closed": "Quelora Cloud 暂不接受新站点。本站点的一切照常运行。",
     "terms_outdated": "自本页面加载以来，服务条款或隐私政策已有变更。请重新加载页面。",
     "invalid_terms": "缺少条款的版本。",
     "quelora_cloud_suspended": "您的 Quelora Cloud 账户已被暂停。请在门户中支付未结余额，或导出数据并返回本地模式。",
