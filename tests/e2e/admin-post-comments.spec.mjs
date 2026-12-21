@@ -40,6 +40,11 @@ test.describe( 'admin post comments', () => {
 		visitor = await newMember( browser, `quelora-e2e-pc-${ stamp }` );
 
 		for ( const name of [ 'first', 'second' ] ) {
+			// The screen lists newest first by id, whose first part is the second it was made in and the rest random:
+			// the second comment is made in a later second.
+			if ( comments.first ) {
+				await new Promise( ( done ) => setTimeout( done, 1100 ) );
+			}
 			comments[ name ] = (
 				await comment(
 					visitor,
@@ -62,11 +67,6 @@ test.describe( 'admin post comments', () => {
 		);
 		sql(
 			`UPDATE wp_quelora_comments SET text = '${ TEXT_HTML }' WHERE _id = '${ comments.second }'`
-		);
-		// Newest first breaks a tie on the time by the id, whose tail is random: the two comments can share the
-		// time, so the first one is made a minute older.
-		sql(
-			`UPDATE wp_quelora_comments SET created_at = created_at - INTERVAL 1 MINUTE WHERE _id = '${ comments.first }'`
 		);
 	} );
 
