@@ -1,7 +1,8 @@
 # Quelora Comments
 
-Self-hosted Quelora comments for WordPress: threaded comments with likes, mentions, moderation, reports,
-notifications, following, optional gamification and more, running on the site's own hosting and database.
+Self-hosted community comments for WordPress: members follow one another and get an activity feed, with threaded
+comments, mentions, moderation, reports, notifications, optional gamification and more, running on the site's own
+hosting and database.
 Licensed under [MIT](LICENSE).
 
 - WordPress.org listing text, features and the external services the plugin can contact: [`readme.txt`](readme.txt)

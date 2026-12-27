@@ -8,35 +8,35 @@ Stable tag: 1.0.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
-Self-hosted Quelora comments: threads, likes, mentions, moderation, reports and notifications, in the site's own database.
+Self-hosted community comments: threads, mentions, member follows with an activity feed, moderation and optional gamification.
 
 == Description ==
 
-Quelora Comments replaces the theme's comment area with the Quelora comment widget and keeps every comment, reaction,
-report and notification in the WordPress database. It needs no Quelora server. Nothing goes to another service unless
-an administrator turns one on (each is described under "External services"); visitors' browsers load members'
-avatars, GIF images and, after a click on a placeholder, a video or audio player.
+Quelora Comments makes a community of a site's commenters: members follow one another, see the activity of those they
+follow and, optionally, earn XP, levels and quest rewards. It replaces the theme's comment area and keeps every
+comment, reaction, follow and notification in the WordPress database, with no Quelora server. Nothing goes to another
+service unless an administrator turns one on (see "External services"); visitors' browsers load members' avatars, GIF
+images and, after a click on a placeholder, a video or audio player.
 
+* Following between members, with optional approval and an activity feed.
+* Optional gamification: XP, coins, levels, streaks, quests and a shop.
+* Member profiles; optional audio comments and social accounts, off by default.
 * Threaded comments with likes, mentions, quotes, emoji, edits and deletion, in a panel or in the page.
 * Video and audio links as click-to-load placeholders; highlighted code blocks.
 * Moderation, reports and blocks in wp-admin and, for moderators, in the thread.
-* Following between members, with optional approval and an activity feed.
-* Optional audio comments and social accounts in members' profiles, off by default.
-* In-app, email and optional browser push notifications (Web Push).
+* In-app, email and optional Web Push notifications.
 * Per-post settings in the block and classic editors.
 * The latest comments in the page's HTML, for search engines and readers without JavaScript.
 * Three blocks: Recent comments, Most commented posts and Top commenters.
 * A one-time import of the site's WordPress comments (WP-CLI too).
-* Optional gamification: XP, coins, levels, streaks, quests and a shop.
-* Personal data export and erasure, and a suggested privacy policy text.
+* Personal data export and erasure; a suggested privacy policy text.
 * Twelve interface languages, including right-to-left ones.
-* A usage screen and Site Health checks for the hosting.
-* Optional and never needed: Quelora Cloud, which can host the community data, with the way back.
+* A usage screen and Site Health checks.
+* Optional: Quelora Cloud can host the community data, with the way back.
 
 Commenters sign in with their WordPress account; anyone else can read.
 
-Requirements: PHP 8.0+, WordPress 6.6+, MySQL 5.7+ or MariaDB 10.3+. A persistent object cache (Redis or
-Memcached) is recommended for busy sites.
+Requirements: PHP 8.0+, WordPress 6.6+, MySQL 5.7+ or MariaDB 10.3+.
 
 == External services ==
 

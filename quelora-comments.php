@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       Quelora Comments
  * Plugin URI:        https://github.com/Quelora/quelora-comments
- * Description:       Self-hosted Quelora comments: threads, likes, mentions, moderation, reports and notifications.
+ * Description:       Self-hosted community comments: member follows, activity feed, moderation, optional gamification.
  * Version:           1.0.2
  * Requires at least: 6.6
  * Requires PHP:      8.0
