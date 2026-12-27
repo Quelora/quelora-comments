@@ -8,9 +8,14 @@ use Quelora\Comments\Admin\AdminMenu;
 use Quelora\Comments\Admin\App\AdminPage;
 use Quelora\Comments\Admin\StatusPage;
 use Quelora\Comments\Domain\Posts\PostBackfillJob;
+use Quelora\Comments\Infrastructure\Crypto\SecretCipher;
+use Quelora\Comments\Infrastructure\Crypto\WordPressKeySource;
 use Quelora\Comments\Infrastructure\Database\TableRegistry;
 use Quelora\Comments\Infrastructure\Jobs\JobScheduler;
 use Quelora\Comments\Infrastructure\Settings\OptionNames;
+use Quelora\Comments\Infrastructure\Settings\Site\SiteSettingsStore;
+use Quelora\Comments\Infrastructure\Settings\WordPressOptionStore;
+use Quelora\Comments\Tests\Integration\Integrations\AiClient\FakeAiProvider;
 use WP_UnitTestCase;
 use WPDieException;
 
@@ -116,6 +121,44 @@ final class StatusPageTest extends WP_UnitTestCase
         $this->assertStringContainsString('Mode</th><td>Quelora Cloud: comments, members and moderation', $cloud);
         $this->assertStringContainsString('Notification e-mails</th><td>Sent by Quelora Cloud. E-mails this', $cloud);
         $this->assertStringContainsString('Cloud sync jobs</th><td>0 waiting, 0 retrying, 0 failed<', $cloud);
+    }
+
+    public function test_ai_moderation_that_is_on_says_whether_anything_can_answer(): void
+    {
+        wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+        $settings = new SiteSettingsStore(new WordPressOptionStore(), new SecretCipher(new WordPressKeySource()));
+        FakeAiProvider::install();
+
+        try {
+            $off = $this->render($this->page());
+            $settings->save(['moderation' => ['enabled' => true]]);
+            $missing = $this->render($this->page());
+            FakeAiProvider::answers();
+            $ready = $this->render($this->page());
+            add_filter('wp_supports_ai', '__return_false');
+            $disabled = $this->render($this->page());
+            remove_filter('wp_supports_ai', '__return_false');
+            update_option(OptionNames::MODE, 'cloud');
+            $cloud = $this->render($this->page());
+        } finally {
+            update_option(OptionNames::MODE, 'local');
+            FakeAiProvider::reset();
+        }
+
+        $this->assertStringNotContainsString('<h2>AI moderation</h2>', $off, 'Nothing to say while it is off.');
+        $this->assertStringContainsString('<h2>AI moderation</h2>', $missing);
+        $this->assertStringContainsString(
+            'State</th><td>On, but nothing can answer<p class="description">No AI provider with text generation is set'
+            . ' up in Settings → Connectors. New comments are published without the AI check.</p>',
+            $missing
+        );
+        $this->assertStringContainsString('State</th><td>On: the WordPress AI Client answers<', $ready);
+        $this->assertStringContainsString(
+            'On, but nothing can answer<p class="description">AI is turned off on this site. New comments',
+            $disabled
+        );
+        $this->assertStringNotContainsString('<h2>AI moderation</h2>', $cloud, 'Quelora Cloud moderates.');
+        $this->assertSame([], FakeAiProvider::$requests, 'The screen sends nothing to a model.');
     }
 
     public function test_a_request_through_a_proxy_warns_until_the_filter_names_the_address(): void

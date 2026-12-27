@@ -611,7 +611,8 @@ final class Plugin
                         return null;
                     }
 
-                    return LlmProviders::analysis(new WordPressAiClient(), null)->state($settings->module('moderation'));
+                    return LlmProviders::analysis(new WordPressAiClient(), null)
+                        ->state($settings->module('moderation'));
                 }
             ),
             new StatusView($clock)
