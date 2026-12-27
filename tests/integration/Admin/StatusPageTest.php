@@ -125,6 +125,9 @@ final class StatusPageTest extends WP_UnitTestCase
 
     public function test_ai_moderation_that_is_on_says_whether_anything_can_answer(): void
     {
+        if (!FakeAiProvider::available()) {
+            $this->markTestSkipped(FakeAiProvider::ABSENT);
+        }
         wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
         $settings = new SiteSettingsStore(new WordPressOptionStore(), new SecretCipher(new WordPressKeySource()));
         FakeAiProvider::install();

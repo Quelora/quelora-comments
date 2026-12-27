@@ -288,6 +288,9 @@ final class SettingsWiringTest extends CommentsTestCase
 
     public function test_moderation_reaches_the_pipeline(): void
     {
+        if (!FakeAiProvider::available()) {
+            $this->markTestSkipped(FakeAiProvider::ABSENT);
+        }
         // The model of a provider that lives in the tests, asked through WordPress's AI Client.
         FakeAiProvider::answers('{"verdict":"Comment Rejected","reason":"The comment insults another reader."}');
         $this->saveSettings(static function (array $client): array {

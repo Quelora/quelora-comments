@@ -14,6 +14,7 @@ use Quelora\Comments\Infrastructure\Database\Repository\Profiles\ProfileRecord;
 use Quelora\Comments\Infrastructure\Settings\Site\SiteSettingsStore;
 use Quelora\Comments\Infrastructure\Settings\WordPressOptionStore;
 use Quelora\Comments\Tests\Integration\Api\Admin\Moderation\ModerationTestCase;
+use Quelora\Comments\Tests\Integration\Integrations\AiClient\FakeAiProvider;
 use Quelora\Comments\Tests\Unit\Doubles\RecordingExtension;
 use WP_REST_Response;
 use WP_User;
@@ -243,6 +244,14 @@ final class ThreadModerationTest extends ModerationTestCase
     public function test_with_ai_moderation_on_only_the_administrators_setting_keeps_it(): void
     {
         $this->saveModeration(false);
+        if (!FakeAiProvider::available()) {
+            // A WordPress without the AI Client (before 7.0): the AI moderates nothing and takes nothing from the
+            // thread, whatever the setting.
+            $this->assertSame(200, $this->act('COMMENT_ID_2', 'hide')->get_status());
+            $this->assertTrue($this->thread($this->moderator['token'])['moderator']);
+
+            return;
+        }
 
         $this->assertForbidden($this->act('COMMENT_ID_2', 'hide'), 'the switch off');
         $this->assertForbidden($this->author('COMMENT_ID_2', 'ban'), 'the switch off');
@@ -481,15 +490,13 @@ final class ThreadModerationTest extends ModerationTestCase
     }
 
     /**
-     * Turns AI moderation on (enabled, with a key) and sets "Moderators can also moderate from the comment thread".
+     * Turns AI moderation on and sets "Moderators can also moderate from the comment thread".
      */
     private function saveModeration(bool $keep): void
     {
         (new SiteSettingsStore(new WordPressOptionStore(), new SecretCipher(new WordPressKeySource())))->save([
             'moderation' => [
                 'enabled' => true,
-                'provider' => 'OpenAI',
-                'apiKey' => 'sk-thread-moderation-test',
                 'threadModeration' => $keep,
             ],
         ]);

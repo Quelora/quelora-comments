@@ -386,6 +386,11 @@ says so and carries `unavailable` with the state. The integration tests run agai
 WordPress under test with a provider that lives in the tests
 (`tests/integration/Integrations/AiClient/FakeAiProvider.php`); the end-to-end site sets the same provider up, and
 the integration bootstrap fails any request a test did not answer, so no test can reach the network.
+On a WordPress without the AI Client (the oldest supported, 6.6, is one of CI's) the tests that ask a model skip
+themselves (`FakeAiProvider::available()`), and `AiModerationWithoutAiClientTest` and
+`LlmModerationWithoutAiClientTest` run in their place: the state is `needs_wordpress`, nothing is asked and comments
+pass unchecked. The provider's class for the AI Client's registry is `RegisteredFakeAiProvider`, apart from
+`FakeAiProvider` so that such a WordPress never loads a class of the AI Client's SDK.
 
 ## Disallowed comment keys
 

@@ -240,6 +240,9 @@ final class AkismetTest extends CommentsTestCase
 
     public function test_banned_words_refuse_before_akismet_and_spam_before_the_language_model(): void
     {
+        if (!FakeAiProvider::available()) {
+            $this->markTestSkipped(FakeAiProvider::ABSENT);
+        }
         (new SitePostConfigStore(new WordPressOptionStore()))->save(['moderation' => ['banned_words' => ['oferta']]]);
         $this->newRequest();
         $this->assertSame(self::BLOCKED, $this->body($this->create('Una oferta increíble')));

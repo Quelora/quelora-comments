@@ -26,6 +26,9 @@ final class AiModerationRouteTest extends AdminRoutesTestCase
     {
         parent::set_up();
         FakeAiProvider::install();
+        if (!FakeAiProvider::available()) {
+            $this->markTestSkipped(FakeAiProvider::ABSENT);
+        }
     }
 
     public function tear_down(): void

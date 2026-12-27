@@ -41,6 +41,9 @@ final class ProviderTestsModerationTest extends AdminRoutesTestCase
         ]);
         $this->logIn('administrator');
         FakeAiProvider::answers();
+        if (!FakeAiProvider::available()) {
+            $this->markTestSkipped(FakeAiProvider::ABSENT);
+        }
     }
 
     public function tear_down(): void

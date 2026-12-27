@@ -55,6 +55,9 @@ final class LlmModerationTest extends CommentsTestCase
         // The post asks for moderation, with no toxicity filter and no rules of its own.
         $this->configurePost('{"moderation":{"enable_content_moderation":true,"moderation_prompt":""}}');
         FakeAiProvider::answers();
+        if (!FakeAiProvider::available()) {
+            $this->markTestSkipped(FakeAiProvider::ABSENT);
+        }
     }
 
     public function tear_down(): void
@@ -162,6 +165,12 @@ final class LlmModerationTest extends CommentsTestCase
      */
     public static function noVerdicts(): iterable
     {
+        if (!FakeAiProvider::available()) {
+            // The exceptions are the AI Client's own: without it the tests are skipped (set_up) and build none.
+            yield 'no AI Client in this WordPress' => [null];
+
+            return;
+        }
         yield 'timeout' => [new NetworkException('cURL error 28: Operation timed out. sk-connector-secret')];
         yield 'HTTP error' => [new ClientException('Unauthorized (401): sk-connector-secret', 401)];
         yield 'answer that is not a verdict' => ['The comment looks fine to me.'];

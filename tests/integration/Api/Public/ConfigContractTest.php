@@ -12,6 +12,7 @@ use Quelora\Comments\Infrastructure\Settings\WordPressOptionStore;
 use Quelora\Comments\Tests\Contract\Harness\ContractAssert;
 use Quelora\Comments\Tests\Contract\Harness\Fixture;
 use Quelora\Comments\Tests\Contract\Harness\RestDispatcher;
+use Quelora\Comments\Tests\Integration\Integrations\AiClient\FakeAiProvider;
 use stdClass;
 
 /**
@@ -219,6 +220,13 @@ final class ConfigContractTest extends PublicRoutesTestCase
         // setting, off by default.
         $moderation = ['enabled' => true];
         $this->settings()->save(['moderation' => $moderation]);
+        if (!FakeAiProvider::available()) {
+            // A WordPress without the AI Client (before 7.0): the AI moderates nothing, so the switch stays on
+            // whatever the setting.
+            $this->assertSame(['frontend' => true], $this->config()['moderation']);
+
+            return;
+        }
         $off = $this->config();
         $this->assertArrayNotHasKey('moderation', $off, 'Absent = off (specs/frontend-moderation.md §3.3).');
         $this->assertNotSame($before, $off['configVersion'], 'A cached config is dropped (W5).');

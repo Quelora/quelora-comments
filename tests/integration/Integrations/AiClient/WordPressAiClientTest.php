@@ -33,6 +33,9 @@ final class WordPressAiClientTest extends WP_UnitTestCase
     {
         parent::set_up();
         FakeAiProvider::install();
+        if (!FakeAiProvider::available()) {
+            $this->markTestSkipped(FakeAiProvider::ABSENT);
+        }
     }
 
     public function tear_down(): void
@@ -179,45 +182,60 @@ final class WordPressAiClientTest extends WP_UnitTestCase
     }
 
     /**
-     * @return iterable<string, array{Throwable, string}>
+     * What a provider throws, and how it is told: one of the texts, where the WordPress under test decides which.
+     *
+     * @return iterable<string, array{Throwable, list<string>}>
      */
     public static function failures(): iterable
     {
+        if (!FakeAiProvider::available()) {
+            // The exceptions are the AI Client's own: without it the test is skipped (set_up) and builds none.
+            yield 'no AI Client in this WordPress' => [new RuntimeException('Unused'), []];
+
+            return;
+        }
         $secret = 'sk-secret-of-the-connector A private comment';
         yield 'the provider refuses the credentials' => [
             new ClientException('Unauthorized (401): ' . $secret, 401),
-            'WordPress AI Client: the provider refused the request (HTTP 401).',
+            ['WordPress AI Client: the provider refused the request (HTTP 401).'],
         ];
         yield 'the provider limits the rate' => [
             new ClientException('Too many requests: ' . $secret, 429),
-            'WordPress AI Client: the provider refused the request (HTTP 429).',
+            ['WordPress AI Client: the provider refused the request (HTTP 429).'],
         ];
         yield 'the provider fails' => [
             new ServerException('Bad gateway: ' . $secret, 502),
-            'WordPress AI Client: the provider failed (HTTP 502).',
+            ['WordPress AI Client: the provider failed (HTTP 502).'],
         ];
         yield 'the provider does not answer in time' => [
             new NetworkException('cURL error 28: Operation timed out: ' . $secret),
-            'WordPress AI Client: the provider did not answer (network error or timeout).',
+            ['WordPress AI Client: the provider did not answer (network error or timeout).'],
         ];
         yield 'the answer is longer than the token limit' => [
             new TokenLimitReachedException('Token limit reached: ' . $secret, 321),
-            'WordPress AI Client: the token limit was reached.',
+            ['WordPress AI Client: the token limit was reached.'],
         ];
         yield 'any other exception of the provider' => [
             new RuntimeException('Unexpected: ' . $secret),
-            'WordPress AI Client: the request failed (prompt_builder_error).',
+            ['WordPress AI Client: the request failed (prompt_builder_error).'],
         ];
-        yield 'an error the AI Client does not catch' => [
+        // WordPress 7.0 and 7.1 let a PHP Error of the provider through, and the plugin tells its class; from 7.2
+        // the AI Client catches it as it does an exception.
+        yield 'a PHP error of the provider' => [
             new Error('Call to undefined method: ' . $secret),
-            'WordPress AI Client: the request failed (Error).',
+            [
+                'WordPress AI Client: the request failed (Error).',
+                'WordPress AI Client: the request failed (prompt_builder_error).',
+            ],
         ];
     }
 
     /**
      * @dataProvider failures
+     *
+     * @param list<string> $told
      */
-    public function test_a_failing_provider_is_a_failure_told_without_its_message(Throwable $thrown, string $told): void
+    public function test_a_failing_provider_is_a_failure_told_without_its_message(Throwable $thrown, array $told): void
     {
         FakeAiProvider::answers($thrown);
 
@@ -225,7 +243,7 @@ final class WordPressAiClientTest extends WP_UnitTestCase
             (new WordPressAiClient())->generate(self::request());
             $this->fail('No failure.');
         } catch (ModerationFailure $failure) {
-            $this->assertSame($told, $failure->getMessage());
+            $this->assertContains($failure->getMessage(), $told);
         }
         $this->assertCount(1, FakeAiProvider::$requests, 'The provider was asked: it is a failure, not an absence.');
     }
