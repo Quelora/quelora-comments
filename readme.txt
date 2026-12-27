@@ -4,7 +4,7 @@ Tags: comments, moderation, discussion, notifications, reactions
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -292,15 +292,16 @@ whatever the file says. The Dashboard tab mentions Quelora Cloud only once the k
 
 = Does it send data to other services? =
 
-Not by default. A service is contacted only when an administrator turns it on and enters the site's own key, connects
-the site to Quelora Cloud or imports a gamification pack from an address, or when the Akismet plugin is active with a
-key. Whether Quelora Cloud takes new sites is read only when an administrator presses "Check availability" in Quelora
-→ Cloud or connects, a request that carries no site data (see "Quelora Cloud availability"). Visitors' browsers load
-members' avatars as WordPress shows them (usually from Gravatar) and the images of GIFs in comments from Giphy, and,
-after a visitor clicks a video or audio placeholder, the player of that service. Push notifications, once an
-administrator turns them on, go through the push services of the browsers of the members who turn them on. If an
-administrator allows audio comments with transcription, members' browsers transcribe their recordings with the browser
-vendor's speech service. Each service, what it receives and when, is listed under "External services".
+Not by default. A service is contacted only when an administrator turns it on and enters the site's own key (for AI
+moderation, sets up a provider in WordPress's Settings → Connectors), connects the site to Quelora Cloud or imports a
+gamification pack from an address, or when the Akismet plugin is active with a key. Whether Quelora Cloud takes new
+sites is read only when an administrator presses "Check availability" in Quelora → Cloud or connects, a request that
+carries no site data (see "Quelora Cloud availability"). Visitors' browsers load members' avatars as WordPress shows
+them (usually from Gravatar) and the images of GIFs in comments from Giphy, and, after a visitor clicks a video or
+audio placeholder, the player of that service. Push notifications, once an administrator turns them on, go through the
+push services of the browsers of the members who turn them on. If an administrator allows audio comments with
+transcription, members' browsers transcribe their recordings with the browser vendor's speech service. Each service,
+what it receives and when, is listed under "External services".
 
 = Which addresses in the code are never contacted? =
 
@@ -561,7 +562,7 @@ turns these lines on or off whatever `WP_DEBUG` says. A failed database update a
 
 Deleting the plugin keeps its tables and options, so installing it again restores the comments. Its keys always go:
 the Quelora Cloud connection's site key and widget secret, the secret that signs members' sign-in tokens, and the
-service keys of the settings (moderation, translation, language detection, toxicity, Turnstile, Giphy), and the push
+service keys of the settings (translation, language detection, toxicity, Turnstile, Giphy), and the push
 notification keys with the browsers' subscriptions made with them. After installing it again, connect to Quelora Cloud
 again with the connection string, enter the keys again and turn push notifications on again. To remove
 everything on deletion, turn on "Delete all data when the plugin is deleted" in Quelora → Settings → General (it asks
@@ -587,6 +588,15 @@ for confirmation and applies at once), or set the option:
 
 == Changelog ==
 
+= 1.0.3 =
+* Quelora → Cloud contacts Quelora only when an administrator asks: whether Quelora Cloud takes new sites is read with
+  the "Check availability" button, or when the site is connected after accepting the service's terms. The request
+  carries no site data and no plugin version.
+* AI moderation asks the WordPress AI Client (WordPress 7.0 or later), with the provider set up in Settings →
+  Connectors. The plugin's own connections to OpenAI, Gemini, Grok and DeepSeek are removed, and the AI key an earlier
+  version stored is deleted: enter it again in Settings → Connectors.
+* The description leads with the community features: follows, the activity feed and gamification.
+
 = 1.0.2 =
 * Quelora Cloud is offered only while it takes new sites: Quelora → Cloud reads a switch the Quelora team publishes
   (no site data is sent) and, until the cloud opens, says it is not available yet. A connected site is never cut off.
@@ -600,6 +610,10 @@ for confirmation and applies at once), or set the option:
   comments; personal data export and erasure; 12 languages.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+AI moderation now uses the provider set up in Settings → Connectors (WordPress 7.0 or later). A site that moderated
+with its own AI key must set a provider up there: the stored key is deleted.
 
 = 1.0.2 =
 Quelora Cloud is offered only once it takes new sites; nothing changes for sites on their own hosting.

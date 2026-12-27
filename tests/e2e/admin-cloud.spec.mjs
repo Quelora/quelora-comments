@@ -536,9 +536,10 @@ test(
 			await expect(
 				dialog.getByTestId( 'qlc-whats-new-release' ).first()
 			).toContainText(
-				'Quelora Cloud is offered only while it takes new sites'
+				'contacts Quelora only when an administrator asks'
 			);
-			await expect( dialog ).toContainText( 'First release' );
+			// The three newest releases are listed: the oldest of them is 1.0.1.
+			await expect( dialog ).toContainText( 'on MySQL 8' );
 			await page.getByTestId( 'qlc-whats-new-close' ).click();
 			await expect(
 				page.getByTestId( 'qlc-notice-whats-new' )

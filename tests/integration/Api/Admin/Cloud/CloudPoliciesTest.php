@@ -28,7 +28,7 @@ final class CloudPoliciesTest extends CloudModeTestCase
      * import of native comments (GET and POST, local; task 4.8) and whether WordPress's AI Client can answer the AI
      * moderation (GET, local; WordPress.org review of 2026-12-27).
      */
-    private const ROUTE_COUNT = 83;
+    private const ROUTE_COUNT = 84;
 
     public function test_every_admin_route_has_a_cloud_policy(): void
     {
