@@ -36,7 +36,8 @@ final class SettingsOptionsTest extends WP_UnitTestCase
     {
         $options = new WordPressOptionStore();
         $this->siteStore($options)->save([
-            'moderation' => ['enabled' => true, 'apiKey' => self::SECRET],
+            'moderation' => ['enabled' => true, 'apiKey' => 'sk-a-key-of-an-earlier-version'],
+            'translation' => ['enabled' => true, 'apiKey' => self::SECRET],
             'giphy' => ['searchUrl' => 'https://example.org/search'],
         ]);
         $options->forget(OptionNames::SETTINGS);
@@ -49,8 +50,14 @@ final class SettingsOptionsTest extends WP_UnitTestCase
 
         // A fresh store, as on the next request.
         $settings = $this->siteStore(new WordPressOptionStore())->load();
-        $this->assertSame(self::SECRET, $settings->moderation()->apiKey()->reveal());
-        $this->assertSame('********', $settings->forBrowser()['moderation']['apiKey']);
+        $this->assertSame(self::SECRET, $settings->secret('translation', 'apiKey')->reveal());
+        $this->assertSame('********', $settings->forBrowser()['translation']['apiKey']);
+        // The AI moderation holds no key (WordPress's AI Client asks the model): one that is sent is not stored.
+        $stored = json_decode($raw['option_value'], true)['moderation'];
+        $this->assertArrayNotHasKey('apiKey', $stored);
+        $this->assertArrayNotHasKey('apiKeyCipher', $stored);
+        $this->assertSame('', $settings->forBrowser()['moderation']['apiKey']);
+        $this->assertTrue($settings->moderation()->active(true));
         $this->assertSame('https://example.org/search', $settings->giphy()->searchUrl());
     }
 

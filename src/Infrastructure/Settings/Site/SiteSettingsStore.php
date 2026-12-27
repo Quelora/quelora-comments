@@ -38,7 +38,7 @@ final class SiteSettingsStore
      */
     public function load(): SiteSettings
     {
-        return new SiteSettings($this->option->read(), $this->cipher);
+        return new SiteSettings($this->stored(), $this->cipher);
     }
 
     /**
@@ -67,7 +67,7 @@ final class SiteSettingsStore
                 $next[$name] = array_diff_key($module, array_flip(SiteDefaults::DISCARDED_KEYS[$name] ?? []));
             }
         }
-        $stored = $this->option->read();
+        $stored = $this->stored();
         SecretEndpoints::check($next, $stored);
         $next = $this->encryptSecrets($next, $stored);
 
@@ -88,11 +88,29 @@ final class SiteSettingsStore
     public function saveThread(array $module): SiteSettings
     {
         (new ThreadRules())->check($module);
-        $stored = $this->option->read();
+        $stored = $this->stored();
         $stored['thread'] = $module;
         $this->option->write($stored);
 
         return new SiteSettings($stored, $this->cipher);
+    }
+
+    /**
+     * The stored tree without the keys the plugin no longer keeps (SiteDefaults::DISCARDED_KEYS), so that a site
+     * whose upgrade has not run yet neither uses nor shows nor exports them.
+     *
+     * @return array<mixed>
+     */
+    private function stored(): array
+    {
+        $stored = $this->option->read();
+        foreach (SiteDefaults::DISCARDED_KEYS as $module => $keys) {
+            if (is_array($stored[$module] ?? null)) {
+                $stored[$module] = array_diff_key($stored[$module], array_flip($keys));
+            }
+        }
+
+        return $stored;
     }
 
     /**

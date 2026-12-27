@@ -63,10 +63,15 @@ final class SiteDefaults
     ];
 
     /**
-     * Keys of stored modules that are dropped on save: reCAPTCHA Enterprise is out of scope (D29).
+     * Keys of stored modules that are dropped on save and ignored when read: reCAPTCHA Enterprise is out of scope
+     * (D29), and the plugin holds no AI key: the moderation asks WordPress's AI Client, whose provider and
+     * credentials are set up in Settings → Connectors (WordPress.org review of 2026-12-27). A key that comes with a
+     * configuration (the settings API, an import from Quelora Cloud) is never stored; DropModerationApiKey removes
+     * the one an earlier version stored.
      */
     public const DISCARDED_KEYS = [
         'captcha' => ['credentialsJson', 'projectID'],
+        'moderation' => ['apiKey', 'apiKeyCipher'],
     ];
 
     /**
@@ -90,6 +95,8 @@ final class SiteDefaults
         ],
         'moderation' => [
             'enabled' => false,
+            // `provider` and `apiKey` are kept for Quelora Cloud's client document, which has them: here the
+            // provider chooses nothing and the key is always empty (DISCARDED_KEYS).
             'provider' => 'OpenAI',
             'apiKey' => '',
             'configJson' => '',

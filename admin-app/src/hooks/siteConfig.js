@@ -11,7 +11,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import { DEFAULT_CONFIGS as MODERATION_DEFAULTS } from '../components/Settings/moderationDefaults';
+import { DEFAULT_OPTIONS as MODERATION_OPTIONS } from '../components/Settings/moderationDefaults';
 
 /** Longest description the API accepts. */
 export const DESCRIPTION_MAX_LENGTH = 50;
@@ -28,6 +28,8 @@ export const DEFAULT_CONFIG = Object.freeze( {
 	config: {
 		moderation: {
 			enabled: false,
+			// Kept for Quelora Cloud's settings, which the form edits in cloud mode: no field changes them. In local
+			// mode the provider chooses nothing and a key is never stored (WordPress's AI Client asks the model).
 			provider: 'OpenAI',
 			apiKey: '',
 			configJson: '',
@@ -292,9 +294,8 @@ export function canonicalJson( value ) {
 }
 
 /**
- * A form state with the model settings the Moderation section fills in when it opens: a provider without
- * `configJson` gets the provider's defaults (components/Settings/CommentsConfig.jsx), which is not a change of the
- * user's.
+ * A form state with the model parameters the Moderation section fills in when it opens: a module without
+ * `configJson` gets the defaults (components/Settings/CommentsConfig.jsx), which is not a change of the user's.
  *
  * @param {Object} form The form state.
  * @return {Object} The form state as the Moderation section leaves it.
@@ -302,10 +303,7 @@ export function canonicalJson( value ) {
 function withModerationDefaults( form ) {
 	const moderation = form?.config?.moderation;
 	const json = moderation?.configJson;
-	if (
-		! moderation?.provider ||
-		( json && Object.keys( json ).length > 0 )
-	) {
+	if ( ! moderation || ( json && Object.keys( json ).length > 0 ) ) {
 		return form;
 	}
 	return {
@@ -314,9 +312,7 @@ function withModerationDefaults( form ) {
 			...form.config,
 			moderation: {
 				...moderation,
-				configJson:
-					MODERATION_DEFAULTS[ moderation.provider ]?.configJson ||
-					{},
+				configJson: { ...MODERATION_OPTIONS },
 			},
 		},
 	};
@@ -362,21 +358,8 @@ export function validateConfig( form, t ) {
 		} );
 	}
 
-	const modConfig = form.config?.moderation || {};
-	if ( isServiceEnabled( modConfig.enabled ) ) {
-		if (
-			! modConfig.apiKey?.trim() &&
-			modConfig.provider !== 'Confluence'
-		) {
-			return t( 'client.moderation_api_key_required' );
-		}
-		if (
-			! modConfig.prompt?.trim() &&
-			modConfig.provider !== 'Confluence'
-		) {
-			return t( 'client.moderation_prompt_required' );
-		}
-	}
+	// AI moderation has nothing to require: the model is reached through WordPress's AI Client (Settings →
+	// Connectors), so no key is asked for, and an empty prompt is the default prompt the field shows.
 
 	const toxConfig = form.config?.toxicity || {};
 	if ( isServiceEnabled( toxConfig.enabled ) ) {

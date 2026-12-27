@@ -19,8 +19,9 @@ use WP_REST_Response;
 use WP_UnitTestCase;
 
 /**
- * The provider tests (S4, S5) send the stored secret where the form sends the mask (decision D46), the form's own
- * value otherwise, and answer the provider's verdict.
+ * The provider tests (S4, S5) answer the provider's verdict. The toxicity test sends the stored secret where the
+ * form sends the mask (decision D46), the form's own value otherwise; the moderation test has no secret to send: the
+ * model is asked through WordPress's AI Client, which holds the provider's credentials.
  */
 final class ProviderTestsSecretsTest extends WP_UnitTestCase
 {
@@ -35,19 +36,19 @@ final class ProviderTestsSecretsTest extends WP_UnitTestCase
         parent::set_up();
         $store = new SiteSettingsStore(new WordPressOptionStore(), new SecretCipher(new WordPressKeySource()));
         $store->save([
-            'moderation' => ['enabled' => false, 'provider' => 'OpenAI', 'apiKey' => 'stored-llm-key'],
+            'moderation' => ['enabled' => false, 'prompt' => 'Saved: {text}'],
             'toxicity' => ['providerDetails' => ['Perspective' => ['apiKey' => 'stored-perspective-key']]],
         ]);
         $this->llm = new RecordingLlmProvider('Comment Rejected');
         $this->toxicity = new RecordingToxicityProvider(['toxicity' => 0.9, 'insult' => 0.1]);
         $this->controller = new ProviderTestsController(
             $store,
-            new ModerationAnalysis(['openai' => $this->llm]),
+            new ModerationAnalysis($this->llm),
             new ToxicityAnalysis(['perspective' => $this->toxicity])
         );
     }
 
-    public function test_the_moderation_test_uses_the_stored_key_for_the_mask(): void
+    public function test_the_moderation_test_sends_the_forms_settings_and_no_key(): void
     {
         $config = ['enabled' => true, 'provider' => 'OpenAI', 'apiKey' => Secret::MASK, 'prompt' => 'Is "{text}" ok?'];
 
@@ -59,8 +60,8 @@ final class ProviderTestsSecretsTest extends WP_UnitTestCase
             $masked->get_data()
         );
         $this->assertSame(200, $typed->get_status());
-        $this->assertSame(['stored-llm-key', 'typed-key'], array_column($this->llm->calls, 0));
-        $this->assertSame('Is "Hi" ok?', $this->llm->calls[0][2]);
+        $this->assertSame([[[], 'Is "Hi" ok?'], [[], 'Is "Hi" ok?']], $this->llm->calls);
+        $this->assertStringNotContainsString('typed-key', (string) wp_json_encode($this->llm->calls));
     }
 
     public function test_the_toxicity_test_uses_the_stored_key_for_the_mask(): void

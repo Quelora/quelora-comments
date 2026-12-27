@@ -20,7 +20,7 @@ import {
 	validateGeneralConfig,
 	validInlineMaxHeight,
 } from '../../../admin-app/src/hooks/siteConfig.js';
-import { DEFAULT_CONFIGS as MODERATION_DEFAULTS } from '../../../admin-app/src/components/Settings/moderationDefaults.js';
+import { DEFAULT_OPTIONS as MODERATION_OPTIONS } from '../../../admin-app/src/components/Settings/moderationDefaults.js';
 import { siteLanguage } from '../../../admin-app/src/platform/site.js';
 
 /**
@@ -146,6 +146,8 @@ test( 'validateConfig asks for the widget selector when the widget is on', () =>
 } );
 
 test( 'validateConfig checks only the modules that are on', () => {
+	// AI moderation asks for no key (the model is reached through WordPress's AI Client) and for no prompt (an
+	// empty one is the default prompt).
 	assert.equal(
 		validateConfig(
 			form( {
@@ -156,7 +158,7 @@ test( 'validateConfig checks only the modules that are on', () => {
 			} ),
 			t
 		),
-		'client.moderation_api_key_required'
+		null
 	);
 	assert.equal(
 		validateConfig(
@@ -329,7 +331,7 @@ test( 'sameSettings ignores the model settings the Moderation section fills in o
 	const opened = form( {
 		moderation: {
 			...saved.config.moderation,
-			configJson: MODERATION_DEFAULTS.OpenAI.configJson,
+			configJson: { ...MODERATION_OPTIONS },
 		},
 	} );
 	assert.ok( sameSettings( opened, saved ) );
@@ -337,7 +339,7 @@ test( 'sameSettings ignores the model settings the Moderation section fills in o
 		moderation: {
 			...saved.config.moderation,
 			configJson: {
-				...MODERATION_DEFAULTS.OpenAI.configJson,
+				...MODERATION_OPTIONS,
 				max_tokens: 10,
 			},
 		},

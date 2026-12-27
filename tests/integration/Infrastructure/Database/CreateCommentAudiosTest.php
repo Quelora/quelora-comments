@@ -4,22 +4,26 @@ declare(strict_types=1);
 
 namespace Quelora\Comments\Tests\Integration\Infrastructure\Database;
 
+use Quelora\Comments\Infrastructure\Database\Migration;
 use Quelora\Comments\Infrastructure\Database\Migrations;
 use Quelora\Comments\Infrastructure\Database\Schema\CreateCommentAudios;
 use Quelora\Comments\Infrastructure\Database\TableRegistry;
 use WP_UnitTestCase;
 
 /**
- * Migration 13 (stage 11.3, plan specs/audio-comments.md §7): the recordings table is the last migration, InnoDB,
- * with one recording per comment.
+ * Migration 13 (stage 11.3, plan specs/audio-comments.md §7): the recordings table is the last migration of the
+ * schema, InnoDB, with one recording per comment.
  */
 final class CreateCommentAudiosTest extends WP_UnitTestCase
 {
-    public function test_the_table_is_the_last_migration(): void
+    public function test_the_table_is_the_last_migration_of_the_schema(): void
     {
         global $wpdb;
-        $migrations = Migrations::all($wpdb);
-        $last = end($migrations);
+        $schema = array_values(array_filter(
+            Migrations::all($wpdb),
+            static fn (Migration $migration): bool => str_contains($migration::class, '\\Schema\\')
+        ));
+        $last = end($schema);
 
         $this->assertInstanceOf(CreateCommentAudios::class, $last);
         $this->assertSame(13, $last->version());

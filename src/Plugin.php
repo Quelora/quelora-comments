@@ -46,6 +46,7 @@ use Quelora\Comments\Api\Admin\Posts\PostEditRights;
 use Quelora\Comments\Api\Admin\Posts\PostFormController;
 use Quelora\Comments\Api\Admin\Posts\PostListController;
 use Quelora\Comments\Api\Admin\Posts\PostTrashController;
+use Quelora\Comments\Api\Admin\Settings\AiModerationController;
 use Quelora\Comments\Api\Admin\Settings\ClientsController;
 use Quelora\Comments\Api\Admin\Settings\ProviderTestsController;
 use Quelora\Comments\Api\Admin\Settings\QuickSetupController;
@@ -266,6 +267,7 @@ use Quelora\Comments\Integrations\WebPush\PayloadCipher;
 use Quelora\Comments\Integrations\WebPush\PushEndpoint;
 use Quelora\Comments\Integrations\WebPush\PushKeys;
 use Quelora\Comments\Integrations\WebPush\PushTransport;
+use Quelora\Comments\Integrations\AiClient\WordPressAiClient;
 use Quelora\Comments\Integrations\Captcha\CaptchaHosts;
 use Quelora\Comments\Integrations\Captcha\CaptchaProviders;
 use Quelora\Comments\Integrations\Captcha\RecaptchaVerifier;
@@ -575,7 +577,7 @@ final class Plugin
             // Only in local mode: in cloud mode the comments live in the cloud (cloud-mode.md §3.6).
             static fn (): bool => $cloud->mode()->isLocal()
         );
-        $migrations = new MigrationRunner($options, $lock, Migrations::all($db));
+        $migrations = new MigrationRunner($options, $lock, Migrations::all($db, $options));
         // What the plugin costs the server (stage 10): the Usage tab and the Site Health checks read it.
         $usageReport = UsageServices::report($db, $tables, $jobRows, $cloud->mode());
         // The counts of the posts lists' column and of themes (task 3.15, decision D139): never the cloud's public
@@ -600,7 +602,17 @@ final class Plugin
                 new WordPressObjectCache(),
                 new SecretAudit(new SiteSettingsStore($options, $cipher), $options, $cipher, $keys),
                 $import,
-                static fn (): CloudSummary => CloudSummary::read($cloud, $syncStatus, $options)
+                static fn (): CloudSummary => CloudSummary::read($cloud, $syncStatus, $options),
+                // AI moderation that is on while nothing can answer publishes comments unchecked: the screen says so.
+                // In cloud mode Quelora Cloud moderates.
+                static function () use ($options, $cipher, $cloud): ?string {
+                    $settings = (new SiteSettingsStore($options, $cipher))->load();
+                    if (CloudMode::CLOUD === $cloud->mode()->current() || !$settings->moderation()->active(true)) {
+                        return null;
+                    }
+
+                    return LlmProviders::analysis(new WordPressAiClient(), null)->state($settings->module('moderation'));
+                }
             ),
             new StatusView($clock)
         );
@@ -1513,11 +1525,17 @@ final class Plugin
             new PostTrashController($posts, $postConfig, new CacheService(new WordPressObjectCache())),
             new ProviderTestsController(
                 $settings,
-                LlmProviders::analysis(new WordPressRemoteHttp(), new TokenUsage($options, $clock)),
+                LlmProviders::analysis(new WordPressAiClient(), new TokenUsage($options, $clock)),
                 ToxicityProviders::analysis(
                     new WordPressRemoteHttp(),
                     apply_filters(ToxicityProviders::TIMEOUT_FILTER, ToxicityProviders::DEFAULT_TIMEOUT)
                 )
+            ),
+            // Settings → AI moderation: whether WordPress's AI Client can answer, and where to set a provider up.
+            new AiModerationController(
+                $settings,
+                LlmProviders::analysis(new WordPressAiClient(), null),
+                static fn (): string => WordPressAiClient::connectorsUrl()
             ),
         ];
 

@@ -11,18 +11,21 @@ namespace Quelora\Comments\Domain\Moderation\Llm;
 use Quelora\Comments\Domain\Moderation\ModerationFailure;
 use Quelora\Comments\Domain\Moderation\TokenUsage;
 use Quelora\Comments\Infrastructure\Settings\JsValue;
-use Quelora\Comments\Infrastructure\Text\JsString;
 
 /**
  * `moderateService.moderate` (specs/services.md §6.3): sends the configured prompt, with the text in place of
- * `{text}` and the post's own rules appended (decision D23), to the provider a `moderation` configuration names,
- * records the tokens it used (§24) and reads the structured verdict of its reply (decision D24, VerdictFormat). The
- * comment pipeline runs it on the saved configuration (SiteContentModerator), the settings screen's test (admin
- * route S4) on the configuration being edited.
+ * `{text}` and the post's own rules appended (decision D23), to the language model, records the tokens it used (§24)
+ * and reads the structured verdict of its reply (decision D24, VerdictFormat). The comment pipeline runs it on the
+ * saved configuration (SiteContentModerator), the settings screen's test (admin route S4) on the configuration being
+ * edited.
+ *
+ * The model is asked through WordPress's AI Client only (WordPress.org review of 2026-12-27): the `provider` a
+ * configuration names, kept for Quelora Cloud's client document, chooses nothing here. When the AI Client cannot
+ * answer, nothing is sent and the result says why (`unavailable`).
  *
  * Differences from the original: a reply that is not a verdict gives no verdict instead of approving (or rejecting
- * because it mentions `Comment Rejected`); an empty prompt is the settings screen's default prompt for the provider
- * instead of an empty message that every provider refused (§6.3 "Behavior to know").
+ * because it mentions `Comment Rejected`); an empty prompt is the settings screen's default prompt instead of an
+ * empty message that every provider refused (§6.3 "Behavior to know").
  */
 final class ModerationAnalysis
 {
@@ -32,41 +35,29 @@ final class ModerationAnalysis
     /** What introduces a post's own rules after the site's prompt (decision D23, specs/services.md §6.6). */
     public const POST_RULES = "\nAdditional rules for this article: ";
 
-    /** The settings screen's default prompt for OpenAI (specs/services.md §6.6, verbatim). */
-    public const OPENAI_PROMPT = 'Analyze the following comment: "{text}." Determine if it meets our community'
-        . ' guidelines. Respond with "Comment Rejected" if the comment contains offensive language, discrimination,'
-        . ' spam, or inappropriate content. Otherwise, respond with "Comment Approved."';
-
-    /** The settings screen's default prompt for DeepSeek, also used for Grok and Gemini (§6.6, verbatim). */
+    /** The settings screen's default prompt (specs/services.md §6.6). */
     public const DEFAULT_PROMPT = 'Analyze the following comment: "{text}". Determine if it meets our community'
         . ' guidelines. Respond with "Comment Rejected" if the comment contains offensive language, discrimination,'
         . ' spam or inappropriate content. Otherwise, respond with "Comment Approved".';
 
-    /**
-     * Provider names a configuration may hold, and the provider each selects. `DeepSeek` is the value the settings
-     * screen saves and `Deep` the one the original service knew (Defect D4); both select DeepSeek.
-     */
-    private const NAMES = [
-        'OpenAI' => 'openai',
-        'Grok' => 'grok',
-        'Gemini' => 'gemini',
-        'Deep' => 'deepseek',
-        'DeepSeek' => 'deepseek',
+    /** The reason of a result without a verdict because the AI Client cannot answer, by state. */
+    private const UNAVAILABLE = [
+        AiClient::NEEDS_WORDPRESS => 'AI moderation needs WordPress 7.0 or later.',
+        AiClient::DISABLED => 'AI is turned off on this site.',
+        AiClient::NO_PROVIDER => 'No AI provider with text generation is set up in Settings > Connectors.',
+        AiClient::PREVENTED => 'The site prevented the request to the AI Client.',
     ];
 
     /**
-     * @param array<string, LlmProvider> $providers The available providers, by lowercase name (`openai`, `grok`,
-     *                                              `gemini`, `deepseek`). A known provider without an
-     *                                              implementation answers as a failing one.
-     * @param TokenUsage|null            $usage     Where the tokens of each answered request are counted; null
-     *                                              counts nothing.
+     * @param LlmProvider     $provider The language model: WordPress's AI Client.
+     * @param TokenUsage|null $usage    Where the tokens of each answered request are counted; null counts nothing.
      */
-    public function __construct(private array $providers = [], private ?TokenUsage $usage = null)
+    public function __construct(private LlmProvider $provider, private ?TokenUsage $usage = null)
     {
     }
 
     /**
-     * Moderates a text with a `moderation` configuration whose API key is plaintext.
+     * Moderates a text with a `moderation` configuration.
      *
      * @param string       $text       The text.
      * @param array<mixed> $config     The `moderation` module.
@@ -74,33 +65,24 @@ final class ModerationAnalysis
      */
     public function moderate(string $text, array $config, string $postPrompt = ''): ModerationResult
     {
-        if (!array_key_exists('enabled', $config) || !array_key_exists('provider', $config)) {
+        if (!array_key_exists('enabled', $config)) {
             return new ModerationResult(null, 'Error validating client moderation configuration.');
         }
         if (!JsValue::truthy($config['enabled'])) {
             return new ModerationResult(null, 'Moderation disabled.');
         }
-        $name = is_string($config['provider']) ? $config['provider'] : '';
-        if (!isset(self::NAMES[$name])) {
-            return new ModerationResult(null, 'Provider not supported: ' . JsString::of($config['provider']));
-        }
 
-        $provider = $this->providers[self::NAMES[$name]] ?? null;
-        if (null === $provider) {
-            return self::failed($name . ': no implementation of the provider.');
-        }
         try {
-            $reply = $provider->complete(
-                is_string($config['apiKey'] ?? null) ? $config['apiKey'] : '',
-                self::options($config),
-                self::prompt($text, $config, $postPrompt)
-            );
+            $reply = $this->provider->complete(self::options($config), self::prompt($text, $config, $postPrompt));
+        } catch (AiUnavailable $unavailable) {
+            return self::unavailable($unavailable->state());
         } catch (ModerationFailure $failure) {
             return self::failed($failure->getMessage());
         }
+        $name = '' === $reply->provider ? $this->provider->name() : $reply->provider;
         // Spent tokens count whatever the answer says (§24: only requests that report tokens).
         $this->usage?->record(
-            $provider->name(),
+            $name,
             $reply->model,
             TokenUsage::TASK_MODERATION,
             $reply->promptTokens,
@@ -108,18 +90,46 @@ final class ModerationAnalysis
             $reply->totalTokens
         );
         if (null === $reply->text) {
-            return self::failed($provider->name() . ': ' . $reply->problem . '.');
+            return self::failed($name . ': ' . $reply->problem . '.');
         }
         $verdict = VerdictFormat::parse($reply->text);
         if (null === $verdict) {
-            return self::failed($provider->name() . ': the answer is not a verdict.');
+            return self::failed($name . ': the answer is not a verdict.');
         }
 
         return new ModerationResult(!$verdict->approved, $verdict->reason);
     }
 
     /**
-     * The prompt sent: the site's (its default when empty) with every `{text}` replaced, unescaped, as the original
+     * Whether a request with a `moderation` configuration can be answered: AiClient::READY, or why not. Nothing is
+     * sent to a model, but the providers may be asked for their models: for the administration screens.
+     *
+     * @param array<mixed> $config The `moderation` module.
+     */
+    public function state(array $config): string
+    {
+        try {
+            return $this->provider->state(self::options($config), self::prompt('', $config, ''));
+        } catch (ModerationFailure) {
+            // An unusable model name is a failure of the request, which the settings test reports; the AI Client
+            // itself is asked without it.
+            return $this->provider->state(
+                array_diff_key(self::options($config), ['model' => true]),
+                self::prompt('', $config, '')
+            );
+        }
+    }
+
+    /**
+     * The reason of a result whose `unavailable` is $state.
+     */
+    public static function unavailableReason(string $state): string
+    {
+        return self::UNAVAILABLE[$state] ?? 'The AI Client cannot answer.';
+    }
+
+    /**
+     * The prompt sent: the site's (the default when empty) with every `{text}` replaced, unescaped, as the original
      * did, then the post's own rules (decision D23), which are not searched for `{text}`.
      *
      * @param array<mixed> $config
@@ -128,7 +138,7 @@ final class ModerationAnalysis
     {
         $prompt = is_string($config['prompt'] ?? null) ? $config['prompt'] : '';
         if ('' === trim($prompt)) {
-            $prompt = 'OpenAI' === $config['provider'] ? self::OPENAI_PROMPT : self::DEFAULT_PROMPT;
+            $prompt = self::DEFAULT_PROMPT;
         }
         $prompt = str_replace('{text}', $text, $prompt);
 
@@ -141,6 +151,14 @@ final class ModerationAnalysis
     private static function failed(string $failure): ModerationResult
     {
         return new ModerationResult(null, self::PROVIDER_ERROR, $failure);
+    }
+
+    /**
+     * No verdict: nothing could be asked.
+     */
+    private static function unavailable(string $state): ModerationResult
+    {
+        return new ModerationResult(null, self::unavailableReason($state), null, $state);
     }
 
     /**

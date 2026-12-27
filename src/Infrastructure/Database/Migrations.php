@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Quelora\Comments\Infrastructure\Database;
 
+use Quelora\Comments\Infrastructure\Database\Data\DropModerationApiKey;
 use Quelora\Comments\Infrastructure\Database\Schema\AddCommentHiddenBy;
 use Quelora\Comments\Infrastructure\Database\Schema\AddCommentToxicityScores;
 use Quelora\Comments\Infrastructure\Database\Schema\AddCounterIndexes;
@@ -22,6 +23,8 @@ use Quelora\Comments\Infrastructure\Database\Schema\CreateRateEvents;
 use Quelora\Comments\Infrastructure\Database\Schema\CreateTablesV1;
 use Quelora\Comments\Infrastructure\Database\Schema\CreateUsageTable;
 use Quelora\Comments\Infrastructure\Database\Schema\SchemaInstaller;
+use Quelora\Comments\Infrastructure\Settings\OptionStore;
+use Quelora\Comments\Infrastructure\Settings\WordPressOptionStore;
 use wpdb;
 
 /**
@@ -34,10 +37,11 @@ final class Migrations
     /**
      * Every migration, in version order.
      *
-     * @param wpdb $db Database access handed to the migrations that need it.
+     * @param wpdb             $db      Database access handed to the migrations that need it.
+     * @param OptionStore|null $options The site's options, for the migrations of stored data; WordPress's when null.
      * @return list<Migration>
      */
-    public static function all(wpdb $db): array
+    public static function all(wpdb $db, ?OptionStore $options = null): array
     {
         $tables = new TableRegistry($db->prefix);
         $installer = new SchemaInstaller($db, $tables);
@@ -56,6 +60,7 @@ final class Migrations
             new CreatePushSubscriptions($installer, $db, $tables),
             new AddCounterIndexes($db, $tables),
             new CreateCommentAudios($installer),
+            new DropModerationApiKey($options ?? new WordPressOptionStore()),
         ];
     }
 }

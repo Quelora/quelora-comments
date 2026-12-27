@@ -24,8 +24,9 @@ final class CloudPoliciesTest extends CloudModeTestCase
      * routes), the Push section (GET, PUT, rotate, test, and the key file's export and import, local; decisions D141,
      * D153), clearing a member's profile links (local; decision D145), the comments held for approval (approve, queue
      * and recording, local; stage 11.3), the E-mail notifications section (GET, PUT, preview and test, local;
-     * decision D155), the site verification token (GET, PUT and DELETE, local; decision D156) and the setup wizard's
-     * import of native comments (GET and POST, local; task 4.8).
+     * decision D155), the site verification token (GET, PUT and DELETE, local; decision D156), the setup wizard's
+     * import of native comments (GET and POST, local; task 4.8) and whether WordPress's AI Client can answer the AI
+     * moderation (GET, local; WordPress.org review of 2026-12-27).
      */
     private const ROUTE_COUNT = 83;
 

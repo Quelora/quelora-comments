@@ -6,12 +6,16 @@ namespace Quelora\Comments\Tests\Integration\Api;
 
 use Quelora\Comments\Infrastructure\Crypto\SecretCipher;
 use Quelora\Comments\Infrastructure\Crypto\WordPressKeySource;
+use Quelora\Comments\Infrastructure\Settings\JsonOption;
+use Quelora\Comments\Infrastructure\Settings\OptionNames;
 use Quelora\Comments\Infrastructure\Settings\Post\PostConfig;
 use Quelora\Comments\Infrastructure\Settings\Site\SiteSettingsStore;
 use Quelora\Comments\Infrastructure\Settings\WordPressOptionStore;
 use Quelora\Comments\Integrations\Captcha\CaptchaHosts;
 use Quelora\Comments\Plugin;
 use Quelora\Comments\Tests\Integration\Api\Public\Comments\CommentsTestCase;
+use Quelora\Comments\Tests\Integration\Integrations\AiClient\FakeAiProvider;
+use WordPress\AiClient\Providers\Http\Exception\ServerException;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -22,7 +26,9 @@ use WP_REST_Response;
  * public API the widget calls and checks that the consumer used the saved values, and that it did not before.
  *
  * The plugin's real routes and providers serve the requests; the providers' recorded answers (tests/fixtures/) are
- * served by `pre_http_request` by host, so nothing reaches the network and a request to any other host fails.
+ * served by `pre_http_request` by host, so nothing reaches the network and a request to any other host fails. The
+ * language model is the one exception: it is asked through WordPress's AI Client, with a provider that lives in the
+ * tests (FakeAiProvider).
  */
 final class SettingsWiringTest extends CommentsTestCase
 {
@@ -42,7 +48,7 @@ final class SettingsWiringTest extends CommentsTestCase
 
     private const PERSPECTIVE_URL = 'https://toxicity.example.test/v1/analyze';
 
-    private const OPENAI_KEY = 'synthetic-wiring-openai-key';
+    private const EARLIER_AI_KEY = 'synthetic-wiring-ai-key-of-an-earlier-form';
 
     private const AKISMET_KEY = 'synthetic-wiring-akismet-key';
 
@@ -83,6 +89,7 @@ final class SettingsWiringTest extends CommentsTestCase
 
     public function tear_down(): void
     {
+        FakeAiProvider::reset();
         ini_set('error_log', $this->previousLog);
         if (is_file($this->log)) {
             unlink($this->log);
@@ -281,22 +288,27 @@ final class SettingsWiringTest extends CommentsTestCase
 
     public function test_moderation_reaches_the_pipeline(): void
     {
-        $this->answer('api.openai.com', 'llm/openai-rejected.json');
+        // The model of a provider that lives in the tests, asked through WordPress's AI Client.
+        FakeAiProvider::answers('{"verdict":"Comment Rejected","reason":"The comment insults another reader."}');
         $this->saveSettings(static function (array $client): array {
             $client['config']['moderation'] = [
                 'enabled' => true,
+                // A provider and a key, as an earlier version's form sent them: they choose and reach nothing.
                 'provider' => 'OpenAI',
-                'apiKey' => self::OPENAI_KEY,
+                'apiKey' => self::EARLIER_AI_KEY,
                 'prompt' => 'Site rules for "{text}".',
-                'configJson' => ['model' => 'gpt-wiring-model', 'timeout' => 4000],
+                'configJson' => ['model' => FakeAiProvider::OTHER_MODEL, 'max_tokens' => 300, 'timeout' => 4000],
                 'failClosed' => false,
             ];
 
             return $client;
         });
+        $stored = (new JsonOption(new WordPressOptionStore(), OptionNames::SETTINGS))->read()['moderation'];
+        $this->assertSame('Site rules for "{text}".', $stored['prompt']);
+        $this->assertStringNotContainsString('apiKey', (string) wp_json_encode($stored), 'No AI key is stored.');
         // The comment defaults leave the language model off (the dashboard's default).
         $this->assertSame(201, $this->create('Not reviewed')->get_status());
-        $this->assertSame([], $this->requests);
+        $this->assertSame([], FakeAiProvider::$requests);
 
         $this->saveSettings(static function (array $client): array {
             $client['postConfig']['moderation']['enable_content_moderation'] = true;
@@ -308,19 +320,17 @@ final class SettingsWiringTest extends CommentsTestCase
         $refused = $this->create('A synthetic insult');
         $this->assertSame(500, $refused->get_status());
         $this->assertSame(['message' => 'The comment insults another reader.'], $this->body($refused));
-        $this->assertCount(1, $this->requests);
-        $request = $this->requests[0];
-        $this->assertSame('https://api.openai.com/v1/chat/completions', $request['url']);
-        $this->assertSame('Bearer ' . self::OPENAI_KEY, $request['args']['headers']['Authorization']);
-        $this->assertEquals(4.0, $request['args']['timeout']);
-        $body = json_decode((string) $request['args']['body'], true);
-        $this->assertSame('gpt-wiring-model', $body['model']);
-        $prompt = (string) $body['messages'][1]['content'];
-        $this->assertStringStartsWith('Site rules for "A synthetic insult".', $prompt);
-        $this->assertStringEndsWith('No links.', $prompt);
+        $this->assertCount(1, FakeAiProvider::$requests);
+        $request = FakeAiProvider::$requests[0];
+        $this->assertSame(4.0, $request['timeout']);
+        $this->assertSame(300, $request['maxTokens']);
+        $this->assertSame(FakeAiProvider::OTHER_MODEL, $request['model']);
+        $this->assertStringStartsWith('Site rules for "A synthetic insult".', $request['prompt']);
+        $this->assertStringEndsWith('No links.', $request['prompt']);
+        $this->assertSame([], $this->requests, 'The plugin contacts no AI service of its own.');
 
         // Fail closed: a provider without a verdict refuses the comment only when the switch is on.
-        $this->answer('api.openai.com', 'llm/openai-error-500.json', 500);
+        FakeAiProvider::answers(new ServerException('Internal error', 500));
         $this->assertSame(201, $this->create('No verdict, accepted')->get_status());
         $this->saveSettings(static function (array $client): array {
             $client['config']['moderation']['failClosed'] = true;
@@ -330,6 +340,10 @@ final class SettingsWiringTest extends CommentsTestCase
         $closed = $this->create('No verdict, refused');
         $this->assertSame(500, $closed->get_status());
         $this->assertSame(['message' => 'Error analyzing moderation'], $this->body($closed));
+
+        // Without a provider set up nothing can answer: the comment passes unchecked, even failing closed.
+        FakeAiProvider::$configured = false;
+        $this->assertSame(201, $this->create('Nobody to ask')->get_status());
     }
 
     public function test_akismet_reaches_the_spam_filter(): void

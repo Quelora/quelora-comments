@@ -28,12 +28,8 @@ final class QuickSetupContractTest extends AdminRoutesTestCase
     {
         $settings = new SiteSettingsStore(new WordPressOptionStore(), new SecretCipher(new WordPressKeySource()));
         $settings->save([
-            'moderation' => [
-                'enabled' => true,
-                'provider' => 'OpenAI',
-                'apiKey' => self::SECRET,
-                'prompt' => 'Be kind',
-            ],
+            'moderation' => ['enabled' => true, 'prompt' => 'Be kind'],
+            'translation' => ['enabled' => true, 'apiKey' => self::SECRET],
             'language' => ['enabled' => true, 'provider' => 'detectlanguage', 'apiKey' => ''],
         ]);
         $fixture = $this->fixture('client/quick-setup');
@@ -67,7 +63,8 @@ final class QuickSetupContractTest extends AdminRoutesTestCase
         $this->assertSame('en', $browser['language']['default']);
         $this->assertTrue($browser['language']['enabled']);
         $this->assertSame('detectlanguage', $browser['language']['provider']);
-        $this->assertSame(self::SECRET, $settings->load()->secret('moderation', 'apiKey')->reveal());
+        $this->assertSame(self::SECRET, $settings->load()->secret('translation', 'apiKey')->reveal());
+        $this->assertSame('Be kind', $browser['moderation']['prompt']);
         $this->assertStringNotContainsString(self::SECRET, (string) wp_json_encode($response->body));
     }
 

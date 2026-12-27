@@ -203,7 +203,10 @@ final class PrivacyPolicyText
             ], ['https://policies.google.com/privacy'])
             . self::service([
                 __('AI moderation: when it is on, new and edited comments are checked.', 'quelora-comments'),
-                __('Their text goes to OpenAI, Google Gemini, xAI Grok or DeepSeek.', 'quelora-comments'),
+                __(
+                    'Their text goes to the AI provider this site set up in Settings → Connectors.',
+                    'quelora-comments'
+                ),
             ], [])
             . self::note([
                 __('Name the language model service this site uses and link its privacy policy.', 'quelora-comments'),

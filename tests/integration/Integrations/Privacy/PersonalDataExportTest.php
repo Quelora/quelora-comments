@@ -247,10 +247,7 @@ final class PersonalDataExportTest extends PrivacyTestCase
                 'Google reCAPTCHA',
                 'Perspective',
                 'Detoxifi',
-                'OpenAI',
-                'Gemini',
-                'Grok',
-                'DeepSeek',
+                'the AI provider this site set up in Settings → Connectors',
                 'Google Cloud Translation',
                 'Detect Language',
                 'Giphy',
@@ -261,6 +258,10 @@ final class PersonalDataExportTest extends PrivacyTestCase
             ] as $service
         ) {
             $this->assertStringContainsString($service, $html);
+        }
+        // The AI moderation asks through WordPress's AI Client: the plugin names no AI service of its own.
+        foreach (['OpenAI', 'Gemini', 'Grok', 'DeepSeek'] as $earlier) {
+            $this->assertStringNotContainsString($earlier, $html);
         }
         $this->assertStringContainsString(
             'This site sends it the profile of every account on this site, whether or not it comments.',

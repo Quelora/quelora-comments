@@ -18,7 +18,6 @@ use Quelora\Comments\Infrastructure\Http\Admin\AdminRoute;
 use Quelora\Comments\Infrastructure\Http\Admin\CloudPolicy;
 use Quelora\Comments\Infrastructure\Http\Input;
 use Quelora\Comments\Infrastructure\Settings\InvalidSettings;
-use Quelora\Comments\Infrastructure\Settings\Site\ModerationSecrets;
 use Quelora\Comments\Infrastructure\Settings\Site\SecretEndpoints;
 use Quelora\Comments\Infrastructure\Settings\Site\SiteSettingsStore;
 use Quelora\Comments\Infrastructure\Settings\Site\ToxicitySecrets;
@@ -29,9 +28,10 @@ use WP_REST_Response;
  * The provider tests of the settings screens, run on the configuration being edited: LLM moderation
  * (specs/admin-api.md S4 `POST /client/moderation`) and toxicity scoring (S5 `POST /client/:cid/test-toxicity`).
  *
- * The forms send secrets back as the mask (decision D46); the mask stands for the stored secret, which the test
- * uses, and only with the URL it was saved with (finding S-12: a new URL answers 400 and needs the key typed again).
- * A stored secret that cannot be decrypted counts as missing. Nothing is saved.
+ * The toxicity form sends secrets back as the mask (decision D46); the mask stands for the stored secret, which the
+ * test uses, and only with the URL it was saved with (finding S-12: a new URL answers 400 and needs the key typed
+ * again). A stored secret that cannot be decrypted counts as missing. The moderation has no secret: it asks
+ * WordPress's AI Client, with the provider the site owner set up in Settings → Connectors. Nothing is saved.
  */
 final class ProviderTestsController extends AdminController
 {
@@ -74,12 +74,15 @@ final class ProviderTestsController extends AdminController
 
     /**
      * S4: `{success, isApproved, reason}`; no verdict counts as approved, as in the original, and the reason then
-     * also says what went wrong with the provider (an HTTP status, a timeout, an answer that is not a verdict),
-     * never the key.
+     * also says what went wrong with the provider (an HTTP status, a timeout, an answer that is not a verdict).
+     *
+     * When WordPress's AI Client cannot answer (WordPress older than 7.0, AI turned off, no provider with text
+     * generation set up in Settings → Connectors, or the site prevents the prompt), nothing is sent: the reason says
+     * so and `unavailable` names the state (AiClient), as the comment pipeline would let the comment pass unchecked.
      *
      * The original moderated with the saved configuration and the form's object as its `configJson` (Defect D3);
-     * the form's own provider, key, prompt and options are used here, the saved ones when the body has none. The
-     * request goes to the real provider and its tokens are counted (specs/admin-api.md S4).
+     * the form's own prompt and options are used here, the saved ones when the body has none. The request goes to
+     * the site's real provider and its tokens are counted (specs/admin-api.md S4).
      *
      * @param WP_REST_Request<array<string, mixed>> $request
      */
@@ -89,18 +92,20 @@ final class ProviderTestsController extends AdminController
         if (!AdminCid::accepts($body['cid'] ?? null)) {
             return AdminResponse::accessDenied();
         }
-        $settings = $this->settings->load();
-        $config = is_array($body['config'] ?? null) ? $body['config'] : $settings->module('moderation');
-        $config = ModerationSecrets::revealed($config, $settings);
+        $config = is_array($body['config'] ?? null) ? $body['config'] : $this->settings->load()->module('moderation');
         $text = is_string($body['text'] ?? null) ? $body['text'] : '';
 
         $result = $this->moderation->moderate($text, $config);
-
-        return $this->json([
+        $answer = [
             'success' => true,
             'isApproved' => true !== $result->isRejected,
             'reason' => null === $result->failure ? $result->reason : $result->reason . ' (' . $result->failure . ')',
-        ]);
+        ];
+        if (null !== $result->unavailable) {
+            $answer['unavailable'] = $result->unavailable;
+        }
+
+        return $this->json($answer);
     }
 
     /**

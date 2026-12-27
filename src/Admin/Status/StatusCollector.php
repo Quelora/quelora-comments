@@ -46,6 +46,10 @@ final class StatusCollector
      * @param SecretAudit      $secrets    Whether stored secrets decrypt.
      * @param NativeImport|null $import    The import of native comments; null where it is not wired.
      * @param (\Closure(): CloudSummary)|null $cloud The mode and the cloud connection; null where it is not wired.
+     * @param (\Closure(): (string|null))|null $aiModeration Whether WordPress's AI Client can answer the AI
+     *                                                       moderation while this site moderates with it (one of
+     *                                                       AiClient's states), null while it does not; null where
+     *                                                       it is not wired.
      */
     public function __construct(
         private string $version,
@@ -59,7 +63,8 @@ final class StatusCollector
         private ObjectCache $cache,
         private SecretAudit $secrets,
         private ?NativeImport $import = null,
-        private ?\Closure $cloud = null
+        private ?\Closure $cloud = null,
+        private ?\Closure $aiModeration = null
     ) {
     }
 
@@ -96,7 +101,8 @@ final class StatusCollector
             import: $this->import?->status(),
             cloud: null === $this->cloud ? null : ($this->cloud)(),
             forwardingHeaders: ClientIp::requestForwardingHeaders(),
-            clientIpFiltered: ClientIp::filtered()
+            clientIpFiltered: ClientIp::filtered(),
+            aiModeration: null === $this->aiModeration ? null : ($this->aiModeration)()
         );
     }
 

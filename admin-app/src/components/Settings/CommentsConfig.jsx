@@ -1,23 +1,23 @@
 /**
- * Settings → Moderation: the language model that reviews comments, its key, prompt and options, and a test of the
- * unsaved settings (admin route S4). Ported from quelora-dashboard (src/components/Client/CommentsConfig.jsx).
+ * Settings → Moderation: the AI moderation of comments, its prompt and options, and a test of the unsaved settings
+ * (admin route S4). Ported from quelora-dashboard (src/components/Client/CommentsConfig.jsx).
+ *
+ * The model is asked through WordPress's AI Client (WordPress.org review of 2026-12-27): the provider and its
+ * credentials are set in Settings → Connectors, so the section has no provider and no key, and says whether the AI
+ * Client can answer. In cloud mode Quelora Cloud moderates with the provider and key set there: the form leaves
+ * `provider` and `apiKey` as they came.
  *
  * SPDX-License-Identifier: MIT
  */
-/* eslint-disable no-nested-ternary -- The dashboard's helper texts, kept as written (ported code). */
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+	Alert,
 	Box,
 	FormControlLabel,
 	Checkbox,
-	FormControl,
-	InputLabel,
-	Select,
-	MenuItem,
+	Link,
 	TextField,
-	InputAdornment,
-	IconButton,
 	Typography,
 	Grid,
 	Tabs,
@@ -30,19 +30,14 @@ import {
 	DialogContentText,
 	CircularProgress,
 } from '@mui/material';
-import {
-	Visibility,
-	VisibilityOff,
-	Lock as LockIcon,
-} from '@mui/icons-material';
-import { moderation } from '../../api/moderation';
-import CustomTextField from '../Common/CustomTextField';
-import { DEFAULT_CONFIGS } from './moderationDefaults';
+import { fetchAiModerationState, moderation } from '../../api/moderation';
+import { aiStateNotice, testOutcome } from './aiModerationState';
+import { DEFAULT_OPTIONS, DEFAULT_PROMPT } from './moderationDefaults';
 import { getBootstrap } from '../../platform/bootstrap';
 
 /**
  * CommentsConfig Component
- * Manages Content Moderation settings (LLMs) exclusively.
+ * Manages the AI moderation settings exclusively.
  * Toxicity has been extracted to its own dedicated component.
  *
  * @param {Object}                                                props
@@ -52,9 +47,10 @@ import { getBootstrap } from '../../platform/bootstrap';
  */
 const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 	const { t } = useTranslation();
-	const [ showApiKeys, setShowApiKeys ] = useState( {} );
 	const [ moderationTab, setModerationTab ] = useState( 0 );
 	const cloud = getBootstrap().mode === 'cloud';
+	// Whether the AI Client can answer: `{state, connectorsUrl}`, null until the server says and where it fails.
+	const [ aiClient, setAiClient ] = useState( null );
 	const [ openTestDialog, setOpenTestDialog ] = useState( false );
 	const [ testComment, setTestComment ] = useState( '' );
 	const [ testCommentError, setTestCommentError ] = useState( '' );
@@ -62,73 +58,44 @@ const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 	const [ moderationResult, setModerationResult ] = useState( {
 		isApproved: false,
 		reason: '',
+		unavailable: null,
 	} );
 	const [ jsonError, setJsonError ] = useState( false );
 	const [ isTesting, setIsTesting ] = useState( false );
 
-	const MAX_API_KEY_LENGTH = 250;
 	const MAX_PROMPT_LENGTH = 5000;
 
-	const initializeConfig = ( provider ) => {
-		const defaultConfig = DEFAULT_CONFIGS[ provider ] || {};
-		setConfig( ( prev ) => ( {
-			...prev,
-			config: {
-				...prev.config,
-				moderation: {
-					...defaultConfig,
-					...( prev.config.moderation || {} ),
-					provider,
-					configJson: defaultConfig.configJson || {},
-				},
-			},
-		} ) );
-	};
-
+	// The model parameters a module without any starts with. In cloud mode Quelora Cloud applies its own.
 	useEffect( () => {
-		const moderationProvider = config.config.moderation?.provider;
-
-		if (
-			moderationProvider &&
-			( ! config.config.moderation.configJson ||
-				Object.keys( config.config.moderation.configJson ).length ===
-					0 )
-		) {
-			setConfig( ( prev ) => ( {
-				...prev,
-				config: {
-					...prev.config,
-					moderation: {
-						...prev.config.moderation,
-						configJson:
-							DEFAULT_CONFIGS[ moderationProvider ]?.configJson ||
-							{},
-					},
-				},
-			} ) );
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [ config.config.moderation?.provider, setConfig ] );
-
-	const toggleShowApiKey = () => {
-		setShowApiKeys( ( prev ) => ( {
-			...prev,
-			moderation: ! prev.moderation,
-		} ) );
-	};
-
-	const handleApiKeyChange = ( value ) => {
-		if ( value.length > MAX_API_KEY_LENGTH ) {
+		const options = config.config.moderation?.configJson;
+		if ( cloud || ( options && Object.keys( options ).length > 0 ) ) {
 			return;
 		}
 		setConfig( ( prev ) => ( {
 			...prev,
 			config: {
 				...prev.config,
-				moderation: { ...prev.config.moderation, apiKey: value },
+				moderation: {
+					...prev.config.moderation,
+					configJson: { ...DEFAULT_OPTIONS },
+				},
 			},
 		} ) );
-	};
+	}, [ cloud, config.config.moderation?.configJson, setConfig ] );
+
+	// In cloud mode the site's AI Client moderates nothing: its state is not asked for.
+	useEffect( () => {
+		if ( cloud ) {
+			return undefined;
+		}
+		let current = true;
+		fetchAiModerationState()
+			.then( ( answer ) => current && setAiClient( answer ) )
+			.catch( () => current && setAiClient( null ) );
+		return () => {
+			current = false;
+		};
+	}, [ cloud ] );
 
 	const handlePromptChange = ( value ) => {
 		if ( value.length <= MAX_PROMPT_LENGTH ) {
@@ -144,12 +111,9 @@ const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 
 	const handleConfigJsonChange = ( value ) => {
 		try {
-			const currentProvider =
-				config.config.moderation?.provider ||
-				Object.keys( DEFAULT_CONFIGS )[ 0 ];
 			const parsedValue =
 				value.trim() === ''
-					? DEFAULT_CONFIGS[ currentProvider ]?.configJson || {}
+					? { ...DEFAULT_OPTIONS }
 					: JSON.parse( value );
 
 			setJsonError( false );
@@ -168,8 +132,8 @@ const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 		}
 	};
 
-	// Port addition (D24): the model, the most edited model parameter, has its own field; it writes
-	// `configJson.model`, and an empty field means the provider's default model.
+	// Port addition (D24): the model has its own field; it writes `configJson.model`, the model the AI Client is
+	// asked to prefer, and an empty field leaves the choice to the AI Client.
 	const handleModelChange = ( value ) => {
 		setConfig( ( prev ) => {
 			let current = prev.config.moderation?.configJson;
@@ -200,10 +164,7 @@ const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 		} );
 	};
 
-	const handleTestModeration = async () => {
-		if ( ! config.config.moderation?.apiKey?.trim() ) {
-			return;
-		}
+	const handleTestModeration = () => {
 		setOpenTestDialog( true );
 	};
 
@@ -215,34 +176,24 @@ const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 
 		setIsTesting( true );
 		try {
-			const moderationConfig = {
+			const response = await moderation( config.cid, testComment, {
 				...config.config.moderation,
-				provider: config.config.moderation.provider,
-				apiKey: config.config.moderation.apiKey,
-				prompt:
-					config.config.moderation.prompt ||
-					DEFAULT_CONFIGS[ config.config.moderation.provider ].prompt,
-				configJson:
-					config.config.moderation.configJson ||
-					DEFAULT_CONFIGS[ config.config.moderation.provider ]
-						.configJson,
-			};
+				prompt: config.config.moderation.prompt || DEFAULT_PROMPT,
+				configJson: config.config.moderation.configJson || {
+					...DEFAULT_OPTIONS,
+				},
+			} );
 
-			const response = await moderation(
-				config.cid,
-				testComment,
-				moderationConfig
+			setModerationResult(
+				testOutcome( response, t( 'client.test_approved_default' ) )
 			);
-			const { isApproved, reason = t( 'client.test_approved_default' ) } =
-				response;
-
-			setModerationResult( { isApproved, reason } );
 			setOpenTestDialog( false );
 			setOpenResultDialog( true );
 		} catch {
 			setModerationResult( {
 				isApproved: false,
 				reason: t( 'client.test_moderation_error' ),
+				unavailable: null,
 			} );
 			setOpenResultDialog( true );
 		} finally {
@@ -260,36 +211,34 @@ const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 
 	const handleResultDialogClose = () => {
 		setOpenResultDialog( false );
-		setModerationResult( { isApproved: false, reason: '' } );
+		setModerationResult( {
+			isApproved: false,
+			reason: '',
+			unavailable: null,
+		} );
 	};
 
 	const stringifyConfigJson = () => {
 		try {
-			const provider =
-				config.config.moderation?.provider ||
-				Object.keys( DEFAULT_CONFIGS )[ 0 ];
-			const jsonToDisplay =
-				config.config.moderation?.configJson ||
-				DEFAULT_CONFIGS[ provider ]?.configJson ||
-				{};
-			return JSON.stringify( jsonToDisplay, null, 2 );
+			return JSON.stringify(
+				config.config.moderation?.configJson || {},
+				null,
+				2
+			);
 		} catch {
 			return '{}';
 		}
 	};
 
 	const moderationConfig = config.config.moderation || {};
-	const defaultModel =
-		DEFAULT_CONFIGS[ moderationConfig.provider ]?.configJson?.model || '';
 	const modelValue =
 		typeof moderationConfig.configJson?.model === 'string'
 			? moderationConfig.configJson.model
 			: '';
-	const isModerationApiKeyInvalid =
-		! moderationConfig.apiKey?.trim() ||
-		moderationConfig.apiKey?.length > MAX_API_KEY_LENGTH;
+	const aiNotice = aiStateNotice( aiClient?.state );
+	const testNotice = aiStateNotice( moderationResult.unavailable );
+	// An empty prompt is the default prompt, which the field shows and the server applies.
 	const isModerationPromptInvalid =
-		! moderationConfig.prompt?.trim() ||
 		moderationConfig.prompt?.length > MAX_PROMPT_LENGTH;
 
 	return (
@@ -323,149 +272,80 @@ const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 
 						{ moderationTab === 0 && (
 							<Box>
-								<FormControl
-									fullWidth
-									className="client-form-control"
-									sx={ { mb: 3 } }
-								>
-									<InputLabel
-										id="qlc-moderation-provider-label"
-										className="client-input-label"
+								{ cloud ? (
+									<Alert
+										severity="info"
+										sx={ { mb: 2 } }
+										data-testid="qlc-settings-moderation-cloud"
 									>
-										{ t( 'client.provider' ) }
-									</InputLabel>
-									<Select
-										labelId="qlc-moderation-provider-label"
-										label={ t( 'client.provider' ) }
-										value={
-											moderationConfig.provider || ''
-										}
-										onChange={ ( e ) =>
-											initializeConfig( e.target.value )
-										}
-										size="small"
-										className="client-select"
-									>
-										<MenuItem value="DeepSeek">
-											DeepSeek
-										</MenuItem>
-										<MenuItem value="Gemini">
-											Gemini
-										</MenuItem>
-										<MenuItem value="Grok">Grok</MenuItem>
-										<MenuItem value="OpenAI">
-											OpenAI
-										</MenuItem>
-										{ /* Port change (D56, Defect D4): no service answers for Confluence, so the
-                                            option is offered only to a site that already has it selected. */ }
-										{ moderationConfig.provider ===
-											'Confluence' && (
-											<MenuItem value="Confluence">
-												Confluence
-											</MenuItem>
-										) }
-									</Select>
-								</FormControl>
-
-								<TextField
-									label={ t( 'client.moderation_model' ) }
-									fullWidth
-									variant="outlined"
-									size="small"
-									value={ modelValue }
-									placeholder={ defaultModel }
-									onChange={ ( e ) =>
-										handleModelChange(
-											e.target.value.trim()
-										)
-									}
-									helperText={ t(
-										'client.moderation_model_help',
-										{ model: defaultModel }
-									) }
-									inputProps={ { maxLength: 100 } }
-									sx={ { mb: 3 } }
-								/>
-								<CustomTextField
-									label={ t( 'client.api_key' ) }
-									fullWidth
-									variant="outlined"
-									value={ moderationConfig.apiKey || '' }
-									onChange={ ( e ) =>
-										handleApiKeyChange( e.target.value )
-									}
-									error={
-										isFormSubmitted &&
-										isModerationApiKeyInvalid
-									}
-									helperText={
-										isFormSubmitted &&
-										isModerationApiKeyInvalid
-											? ! moderationConfig.apiKey?.trim()
-												? t( 'client.api_key_required' )
-												: t(
-														'client.api_key_max_length',
-														{
-															max: MAX_API_KEY_LENGTH,
-														}
-													)
-											: ''
-									}
-									type={
-										showApiKeys.moderation
-											? 'text'
-											: 'password'
-									}
-									InputProps={ {
-										endAdornment: (
-											<InputAdornment position="end">
-												<LockIcon
-													sx={ {
-														fontSize: 16,
-														color: 'text.secondary',
-													} }
-												/>
-												<IconButton
-													aria-label={
-														showApiKeys.moderation
-															? t(
-																	'admin.hide_secret'
-																)
-															: t(
-																	'admin.show_secret'
-																)
-													}
-													onClick={ toggleShowApiKey }
-													edge="end"
-												>
-													{ showApiKeys.moderation ? (
-														<VisibilityOff />
-													) : (
-														<Visibility />
+										{ t( 'client.moderation_ai_cloud' ) }
+									</Alert>
+								) : (
+									<>
+										<Typography
+											variant="body2"
+											color="text.secondary"
+											sx={ { mb: 2 } }
+										>
+											{ t(
+												'client.moderation_ai_intro'
+											) }
+										</Typography>
+										{ aiNotice && (
+											<Alert
+												severity={ aiNotice.severity }
+												sx={ { mb: 2 } }
+												data-testid="qlc-settings-moderation-ai"
+												data-state={ aiClient.state }
+											>
+												{ t( aiNotice.messageKey ) }
+												{ aiNotice.unchecked &&
+													moderationConfig.enabled && (
+														<>
+															{ ' ' }
+															{ t(
+																'client.moderation_ai_unchecked'
+															) }
+														</>
 													) }
-												</IconButton>
-											</InputAdornment>
-										),
-									} }
-									inputProps={ {
-										maxLength: MAX_API_KEY_LENGTH,
-									} }
-								/>
-								<Typography
-									variant="caption"
-									color={
-										moderationConfig.apiKey?.length >
-										MAX_API_KEY_LENGTH
-											? 'error'
-											: 'textSecondary'
-									}
-									align="right"
-									display="block"
-									sx={ { mb: 2 } }
-								>
-									{ moderationConfig.apiKey?.length || 0 }/
-									{ MAX_API_KEY_LENGTH }
-								</Typography>
+												{ aiNotice.connectors &&
+													aiClient.connectorsUrl && (
+														<>
+															{ ' ' }
+															<Link
+																href={
+																	aiClient.connectorsUrl
+																}
+															>
+																{ t(
+																	'client.moderation_ai_connectors'
+																) }
+															</Link>
+														</>
+													) }
+											</Alert>
+										) }
+										<TextField
+											label={ t(
+												'client.moderation_model'
+											) }
+											fullWidth
+											variant="outlined"
+											size="small"
+											value={ modelValue }
+											onChange={ ( e ) =>
+												handleModelChange(
+													e.target.value.trim()
+												)
+											}
+											helperText={ t(
+												'client.moderation_model_help'
+											) }
+											inputProps={ { maxLength: 100 } }
+											sx={ { mb: 2 } }
+										/>
+									</>
+								) }
 								<FormControlLabel
 									control={
 										<Checkbox
@@ -498,8 +378,8 @@ const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 									}
 									className="client-form-control-label client-config-label"
 								/>
-								{ /* Port addition (D24): what happens to a comment when the provider gives no
-                                    verdict (an error, a timeout, an unreadable answer). */ }
+								{ /* Port addition (D24): what happens to a comment when the model gives no verdict
+                                    (an error, a timeout, an unreadable answer). */ }
 								<FormControlLabel
 									control={
 										<Checkbox
@@ -610,10 +490,7 @@ const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 									rows={ 10 }
 									value={
 										moderationConfig.prompt ||
-										DEFAULT_CONFIGS[
-											moderationConfig.provider
-										]?.prompt ||
-										''
+										DEFAULT_PROMPT
 									}
 									onChange={ ( e ) =>
 										handlePromptChange( e.target.value )
@@ -625,16 +502,9 @@ const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 									helperText={
 										isFormSubmitted &&
 										isModerationPromptInvalid
-											? ! moderationConfig.prompt?.trim()
-												? t(
-														'client.moderation_prompt_required'
-													)
-												: t(
-														'client.prompt_max_length',
-														{
-															max: MAX_PROMPT_LENGTH,
-														}
-													)
+											? t( 'client.prompt_max_length', {
+													max: MAX_PROMPT_LENGTH,
+												} )
 											: t(
 													'client.moderation_prompt_instructions'
 												)
@@ -783,27 +653,46 @@ const CommentsConfig = ( { config, setConfig, isFormSubmitted } ) => {
 					{ t( 'client.test_result' ) }
 				</DialogTitle>
 				<DialogContent>
-					<Box sx={ { textAlign: 'left' } }>
-						<Typography>
-							<strong>{ t( 'client.comment_approved' ) }:</strong>{ ' ' }
-							{ moderationResult.isApproved ? '✅ Yes' : '❌ No' }
-						</Typography>
-						<Typography sx={ { mt: 1 } }>
-							<strong>
-								{ t( 'client.moderation_response' ) }:
-							</strong>
-						</Typography>
-						<Box
-							sx={ {
-								bgcolor: 'action.hover',
-								padding: 1,
-								borderRadius: 1,
-								mt: 1,
-							} }
+					{ /* Nothing was asked: the AI Client could not answer, so there is no verdict to show. */ }
+					{ moderationResult.unavailable ? (
+						<Alert
+							severity="warning"
+							data-testid="qlc-settings-moderation-test-unavailable"
 						>
-							<Typography>{ moderationResult.reason }</Typography>
+							{ testNotice
+								? t( testNotice.messageKey )
+								: moderationResult.reason }{ ' ' }
+							{ t( 'client.moderation_ai_unchecked' ) }
+						</Alert>
+					) : (
+						<Box sx={ { textAlign: 'left' } }>
+							<Typography>
+								<strong>
+									{ t( 'client.comment_approved' ) }:
+								</strong>{ ' ' }
+								{ moderationResult.isApproved
+									? '✅ Yes'
+									: '❌ No' }
+							</Typography>
+							<Typography sx={ { mt: 1 } }>
+								<strong>
+									{ t( 'client.moderation_response' ) }:
+								</strong>
+							</Typography>
+							<Box
+								sx={ {
+									bgcolor: 'action.hover',
+									padding: 1,
+									borderRadius: 1,
+									mt: 1,
+								} }
+							>
+								<Typography>
+									{ moderationResult.reason }
+								</Typography>
+							</Box>
 						</Box>
-					</Box>
+					) }
 				</DialogContent>
 				<DialogActions>
 					<Button

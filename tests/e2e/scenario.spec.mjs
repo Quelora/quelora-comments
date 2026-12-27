@@ -5,9 +5,11 @@
  *
  * The scenario runs twice, each time on a new post. The second run turns the outside services on through the admin
  * API (stage 4 exit criteria; tests/e2e/lib/services.mjs): every new comment and reply passes a Turnstile captcha and
- * is scored by Perspective and moderated by OpenAI; A's comments the providers refuse are not published and the
- * widget says why; the reply and the mention reach A by e-mail, sent from the job queue. The providers are answered
- * by the site with recorded answers and Turnstile's script by the test, so nothing leaves the machine.
+ * is scored by Perspective and moderated by the language model of WordPress's AI Client (on a WordPress that has
+ * it; an older one lets the text pass); A's comments the providers refuse are not published and the widget says
+ * why; the reply and the mention reach A by e-mail, sent from the job queue. The providers are answered by the site
+ * with recorded answers, the language model by a provider that lives in the tests and Turnstile's script by the
+ * test, so nothing leaves the machine.
  *
  * Every step also checks that no request left the site's host (but Turnstile's script, which the test serves).
  */
@@ -15,6 +17,8 @@ import { test, expect } from '@playwright/test';
 import { MINT_PATH, Visitor } from './lib/browser.mjs';
 import { asMember, sql } from './lib/moderation.mjs';
 import {
+	AI_CLIENT,
+	AI_PROVIDER,
 	BLOCKED,
 	INSULT,
 	INSULT_REASON,
@@ -22,6 +26,7 @@ import {
 	TURNSTILE,
 	clearCaptures,
 	enableServices,
+	hasAiClient,
 	mails,
 	modelCalls,
 	outbound,
@@ -171,13 +176,14 @@ function journey( services ) {
 					service: 'perspective',
 					text: comment.text,
 				} );
+				// The language model is asked where WordPress has the AI Client.
 				expect(
 					answered.some(
 						( entry ) =>
-							entry.service === 'openai' &&
+							entry.service === AI_CLIENT &&
 							entry.text.includes( comment.text )
 					)
-				).toBe( true );
+				).toBe( hasAiClient() );
 			}
 			// The comment keeps its scores (decision D25): the recorded polite answer's toxicity.
 			expect(
@@ -195,19 +201,21 @@ function journey( services ) {
 	if ( services ) {
 		test( "A's comments the providers refuse are not published, and the widget says why", async () => {
 			const { run } = site();
-			const calls = modelCalls( 'OpenAI' );
+			const calls = modelCalls( AI_PROVIDER );
 			const refusals = [
 				// Perspective scores it as toxic: refused before the language model is asked.
 				[ `A rude text ${ TOXIC }, run ${ run }`, BLOCKED, 0 ],
+			];
+			if ( hasAiClient() ) {
 				// Perspective lets it pass and the language model rejects it, with its reason for the author.
-				[
+				refusals.push( [
 					`An unkind text ${ INSULT }, run ${ run }`,
 					INSULT_REASON,
 					1,
-				],
-			];
+				] );
+			}
 			for ( const [ text, message, asked ] of refusals ) {
-				const before = outbound( 'openai' ).length;
+				const before = outbound( AI_CLIENT ).length;
 				await a.page.locator( '#ql-input' ).click();
 				await a.page.keyboard.type( text );
 				const response = await a.answerTo(
@@ -221,7 +229,7 @@ function journey( services ) {
 				await expect(
 					a.page.locator( '.comment-error-message' ).first()
 				).toContainText( message );
-				expect( outbound( 'openai' ).length - before ).toBe( asked );
+				expect( outbound( AI_CLIENT ).length - before ).toBe( asked );
 				expect(
 					sql(
 						`SELECT COUNT(*) FROM ${ table(
@@ -233,9 +241,13 @@ function journey( services ) {
 				await a.page.locator( '#ql-input' ).fill( '' );
 			}
 
-			// Both texts passed the captcha first; the language model's tokens of the second are counted.
-			expect( outbound( 'turnstile' ) ).toHaveLength( 4 );
-			expect( modelCalls( 'OpenAI' ) ).toBe( calls + 1 );
+			// Every text passed the captcha first; the language model's tokens of the second are counted.
+			expect( outbound( 'turnstile' ) ).toHaveLength(
+				2 + refusals.length
+			);
+			expect( modelCalls( AI_PROVIDER ) ).toBe(
+				calls + refusals.length - 1
+			);
 		} );
 	}
 

@@ -22,7 +22,8 @@ use Quelora\Comments\Infrastructure\Settings\Site\SiteSettingsStore;
  * translation, language, captcha, authWidget, giphy, entityConfig) replace the site's, their secrets encrypted with
  * the site's key; a module the package does not carry, and the plugin's own `followers` (D89), stay as they are (the
  * plugin's `richContent`, D133, and `thread`, D146, are imported only from a package that carries them: the cloud's
- * never does); a masked secret keeps the stored one. `postConfig`, sanitized, is saved as the site's post
+ * never does); a masked secret keeps the stored one, and the cloud's AI moderation key is not imported: the site
+ * holds none (SiteDefaults::DISCARDED_KEYS). `postConfig`, sanitized, is saved as the site's post
  * configuration. Every other section is the cloud's (`login`, `cors`, push, e-mail, …) and is listed as left out. A
  * part the site's rules refuse is not saved and is named in the report; the rest of the import goes on.
  */

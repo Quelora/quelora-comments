@@ -10,12 +10,12 @@ namespace Quelora\Comments\Infrastructure\Settings\Site\Rules;
 
 use Quelora\Comments\Domain\Moderation\Llm\LlmOptions;
 use Quelora\Comments\Infrastructure\Settings\InvalidSettings;
-use Quelora\Comments\Infrastructure\Settings\JsValue;
 
 /**
  * `Client.methods.validateModeration`, plus rules of the plugin's own: `failClosed` (decision D24) and
- * `threadModeration` (specs/frontend-moderation.md §3.2) are booleans, and a `configJson.model` is a model name, since
- * it becomes part of a provider's request (and of Gemini's URL).
+ * `threadModeration` (specs/frontend-moderation.md §3.2) are booleans, and a `configJson.model` is a model name.
+ *
+ * An `apiKey` has no rule: it is never stored (SiteDefaults::DISCARDED_KEYS).
  */
 final class ModerationRules implements ModuleRules
 {
@@ -24,12 +24,6 @@ final class ModerationRules implements ModuleRules
      */
     public function check(array $module): void
     {
-        if (Limits::longerThan($module['apiKey'] ?? null, 255)) {
-            throw InvalidSettings::because('Moderation API key cannot exceed 255 characters');
-        }
-        if (JsValue::truthy($module['apiKeyCipher'] ?? null) && !is_string($module['apiKeyCipher'])) {
-            throw InvalidSettings::because('apiKeyCipher must be a string');
-        }
         if (Limits::longerThan($module['prompt'] ?? null, 5000)) {
             throw InvalidSettings::because('Moderation prompt cannot exceed 5000 characters');
         }

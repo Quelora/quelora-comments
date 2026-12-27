@@ -20,12 +20,14 @@ use Quelora\Comments\Infrastructure\Settings\JsValue;
  * The comment pipeline's language model check with the site's saved `moderation` settings (specs/services.md §6,
  * decisions D23 and D24).
  *
- * - Moderation off, or no API key: the text passes unchecked (the gate of §6.1).
+ * - Moderation off: the text passes unchecked (the gate of §6.1).
+ * - Nothing can answer (WordPress older than 7.0, AI turned off, no provider with text generation set up in
+ *   Settings → Connectors, or the site prevents the prompt): the text passes unchecked and nothing is logged, as with
+ *   moderation off. `failClosed` does not apply: no provider failed.
  * - The model rejects: the text is refused with the model's reason (specs/public-api.md §5.0 row 8).
- * - No verdict (the provider failed, timed out, answered something that is not a verdict, or the configuration names
- *   a provider the plugin does not know): logged, then the text passes (fail open, the default of D24) or, when the
- *   site turned `failClosed` on, ModerationFailure refuses it with `Error analyzing moderation`. The log line names
- *   the provider's failure only: no text, no author, no key.
+ * - No verdict (the provider failed, timed out or answered something that is not a verdict): logged, then the text
+ *   passes (fail open, the default of D24) or, when the site turned `failClosed` on, ModerationFailure refuses it
+ *   with `Error analyzing moderation`. The log line names the provider's failure only: no text, no author.
  */
 final class SiteContentModerator implements ContentModerator
 {
@@ -36,9 +38,9 @@ final class SiteContentModerator implements ContentModerator
     private Closure $log;
 
     /**
-     * @param ModerationAnalysis       $analysis The moderation service with its providers.
-     * @param Closure(): array<mixed>  $config   Reads the saved `moderation` module, its key in plaintext; called on
-     *                                           each check, so a request that never moderates never decrypts.
+     * @param ModerationAnalysis       $analysis The moderation service.
+     * @param Closure(): array<mixed>  $config   Reads the saved `moderation` module; called on each check, so a
+     *                                           request that never moderates never reads it.
      * @param Closure(string): void    $log      Receives a line about a missing verdict (error_log in production).
      */
     public function __construct(private ModerationAnalysis $analysis, Closure $config, Closure $log)
@@ -53,13 +55,16 @@ final class SiteContentModerator implements ContentModerator
     public function moderate(string $text, string $postPrompt): ModerationVerdict
     {
         $config = ($this->config)();
-        $key = $config['apiKey'] ?? null;
-        if (!JsValue::truthy($config['enabled'] ?? null) || !is_string($key) || '' === $key) {
+        if (!JsValue::truthy($config['enabled'] ?? null)) {
             return new ModerationVerdict(true);
         }
         $result = $this->analysis->moderate($text, $config, $postPrompt);
         if (null !== $result->isRejected) {
             return new ModerationVerdict(!$result->isRejected, $result->reason);
+        }
+        if (null !== $result->unavailable) {
+            // Nothing was asked: not a failure, so neither a log line nor `failClosed`.
+            return new ModerationVerdict(true);
         }
 
         $closed = true === ($config['failClosed'] ?? null);

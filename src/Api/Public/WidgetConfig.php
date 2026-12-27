@@ -13,6 +13,7 @@ use Quelora\Comments\Domain\Identity\WordPressAuthUrls;
 use Quelora\Comments\Extensions\ExtensionPoints;
 use Quelora\Comments\Infrastructure\Settings\Post\SitePostConfigStore;
 use Quelora\Comments\Infrastructure\Settings\Site\SiteSettingsStore;
+use Quelora\Comments\Integrations\AiClient\WordPressAiClient;
 use Quelora\Comments\Integrations\Giphy\GifSwitch;
 use Quelora\Comments\Integrations\WebPush\PushKeys;
 use stdClass;
@@ -204,7 +205,7 @@ final class WidgetConfig
             'network' => self::NETWORK,
         ];
         // Absent = off (specs/frontend-moderation.md §3.3): the cloud's `/config` has no such key.
-        if ($settings->moderation()->threadModerationOn()) {
+        if ($settings->moderation()->threadModerationOn(WordPressAiClient::present())) {
             $body['moderation'] = ['frontend' => true];
         }
         $thread = $settings->thread()->forWidget();

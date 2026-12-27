@@ -18,7 +18,10 @@
  * the network. The answers are the recorded ones of the PHPUnit suites (tests/fixtures/), picked by the request:
  *
  * - Perspective scores a text holding `e2e-toxic` as toxic, any other text as polite.
- * - The language models (OpenAI, Grok, DeepSeek, Gemini) reject a text holding `e2e-insult` and approve the rest.
+ * - The language model is asked through WordPress's AI Client, on a WordPress that has it (7.0 or later): its
+ *   provider is the one that lives in the PHPUnit suites (tests/integration/Integrations/AiClient/FakeAiProvider.php),
+ *   set up in every request, which rejects a text holding `e2e-insult` and approves the rest. On an older WordPress
+ *   nothing can answer and the AI moderation lets every text pass.
  * - Turnstile's `siteverify` answers as Cloudflare documents for its test secret keys: `1x…AA` accepts any token,
  *   `2x…AA` refuses it, `3x…AA` reports a spent token; any other secret is refused as invalid. The recorded answers
  *   name the synthetic host `example.test`, which the `quelora_comments_captcha_hostnames` filter accepts here.
@@ -157,7 +160,7 @@ add_action('pre_get_posts', static function (WP_Query $query): void {
 $quelora_e2e_classic = isset($_GET['quelora-e2e-classic']);
 add_filter('use_block_editor_for_post', static fn (bool $use): bool => $quelora_e2e_classic ? false : $use);
 
-// A comment text holding the first word is scored as toxic; one holding the second is rejected by the language models.
+// A comment text holding the first word is scored as toxic; one holding the second is rejected by the language model.
 $quelora_e2e_toxic = 'e2e-toxic';
 $quelora_e2e_insult = 'e2e-insult';
 
@@ -205,7 +208,6 @@ add_filter(
         string $url
     ) use (
         $quelora_e2e_toxic,
-        $quelora_e2e_insult,
         $quelora_e2e_log,
         $quelora_e2e_answer
     ) {
@@ -214,24 +216,7 @@ add_filter(
         $body = is_string($args['body'] ?? null) ? $args['body'] : '';
         $json = json_decode($body, true);
         $json = is_array($json) ? $json : [];
-        $chat = ['api.openai.com' => 'openai', 'api.x.ai' => 'grok', 'api.deepseek.com' => 'deepseek'];
 
-        if (isset($chat[$host])) {
-            $messages = is_array($json['messages'] ?? null) ? $json['messages'] : [];
-            $last = end($messages);
-            $text = is_array($last) && is_string($last['content'] ?? null) ? $last['content'] : '';
-            $quelora_e2e_log('quelora_e2e_outbound', ['service' => $chat[$host], 'text' => $text]);
-            $verdict = str_contains($text, $quelora_e2e_insult) ? 'rejected' : 'approved';
-
-            return $quelora_e2e_answer('llm/' . $chat[$host] . '-' . $verdict . '.json');
-        }
-        if ('generativelanguage.googleapis.com' === $host) {
-            $text = (string) ($json['contents'][0]['parts'][0]['text'] ?? '');
-            $quelora_e2e_log('quelora_e2e_outbound', ['service' => 'gemini', 'text' => $text]);
-            $verdict = str_contains($text, $quelora_e2e_insult) ? 'rejected' : 'approved';
-
-            return $quelora_e2e_answer('llm/gemini-' . $verdict . '.json');
-        }
         if ('commentanalyzer.googleapis.com' === $host) {
             $text = (string) ($json['comment']['text'] ?? '');
             $quelora_e2e_log('quelora_e2e_outbound', ['service' => 'perspective', 'text' => $text]);
@@ -376,6 +361,25 @@ spl_autoload_register(static function (string $class): void {
         }
     }
 });
+
+// The language model: the AI provider of the PHPUnit suites, registered in WordPress's AI Client and set up, as a
+// provider plugin and its connector would be (after core listed the site's connectors: the stand-in is none of
+// them). Each request it answers is listed with the prompt it carried.
+add_action('init', static function () use ($quelora_e2e_insult, $quelora_e2e_log): void {
+    if (!function_exists('wp_ai_client_prompt')) {
+        return;
+    }
+    \Quelora\Comments\Tests\Integration\Integrations\AiClient\FakeAiProvider::answers(
+        static function (string $prompt) use ($quelora_e2e_insult, $quelora_e2e_log): string {
+            $quelora_e2e_log('quelora_e2e_outbound', ['service' => 'ai-client', 'text' => $prompt]);
+
+            return str_contains($prompt, $quelora_e2e_insult)
+                ? '{"verdict":"Comment Rejected","reason":"The comment insults another reader."}'
+                : '{"verdict":"Comment Approved","reason":""}';
+        },
+        [208, 12, 220]
+    );
+}, 16);
 
 if ('1' === get_option('quelora_e2e_cloud')) {
     add_action('plugins_loaded', static function (): void {

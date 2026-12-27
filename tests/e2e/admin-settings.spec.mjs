@@ -364,9 +364,9 @@ test.describe( 'admin settings', GLOBAL_STATE, () => {
 		page,
 	} ) => {
 		// The toxicity form has no key, so Perspective is not called and the test reports a failure; the language
-		// model request is answered by the end-to-end site with a synthetic approval (tests/e2e/site/mu-plugin.php),
-		// so nothing leaves the test site. What matters here is that each test reaches its route with the form's
-		// settings and shows the answer.
+		// model is asked through WordPress's AI Client, whose provider on the end-to-end site lives in the tests and
+		// approves (tests/e2e/site/mu-plugin.php), so nothing leaves the test site. What matters here is that each
+		// test reaches its route with the form's settings and shows the answer.
 		await page.goto( `${ SETTINGS }&section=toxicity` );
 		await page.getByLabel( 'Toxicity enabled' ).check();
 		await page.getByRole( 'tab', { name: /thresholds/i } ).click();
@@ -388,8 +388,10 @@ test.describe( 'admin settings', GLOBAL_STATE, () => {
 		await expect( page.getByText( 'Test Failed' ) ).toBeVisible();
 
 		await page.goto( `${ SETTINGS }&section=moderation` );
+		// No provider and no key of the plugin's own: they are the site's, in Settings → Connectors.
+		await expect( page.getByLabel( 'API Key' ) ).toHaveCount( 0 );
+		await expect( page.getByLabel( 'Provider' ) ).toHaveCount( 0 );
 		await page.getByLabel( 'Moderation enabled' ).check();
-		await page.getByLabel( 'API Key' ).fill( 'not-a-real-key' );
 		await page.getByRole( 'tab', { name: 'Prompt' } ).click();
 		await page.getByRole( 'button', { name: 'Test Moderation' } ).click();
 		const dialog = page.getByRole( 'dialog' );
@@ -402,9 +404,14 @@ test.describe( 'admin settings', GLOBAL_STATE, () => {
 		expect( moderated.status() ).toBe( 200 );
 		expect( moderated.request().postDataJSON().config ).toMatchObject( {
 			enabled: true,
-			apiKey: 'not-a-real-key',
 		} );
-		await expect( dialog ).toContainText( 'Comment Approved' );
+		// A WordPress older than 7.0 has no AI Client: the test says that nothing can answer.
+		const { unavailable } = await moderated.json();
+		await expect( dialog ).toContainText(
+			unavailable
+				? 'WordPress 7.0 or later is needed.'
+				: 'Comment Approved'
+		);
 	} );
 
 	test( 'shows the server’s field errors under the GIF fields', async ( {

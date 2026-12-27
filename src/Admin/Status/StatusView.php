@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Quelora\Comments\Admin\Status;
 
 use Quelora\Comments\Admin\NativeImportAction;
+use Quelora\Comments\Domain\Moderation\Llm\AiClient;
 use Quelora\Comments\Infrastructure\Crypto\WordPressKeySource;
 use Quelora\Comments\Infrastructure\Http\ClientIp;
 use Quelora\Comments\Infrastructure\Jobs\JobStatus;
@@ -45,6 +46,9 @@ final class StatusView
         $this->cache($report);
         $this->clientAddress($report);
         $this->jobs($report);
+        if (null !== $report->aiModeration) {
+            $this->aiModeration($report->aiModeration);
+        }
         $this->encryption($report);
         if (null !== $report->import) {
             $this->import($report->import);
@@ -315,6 +319,30 @@ final class StatusView
             esc_html($this->when($report->nextPurgeRun)),
         ];
         $this->table(__('Background jobs', 'quelora-comments'), $rows);
+    }
+
+    /**
+     * AI moderation while it is on: whether WordPress's AI Client can answer, and what is missing when it cannot.
+     * Comments are then published unchecked, which the administrator would not notice otherwise.
+     */
+    private function aiModeration(string $state): void
+    {
+        $missing = match ($state) {
+            AiClient::READY => null,
+            AiClient::NEEDS_WORDPRESS => __('WordPress 7.0 or later is needed.', 'quelora-comments'),
+            AiClient::DISABLED => __('AI is turned off on this site.', 'quelora-comments'),
+            AiClient::PREVENTED => __('The site prevents the requests to the AI Client.', 'quelora-comments'),
+            default => __(
+                'No AI provider with text generation is set up in Settings → Connectors.',
+                'quelora-comments'
+            ),
+        };
+        $value = null === $missing
+            ? esc_html__('On: the WordPress AI Client answers', 'quelora-comments')
+            : esc_html__('On, but nothing can answer', 'quelora-comments') . '<p class="description">'
+                . esc_html($missing) . ' '
+                . esc_html__('New comments are published without the AI check.', 'quelora-comments') . '</p>';
+        $this->table(__('AI moderation', 'quelora-comments'), [[esc_html__('State', 'quelora-comments'), $value]]);
     }
 
     private function encryption(StatusReport $report): void

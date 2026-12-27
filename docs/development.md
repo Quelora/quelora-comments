@@ -194,8 +194,8 @@ so release zips and PHP-only checkouts work without Node: after changing `admin-
   hours are counted from the stored comments, likes and shares (`HourlyActivityQuery`; a like taken back is no
   longer counted, and `likesRemoved` is always 0), indexed by `created_at` (migration 3). A range longer than 366
   days is cut to its last 366. Token usage is kept per UTC day, provider, model and task in the
-  `quelora_comments_token_usage` option for 400 days (`src/Domain/Moderation/TokenUsage.php`); the language model
-  providers record it after every request that reports tokens. There is no geographic data and no map.
+  `quelora_comments_token_usage` option for 400 days (`src/Domain/Moderation/TokenUsage.php`); the AI moderation
+  records it after every request that reports tokens. There is no geographic data and no map.
 - The Jobs tab (`admin-app/src/pages/JobsPage.jsx`, components in `admin-app/src/components/Jobs/`) lists the
   plugin's background jobs with `GET /admin/jobs`: the daily activity purge, which a switch turns off and on
   (`PATCH /admin/jobs/activity-purge`; off, its WP-Cron event is removed and the `quelora_comments_jobs` option
@@ -255,8 +255,10 @@ turns avatars back on; users and posts stay for inspection. The scenario: A logs
 mention, likes, reports and bookmarks, A reads the notifications, edits within the window and deletes, including a
 comment with a reply, which stays as a placeholder over the reply. The scenario runs a second time, on a post of its
 own, with the outside services turned on through the admin API (`tests/e2e/lib/services.mjs`): a Turnstile captcha
-with Cloudflare's test keys, Perspective scoring and OpenAI moderation. Every comment then passes the captcha and is
-scored and moderated; a toxic text and one the model rejects are not published and the widget shows why; the reply
+with Cloudflare's test keys, Perspective scoring and AI moderation (through WordPress's AI Client, with a provider
+that lives in the tests; on a WordPress older than 7.0 the model is not asked). Every comment then passes the
+captcha and is scored and moderated; a toxic text and one the model rejects are not published and the widget shows
+why; the reply
 and the mention reach A by e-mail when the job queue runs, and B, who acted, gets none; a comment sent without a
 captcha token is refused. Nothing leaves the machine: the must-use plugin answers each provider with the recorded
 answers of `tests/fixtures/`, lists the requests and catches every e-mail (`pre_wp_mail`) in options the test reads,
@@ -344,31 +346,46 @@ them.
 
 ## LLM moderation
 
-With moderation on in the settings and an API key, every new comment, reply and edit on a post whose content
-moderation is on is sent to the selected language model before it is stored (`src/Domain/Moderation/Llm/`: OpenAI,
-Grok, DeepSeek and Gemini, through `wp_remote_post`; `Deep` and `DeepSeek` both select DeepSeek). The prompt is the
-site's (the settings screen's default when empty), every `{text}` replaced by the comment, followed by the post's
-own rules as `\nAdditional rules for this article: …` when the post has some. The model is asked for a structured
-verdict, `{"verdict": "Comment Approved" | "Comment Rejected", "reason": "…"}`, through a system message and each
-service's structured output mode; the bare phrase `Comment Approved` or `Comment Rejected` is also accepted, anything
-else is no verdict. A rejection refuses the text with the original 500 and the model's reason as the message (or
-`Comment Rejected` when it gave none). Without a verdict (HTTP error, timeout, unreadable answer, a provider the
-plugin does not know) the comment is accepted and one line naming the failure (no text, author or key) goes to the
-PHP error log; with "Reject comments without a verdict" (`moderation.failClosed`) it is refused with
-`Error analyzing moderation` instead. An edit's permission and time limit are checked before the provider is asked.
+The model is asked through WordPress's own AI Client (`wp_ai_client_prompt()`, WordPress 7.0 or later;
+`src/Integrations/AiClient/WordPressAiClient.php` behind the `AiClient` interface of `src/Domain/Moderation/Llm/`).
+The plugin has no AI provider, no AI key and no AI address of its own (WordPress.org review of 2026-12-27): the site
+owner sets a provider up in Settings → Connectors (`wp-admin/options-connectors.php`), and the request goes to the
+provider the AI Client chooses among those that generate text. The stored `moderation` module keeps the shape of
+Quelora Cloud's document, so `provider` is still there and selects nothing; an `apiKey` is never stored: it is
+dropped on save and on import from the cloud, and migration 14 (`DropModerationApiKey`) deletes the one an earlier
+version stored.
 
-Default models, editable in the Model field (`configJson.model`): OpenAI `gpt-6-luna`, Grok
-`grok-4.20-0309-non-reasoning`, DeepSeek `deepseek-flash`, Gemini `gemini-3.1-flash-lite`. Other parameters come from
-`configJson`: `max_tokens` (OpenAI sends it as `max_completion_tokens`; Gemini reads `maxOutputTokens`),
-`temperature` (and Gemini's `topP`, `topK`) only when set, OpenAI's `reasoning_effort` (default `none`), DeepSeek's
-`thinking` (default disabled), Gemini's `thinkingConfig`; a `null` value leaves a default parameter out. A request
-waits `configJson.timeout` milliseconds (the settings screen proposes 5000), at most 10 seconds, and a 429 or 5xx
-answer is retried once after half a second within the same time. Gemini gets its key in the `x-goog-api-key` header,
-never in the URL. The tokens of every answered request are counted per UTC day, provider and model. The settings
-test (`POST /admin/client/moderation`) runs the real provider on the unsaved form and shows its verdict and reason,
-or `Error moderating with the provider.` followed by what went wrong. Tests replay the providers' answers from
-`tests/fixtures/llm/` and never reach them; the end-to-end site answers any provider request locally, and the
-integration bootstrap fails any request a test did not answer, so no test can reach the network.
+With moderation on in the settings, every new comment, reply and edit on a post whose content moderation is on is
+sent to the model before it is stored. The prompt is the site's (the settings screen's default when empty), every
+`{text}` replaced by the comment, followed by the post's own rules as `\nAdditional rules for this article: …` when
+the post has some. The model is asked for a structured verdict,
+`{"verdict": "Comment Approved" | "Comment Rejected", "reason": "…"}`, through a system instruction and a JSON
+response with a schema (`VerdictFormat`); the bare phrase `Comment Approved` or `Comment Rejected` is also accepted,
+anything else is no verdict. A rejection refuses the text with the original 500 and the model's reason as the message
+(or `Comment Rejected` when it gave none). Without a verdict (the provider's error, a timeout, an unreadable answer)
+the comment is accepted and one line naming the failure (no text, author, key or provider message) goes to the PHP
+error log; with "Reject comments without a verdict" (`moderation.failClosed`) it is refused with
+`Error analyzing moderation` instead. An edit's permission and time limit are checked before the model is asked.
+
+Where the AI Client cannot answer, the text passes unchecked: it is not a failure, so nothing is logged and
+`failClosed` does not apply. The states (`AiClient`): `needs_wordpress` (WordPress older than 7.0), `disabled` (AI
+turned off: `WP_AI_SUPPORT` or the `wp_supports_ai` filter), `no_provider` (no provider with text generation and
+JSON output set up) and `prevented` (the `wp_ai_client_prevent_prompt` filter). The settings screen shows the state
+(`GET /admin/settings/ai-moderation`, `manage_options`), with a link to Settings → Connectors when no provider is set
+up, and Quelora → Status says when AI moderation is on but nothing can answer. `ModerationSettings::active()` is the
+cheap check the widget's configuration uses: the module is on and the AI Client exists with AI turned on.
+
+Parameters come from `configJson`: `max_tokens` (1000 by default), `timeout` in milliseconds (5000 by default, at
+most 10 seconds: a visitor waits for the answer) and, optionally, `model`, the Model field: the model the AI Client
+is asked to prefer; when the site has no such model, or the field is empty, the AI Client chooses. A request is sent
+once. The tokens of every answered request are counted per UTC day under the provider and model the AI Client
+reports, and each request sent counts as one call of the Usage tab. The settings test
+(`POST /admin/client/moderation`) asks the site's real provider with the unsaved form and shows its verdict and
+reason, or `Error moderating with the provider.` followed by what went wrong; when nothing can answer, the answer
+says so and carries `unavailable` with the state. The integration tests run against the real AI Client of the
+WordPress under test with a provider that lives in the tests
+(`tests/integration/Integrations/AiClient/FakeAiProvider.php`); the end-to-end site sets the same provider up, and
+the integration bootstrap fails any request a test did not answer, so no test can reach the network.
 
 ## Disallowed comment keys
 

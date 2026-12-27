@@ -12,6 +12,8 @@ use Quelora\Comments\Infrastructure\Database\TableRegistry;
 use Quelora\Comments\Infrastructure\Settings\Post\SitePostConfigStore;
 use Quelora\Comments\Infrastructure\Settings\Site\SiteSettingsStore;
 use Quelora\Comments\Infrastructure\Settings\WordPressOptionStore;
+use Quelora\Comments\Tests\Integration\Integrations\AiClient\FakeAiProvider;
+use WordPress\AiClient\Providers\Http\Exception\NetworkException;
 use WP_Error;
 use WP_REST_Response;
 
@@ -54,6 +56,7 @@ final class AkismetTest extends CommentsTestCase
 
     public function tear_down(): void
     {
+        FakeAiProvider::reset();
         ini_set('error_log', $this->previousLog);
         if (is_file($this->log)) {
             unlink($this->log);
@@ -245,24 +248,26 @@ final class AkismetTest extends CommentsTestCase
         (new SiteSettingsStore(new WordPressOptionStore(), new SecretCipher(new WordPressKeySource())))->save([
             'moderation' => [
                 'enabled' => true,
-                'provider' => 'OpenAI',
-                'apiKey' => 'test-openai-key',
                 'prompt' => 'Review "{text}".',
-                'configJson' => ['model' => 'gpt-6-luna', 'timeout' => 5000],
+                'configJson' => ['timeout' => 5000],
                 'failClosed' => true,
             ],
         ]);
+        // The model of a provider that lives in the tests, through WordPress's AI Client; its request fails.
+        FakeAiProvider::answers(new NetworkException('cURL error 28: Operation timed out'));
         $this->configurePost('{"moderation":{"enable_content_moderation":true}}');
         $this->nameProfile(self::SPAM_AUTHOR);
         $this->assertSame(self::BLOCKED, $this->body($this->create('Buy cheap watches now')));
-        $this->assertSame(['rest.akismet.com'], $this->hosts(), 'Spam spends no language model request.');
+        $this->assertSame(['rest.akismet.com'], $this->hosts());
+        $this->assertSame([], FakeAiProvider::$requests, 'Spam spends no language model request.');
 
         $this->requests = [];
         $this->nameProfile('Fixture');
         $refused = $this->create('A perfectly friendly text');
         // The model's request fails, and this site fails closed: proof that the model was asked.
         $this->assertSame(['message' => 'Error analyzing moderation'], $this->body($refused));
-        $this->assertSame(['rest.akismet.com', 'api.openai.com'], $this->hosts());
+        $this->assertSame(['rest.akismet.com'], $this->hosts());
+        $this->assertSame(['Review "A perfectly friendly text".'], array_column(FakeAiProvider::$requests, 'prompt'));
     }
 
     /**

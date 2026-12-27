@@ -55,11 +55,6 @@ final class SiteConfigRulesTest extends TestCase
         ];
 
         // Moderation.
-        yield 'moderation key' => [
-            ['moderation' => ['apiKey' => str_repeat('k', 256)]],
-            'Moderation API key cannot exceed 255 characters',
-        ];
-        yield 'moderation cipher' => [['moderation' => ['apiKeyCipher' => 5]], 'apiKeyCipher must be a string'];
         yield 'moderation prompt' => [
             ['moderation' => ['prompt' => str_repeat('p', 5001)]],
             'Moderation prompt cannot exceed 5000 characters',
@@ -336,7 +331,9 @@ final class SiteConfigRulesTest extends TestCase
         yield 'deterministic placement skips the selector rules' => [
             ['entityConfig' => ['goTo' => false, 'interactionPlacement' => ['deterministic' => true]]],
         ];
-        yield 'a numeric key has no length' => [['moderation' => ['apiKey' => 12345]]];
+        // The moderation key is never stored (SiteDefaults::DISCARDED_KEYS): whatever comes is accepted and dropped.
+        yield 'a moderation key of any length' => [['moderation' => ['apiKey' => str_repeat('k', 256)]]];
+        yield 'a moderation key that is not text' => [['moderation' => ['apiKey' => 12345, 'apiKeyCipher' => 5]]];
         yield 'empty configJson from the dashboard' => [['moderation' => ['configJson' => '']]];
         yield 'fail closed and a model name' => [
             ['moderation' => ['failClosed' => true, 'configJson' => ['model' => 'ft:gpt-4.1-mini:org:x:1']]],

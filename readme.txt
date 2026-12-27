@@ -45,8 +45,8 @@ site's server unless the text says the visitor's browser. Keys are the site's ow
 go only to their service. The provider tests in Quelora → Settings send the text an administrator
 types to the chosen toxicity or moderation service. While the site is in cloud mode (see "Quelora Cloud"), Quelora
 Cloud calls the captcha, toxicity, AI moderation, translation and GIF search services instead of the site, with the
-settings and keys saved in Quelora → Settings, and Akismet is not used. Addresses in the code that nothing contacts:
-see the FAQ.
+settings and keys saved in Quelora → Settings (the AI key is entered in Quelora Cloud), and Akismet is not used.
+Addresses in the code that nothing contacts: see the FAQ.
 
 = Quelora Cloud availability =
 Only when an administrator presses "Check availability" in Quelora → Cloud, or connects, the site reads
@@ -124,20 +124,11 @@ Used when toxicity scoring is on with Detoxifi. Detoxifi is a scoring service th
 text and language of each new comment, reply and edit, with the key when one is set, go to the address the
 administrator entered, and to no other service. Its terms and privacy policy are those of whoever runs that address.
 
-= OpenAI, Google Gemini, xAI Grok, DeepSeek (AI moderation) =
-Used when AI moderation is on with one of these providers and a post's AI moderation is on. The text of each new
-comment, reply and edit on that post, inside the site's moderation prompt and the post's own rules, is sent with the
-site's key to the chosen provider only:
-
-* OpenAI (api.openai.com): https://openai.com. Terms: https://openai.com/policies/terms-of-use/. Privacy policy:
-  https://openai.com/policies/privacy-policy/.
-* Google Gemini (generativelanguage.googleapis.com): terms https://ai.google.dev/gemini-api/terms, privacy policy
-  https://policies.google.com/privacy.
-* xAI Grok (api.x.ai): https://x.ai. Terms: https://x.ai/legal/terms-of-service. Privacy policy:
-  https://x.ai/legal/privacy-policy.
-* DeepSeek (api.deepseek.com): https://www.deepseek.com. Terms:
-  https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html. Privacy policy:
-  https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html.
+= WordPress AI Client (AI moderation) =
+Used when AI moderation is on for the site and the post, on WordPress 7.0 or later with an AI provider set up in
+Settings → Connectors: the text of each new comment, reply and edit on that post, inside the site's moderation
+prompt and the post's own rules, goes through WordPress's AI Client to that provider, whose terms and privacy
+policy apply. The plugin holds no AI key and contacts no AI service of its own.
 
 = Google Cloud Translation (translation and language detection) =
 Used when translation is on: the text of a comment a member asks to translate, and the member's language, are sent

@@ -5,6 +5,9 @@
  *
  * - The site answers every provider request with a recorded answer (tests/e2e/site/mu-plugin.php) and lists it in
  *   the `quelora_e2e_outbound` option; it catches every e-mail in `quelora_e2e_mails`.
+ * - The language model is asked through WordPress's AI Client, whose provider on the site is one that lives in the
+ *   tests. A WordPress older than 7.0 has no AI Client: there the AI moderation asks nothing and lets every text
+ *   pass (hasAiClient()).
  * - The browsers get Cloudflare Turnstile's script from the test, never from Cloudflare: a stand-in with Turnstile's
  *   client API that answers each challenge with Cloudflare's dummy token, as its test site keys do.
  */
@@ -26,6 +29,12 @@ export const TURNSTILE = {
 /** Words that make the recorded providers refuse a text (tests/e2e/site/mu-plugin.php). */
 export const TOXIC = 'e2e-toxic';
 export const INSULT = 'e2e-insult';
+
+/** The name of the tests' AI provider, as the token usage records it (FakeAiProvider::NAME). */
+export const AI_PROVIDER = 'Tests AI';
+
+/** The service the language model's requests are listed under. */
+export const AI_CLIENT = 'ai-client';
 
 /** What the providers' recorded refusals make the API answer. */
 export const BLOCKED =
@@ -161,11 +170,29 @@ export function mails() {
 	return option( MAILS ) || [];
 }
 
+/** Whether the site's WordPress has the AI Client, once known. */
+let aiClient;
+
+/**
+ * Whether the site's WordPress has the AI Client (7.0 or later). Without it the AI moderation asks nothing and lets
+ * every text pass.
+ *
+ * @return {boolean} Whether a language model can be asked.
+ */
+export function hasAiClient() {
+	aiClient ??=
+		wp( [
+			'eval',
+			'echo function_exists( "wp_ai_client_prompt" ) ? "yes" : "no";',
+		] ) === 'yes';
+	return aiClient;
+}
+
 /**
  * The language model requests a provider's moderation counted so far (src/Domain/Moderation/TokenUsage.php: per
  * day, `<provider>\t<model>\t<task>` → `[prompt, completion, total, calls]`).
  *
- * @param {string} provider The provider's name, such as `OpenAI`.
+ * @param {string} provider The provider's name, as the AI Client gives it (AI_PROVIDER).
  * @return {number} The number of calls over all the days kept.
  */
 export function modelCalls( provider ) {
@@ -193,9 +220,9 @@ export function runJobs() {
 
 /**
  * Turns the services on as an administrator, through the admin API as the settings screens do (S1, changed, sent
- * back to S2): Turnstile with Cloudflare's test keys; Perspective scoring and OpenAI moderation, each with a synthetic
- * key, on every post through the comment defaults. E-mail notifications need no switch: members receive them unless
- * they turn them off.
+ * back to S2): Turnstile with Cloudflare's test keys; Perspective scoring, with a synthetic key, and AI moderation,
+ * which has no key of its own, on every post through the comment defaults. E-mail notifications need no switch:
+ * members receive them unless they turn them off.
  *
  * @param {import('@playwright/test').Browser} browser The browser.
  */
@@ -243,8 +270,6 @@ export async function enableServices( browser ) {
 			config.moderation = {
 				...config.moderation,
 				enabled: true,
-				provider: 'OpenAI',
-				apiKey: 'e2e-openai-key',
 				failClosed: false,
 			};
 			postConfig.moderation = {

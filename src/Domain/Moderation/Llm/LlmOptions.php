@@ -15,9 +15,6 @@ use Quelora\Comments\Domain\Moderation\ModerationFailure;
 /**
  * Reads the model parameters of a `configJson` object (specs/services.md §6.4) as the original providers did:
  * `parseInt(x || default, 10)` and `parseFloat(x || default)`, so a configured 0 falls back to the default.
- *
- * Sampling parameters (`temperature`, `topP`, `topK`) are sent only when configured: the original's defaults
- * (0.7, 0.9, 40) are refused or ignored by the reasoning models the providers serve today (decision D24).
  */
 final class LlmOptions
 {
@@ -28,8 +25,8 @@ final class LlmOptions
     public const MIN_TIMEOUT = 1.0;
 
     /**
-     * Model names the providers accept: letters, digits and `._:-` (fine-tuned OpenAI models hold colons), at most
-     * 100 characters. Anything else never reaches a URL or a request.
+     * Model names accepted: letters, digits and `._:-` (fine-tuned models hold colons), at most 100 characters.
+     * Anything else never reaches a request.
      */
     private const MODEL = '/^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/D';
 
@@ -37,8 +34,7 @@ final class LlmOptions
     private const LEADING_NUMBER = '/^\s*[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/';
 
     /**
-     * The configured `model`, or the provider's default when it is missing or empty (the original's
-     * `configJson.model || default`).
+     * The configured `model`, or $default when it is missing or empty (the original's `configJson.model || default`).
      *
      * @param array<mixed> $configJson
      * @throws ModerationFailure When the configured name is not a model name.
@@ -74,21 +70,6 @@ final class LlmOptions
         $number = self::number($configJson[$key] ?? null);
 
         return null === $number || (int) $number < 1 ? $default : (int) $number;
-    }
-
-    /**
-     * A sampling parameter when configured as a number (or a string starting with one), else null: not sent.
-     *
-     * @param array<mixed> $configJson
-     */
-    public static function optional(array $configJson, string $key): int|float|null
-    {
-        $number = self::number($configJson[$key] ?? null);
-        if (null === $number) {
-            return null;
-        }
-
-        return floor($number) === $number && abs($number) < PHP_INT_MAX ? (int) $number : $number;
     }
 
     /**

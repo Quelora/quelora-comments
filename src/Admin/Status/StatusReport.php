@@ -39,6 +39,9 @@ final class StatusReport
      * @param list<string>       $forwardingHeaders The forwarding headers (X-Forwarded-For, …) of the request that
      *                                              shows the screen (finding S-10).
      * @param bool               $clientIpFiltered  Whether the `quelora_comments_client_ip` filter is used.
+     * @param string|null        $aiModeration      Whether WordPress's AI Client can answer the AI moderation (one
+     *                                              of AiClient's states) while this site moderates with it; null
+     *                                              while it does not.
      */
     public function __construct(
         public string $version,
@@ -59,7 +62,8 @@ final class StatusReport
         public ?ImportStatus $import = null,
         public ?CloudSummary $cloud = null,
         public array $forwardingHeaders = [],
-        public bool $clientIpFiltered = false
+        public bool $clientIpFiltered = false,
+        public ?string $aiModeration = null
     ) {
     }
 }

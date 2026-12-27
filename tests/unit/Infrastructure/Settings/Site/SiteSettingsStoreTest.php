@@ -21,7 +21,7 @@ use Quelora\Comments\Tests\Unit\Doubles\InMemoryOptionStore;
  */
 final class SiteSettingsStoreTest extends TestCase
 {
-    private const KEY = 'sk-moderation-plaintext';
+    private const KEY = 'translation-key-plaintext';
 
     private InMemoryOptionStore $options;
     private FixedKeySource $keys;
@@ -48,7 +48,7 @@ final class SiteSettingsStoreTest extends TestCase
     public function testStoresSecretsEncryptedAndReturnsThemMasked(): void
     {
         $settings = $this->store->save([
-            'moderation' => ['enabled' => true, 'provider' => 'OpenAI', 'apiKey' => self::KEY],
+            'translation' => ['enabled' => true, 'provider' => 'Google Translate', 'apiKey' => self::KEY],
             'toxicity' => ['providerDetails' => ['Perspective' => ['apiKey' => 'perspective-key', 'url' => '']]],
         ]);
 
@@ -57,19 +57,94 @@ final class SiteSettingsStoreTest extends TestCase
         self::assertStringNotContainsString('perspective-key', $raw);
         $stored = json_decode($raw, true);
         self::assertIsArray($stored);
-        self::assertArrayNotHasKey('apiKey', $stored['moderation']);
-        self::assertMatchesRegularExpression('/^[0-9a-f]{32}:[0-9a-f]+$/', $stored['moderation']['apiKeyCipher']);
+        self::assertArrayNotHasKey('apiKey', $stored['translation']);
+        self::assertMatchesRegularExpression('/^[0-9a-f]{32}:[0-9a-f]+$/', $stored['translation']['apiKeyCipher']);
         self::assertTrue($this->options->autoload[OptionNames::SETTINGS]);
 
         $browser = $settings->forBrowser();
-        self::assertSame('********', $browser['moderation']['apiKey']);
-        self::assertArrayNotHasKey('apiKeyCipher', $browser['moderation']);
+        self::assertSame('********', $browser['translation']['apiKey']);
+        self::assertArrayNotHasKey('apiKeyCipher', $browser['translation']);
         self::assertSame('********', $browser['toxicity']['providerDetails']['Perspective']['apiKey']);
         self::assertSame('', $browser['toxicity']['providerDetails']['Detoxifi']['apiKey']);
         self::assertSame('', $browser['giphy']['apiKey']);
 
-        self::assertSame(self::KEY, $this->store->load()->secret('moderation', 'apiKey')->reveal());
+        self::assertSame(self::KEY, $this->store->load()->secret('translation', 'apiKey')->reveal());
         self::assertSame('perspective-key', $this->store->load()->toxicity()->providerApiKey('Perspective')->reveal());
+    }
+
+    /**
+     * @return iterable<string, array{array<string, mixed>}>
+     */
+    public static function moderationKeys(): iterable
+    {
+        yield 'a key' => [['apiKey' => 'sk-moderation-plaintext']];
+        yield 'the mask' => [['apiKey' => '********']];
+        yield 'a cipher' => [['apiKeyCipher' => '00112233445566778899aabbccddeeff:00']];
+        yield 'a key and a cipher' => [['apiKey' => 'sk-moderation-plaintext', 'apiKeyCipher' => 'x']];
+        yield 'a key that is not text' => [['apiKey' => 12345]];
+    }
+
+    /**
+     * The plugin holds no AI key (WordPress.org review of 2026-12-27): the moderation asks WordPress's AI Client.
+     *
+     * @dataProvider moderationKeys
+     * @param array<string, mixed> $key
+     */
+    public function testTheModerationKeyIsNeverStored(array $key): void
+    {
+        $settings = $this->store->save(['moderation' => ['enabled' => true, 'prompt' => 'Check {text}'] + $key]);
+
+        self::assertSame(['moderation' => ['enabled' => true, 'prompt' => 'Check {text}']], $this->storedTree());
+        self::assertStringNotContainsString('sk-moderation', (string) $this->options->values[OptionNames::SETTINGS]);
+        self::assertSame('', $settings->forBrowser()['moderation']['apiKey'], 'The slot of the cloud\'s document.');
+        self::assertFalse($settings->secretFlags()['moderation.apiKey']);
+        self::assertFalse($settings->secret('moderation', 'apiKey')->hasValue());
+        self::assertSame(0, $this->keys->calls, 'Nothing was encrypted.');
+    }
+
+    public function testAModerationKeyStoredByAnEarlierVersionIsNeitherUsedNorShownNorExported(): void
+    {
+        $cipher = (new SecretCipher($this->keys))->encrypt('sk-moderation-plaintext');
+        $this->options->set(
+            OptionNames::SETTINGS,
+            (string) json_encode(['moderation' => ['enabled' => true, 'apiKeyCipher' => $cipher, 'apiKey' => 'plain']]),
+            true
+        );
+        // A key that no longer decrypts is not even looked at.
+        $this->keys->key = EncryptionKey::fromAuthSalt('new salt');
+
+        $settings = $this->store->load();
+
+        self::assertSame('', $settings->forBrowser()['moderation']['apiKey']);
+        self::assertArrayNotHasKey('apiKeyCipher', $settings->forBrowser()['moderation']);
+        self::assertFalse($settings->secretFlags()['moderation.apiKey']);
+        self::assertSame([], $settings->unreadableSecrets());
+        $export = $settings->forExport();
+        self::assertSame('', $export['config']['moderation']['apiKey']->reveal());
+        self::assertSame([], $export['unreadable']);
+        self::assertTrue($settings->moderation()->enabled(), 'The rest of the module still reads.');
+
+        // Any save, the thread's included, writes the configuration without it.
+        $this->store->saveThread(['display' => 'drawer']);
+        self::assertSame(['enabled' => true], $this->storedTree()['moderation']);
+    }
+
+    public function testAiModerationIsActiveWhenItIsOnAndWordPressHasTheAiClient(): void
+    {
+        $on = $this->store->save(['moderation' => ['enabled' => true]])->moderation();
+        $kept = $this->store->save(['moderation' => ['enabled' => true, 'threadModeration' => true]])->moderation();
+        $off = $this->store->save(['moderation' => ['enabled' => false]])->moderation();
+
+        self::assertTrue($on->active(true), 'No key is asked for.');
+        self::assertFalse($on->active(false), 'WordPress older than 7.0, or AI turned off.');
+        self::assertFalse($off->active(true));
+
+        // Moderation from the thread: always while AI moderation is not active, else the administrator's switch.
+        self::assertFalse($on->threadModerationOn(true));
+        self::assertTrue($on->threadModerationOn(false));
+        self::assertTrue($kept->threadModerationOn(true));
+        self::assertTrue($off->threadModerationOn(true));
+        self::assertTrue($off->threadModerationOn(false));
     }
 
     public function testTheMaskKeepsTheStoredSecret(): void
@@ -111,12 +186,12 @@ final class SiteSettingsStoreTest extends TestCase
 
     public function testAnEmptyOrMissingSecretClearsIt(): void
     {
-        $this->store->save(['moderation' => ['apiKey' => self::KEY], 'captcha' => ['secretKey' => 'captcha-secret']]);
+        $this->store->save(['translation' => ['apiKey' => self::KEY], 'captcha' => ['secretKey' => 'captcha-secret']]);
 
-        $settings = $this->store->save(['moderation' => ['apiKey' => ''], 'captcha' => ['provider' => 'turnstile']]);
+        $settings = $this->store->save(['translation' => ['apiKey' => ''], 'captcha' => ['provider' => 'turnstile']]);
 
-        self::assertSame(['moderation' => [], 'captcha' => ['provider' => 'turnstile']], $this->storedTree());
-        self::assertFalse($settings->moderation()->apiKey()->hasValue());
+        self::assertSame(['translation' => [], 'captcha' => ['provider' => 'turnstile']], $this->storedTree());
+        self::assertFalse($settings->secret('translation', 'apiKey')->hasValue());
         self::assertFalse($settings->captcha()->secretKey()->hasValue());
     }
 
@@ -191,24 +266,24 @@ final class SiteSettingsStoreTest extends TestCase
     {
         $this->expectException(InvalidSettings::class);
         $this->expectExceptionMessage('Text to encrypt must be a non-empty string');
-        $this->store->save(['moderation' => ['apiKey' => 12345]]);
+        $this->store->save(['translation' => ['apiKey' => 12345]]);
     }
 
     public function testASecretThatCannotBeDecryptedIsAskedForAgain(): void
     {
-        $this->store->save(['moderation' => ['apiKey' => self::KEY], 'giphy' => ['apiKey' => 'giphy-key']]);
+        $this->store->save(['translation' => ['apiKey' => self::KEY], 'giphy' => ['apiKey' => 'giphy-key']]);
         // The salts were rotated: the key changes.
         $this->keys->key = EncryptionKey::fromAuthSalt('new salt');
 
         $settings = $this->store->load();
 
-        self::assertSame('', $settings->forBrowser()['moderation']['apiKey']);
-        self::assertSame(['moderation.apiKey', 'giphy.apiKey'], $settings->unreadableSecrets());
-        self::assertFalse($settings->secretFlags()['moderation.apiKey']);
-        self::assertSame('OpenAI', $settings->moderation()->provider(), 'The rest of the module still reads.');
+        self::assertSame('', $settings->forBrowser()['translation']['apiKey']);
+        self::assertSame(['translation.apiKey', 'giphy.apiKey'], $settings->unreadableSecrets());
+        self::assertFalse($settings->secretFlags()['translation.apiKey']);
+        self::assertSame('Google Translate', $settings->translation()->provider(), 'The rest still reads.');
 
         $this->expectException(UndecryptableSecret::class);
-        $settings->moderation()->apiKey();
+        $settings->translation()->apiKey();
     }
 
     public function testReportsWhichSecretsAreStored(): void

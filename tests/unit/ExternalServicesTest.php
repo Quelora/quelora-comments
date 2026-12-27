@@ -42,10 +42,6 @@ final class ExternalServicesTest extends TestCase
         'challenges.cloudflare.com' => 'Turnstile script (browsers) and verification (server)',
         'www.google.com' => 'reCAPTCHA script (browsers) and verification (server)',
         'commentanalyzer.googleapis.com' => 'Perspective toxicity scoring',
-        'api.openai.com' => 'AI moderation',
-        'generativelanguage.googleapis.com' => 'AI moderation (Gemini)',
-        'api.x.ai' => 'AI moderation (Grok)',
-        'api.deepseek.com' => 'AI moderation',
         'translation.googleapis.com' => 'Translation and language detection',
         'ws.detectlanguage.com' => 'Language detection',
         // Embedded players (decision D133): the browsers load them only after a click on a placeholder.
@@ -102,6 +98,7 @@ final class ExternalServicesTest extends TestCase
         '= Gravatar',
         '= Akismet',
         '= Detoxifi',
+        '= WordPress AI Client',
         '= Gamification packs',
         '= Browser speech recognition',
     ];
@@ -123,7 +120,6 @@ final class ExternalServicesTest extends TestCase
     private const SENDERS = [
         'src/Cloud/Availability/CloudAvailability.php' => '= Quelora Cloud availability',
         'src/Cloud/Http/CloudClient.php' => '= Quelora Cloud',
-        'src/Domain/Moderation/Llm/LlmTransport.php' => '= OpenAI, Google Gemini, xAI Grok, DeepSeek',
         'src/Domain/Moderation/Toxicity/DetoxifiProvider.php' => '= Detoxifi',
         'src/Domain/Moderation/Toxicity/PerspectiveProvider.php' => '= Google Perspective API',
         'src/Integrations/Captcha/SiteVerify.php' => '= Cloudflare Turnstile',
@@ -139,6 +135,24 @@ final class ExternalServicesTest extends TestCase
      */
     private const RELAYS = [
         'src/Infrastructure/Usage/MeteredRemoteHttp.php' => 'counts each request of the service it wraps',
+    ];
+
+    /**
+     * The only PHP file that asks a language model: it goes through WordPress's AI Client, whose provider is the
+     * site owner's, set up in Settings → Connectors (WordPress.org review of 2026-12-27).
+     */
+    private const AI_CLIENT = 'src/Integrations/AiClient/WordPressAiClient.php';
+
+    /**
+     * Hosts of language model services, the ones the plugin called itself before it asked WordPress's AI Client
+     * among them: none is in the shipped code.
+     */
+    private const AI_SERVICES = [
+        'api.openai.com',
+        'generativelanguage.googleapis.com',
+        'api.x.ai',
+        'api.deepseek.com',
+        'api.anthropic.com',
     ];
 
     public function testEveryHostInTheShippedCodeIsDocumentedOrExplained(): void
@@ -216,6 +230,29 @@ final class ExternalServicesTest extends TestCase
         foreach ($headings as $heading) {
             $this->assertStringContainsString("\n" . $heading, $section, $heading . ' is not in "External services".');
         }
+    }
+
+    /**
+     * A language model is asked through WordPress's AI Client and nowhere else: one file calls it, no address of an
+     * AI service is in the shipped code, and the readme describes it.
+     */
+    public function testALanguageModelIsAskedThroughWordPressAiClientOnly(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $callers = [];
+        foreach (self::files($root) as $file) {
+            if (!str_ends_with($file, '.php')) {
+                continue;
+            }
+            $code = self::withoutComments((string) file_get_contents($file));
+            if (1 === preg_match('/\bwp_ai_client_prompt\s*\(|\bWordPress\\\\AiClient\\\\/', $code)) {
+                $callers[] = substr($file, strlen($root) + 1);
+            }
+        }
+
+        $this->assertSame([self::AI_CLIENT], $callers, 'Files that call WordPress\'s AI Client.');
+        $this->assertSame([], array_intersect(self::AI_SERVICES, array_keys(self::hostsInCode())));
+        $this->assertStringContainsString("\n= WordPress AI Client", self::externalServices());
     }
 
     /**

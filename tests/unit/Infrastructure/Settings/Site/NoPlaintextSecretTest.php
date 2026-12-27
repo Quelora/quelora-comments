@@ -58,7 +58,8 @@ final class NoPlaintextSecretTest extends TestCase
     {
         $settings = $this->settings();
 
-        self::assertSame('plain-moderation-0001', $settings->moderation()->apiKey()->reveal());
+        self::assertFalse($settings->secret('moderation', 'apiKey')->hasValue(), 'The AI key is never stored.');
+        self::assertSame('plain-translation-0002', $settings->secret('translation', 'apiKey')->reveal());
         self::assertSame('plain-language-0003', $settings->secret('language', 'apiKey')->reveal());
         self::assertSame('plain-toxicity-0004', $settings->toxicity()->legacyApiKey()->reveal());
         self::assertSame('plain-detoxifi-0006', $settings->toxicity()->providerApiKey('Detoxifi')->reveal());
@@ -93,7 +94,7 @@ final class NoPlaintextSecretTest extends TestCase
                     $prefix,
                     $class->getShortName(),
                     $method->getName(),
-                    implode(', ', $arguments)
+                    implode(', ', array_map('strval', $arguments))
                 );
                 $result = $method->invokeArgs($object, $arguments);
 
@@ -107,7 +108,7 @@ final class NoPlaintextSecretTest extends TestCase
     }
 
     /**
-     * @return list<list<string>>
+     * @return list<list<string|bool>>
      */
     private function argumentSets(ReflectionMethod $method): array
     {
@@ -117,6 +118,10 @@ final class NoPlaintextSecretTest extends TestCase
         $parameter = $method->getParameters()[0];
         $type = $parameter->getType();
         self::assertInstanceOf(ReflectionNamedType::class, $type);
+        if ('bool' === $type->getName()) {
+            // ModerationSettings::active() and threadModerationOn(): whether WordPress has the AI Client.
+            return [[true], [false]];
+        }
         self::assertSame('string', $type->getName(), $method->getName() . ' takes an unexpected argument.');
 
         if ($parameter->isVariadic()) {

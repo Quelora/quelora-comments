@@ -9,8 +9,8 @@ use Quelora\Comments\Infrastructure\Http\Remote\RemoteHttp;
 use Quelora\Comments\Infrastructure\Http\Remote\RemoteResponse;
 
 /**
- * A transport that replays recorded answers (fixtures of tests/fixtures/toxicity/, tests/fixtures/llm/,
- * tests/fixtures/captcha/, tests/fixtures/giphy/ and tests/fixtures/translation/) or transport failures, in order,
+ * A transport that replays recorded answers (fixtures of tests/fixtures/toxicity/, tests/fixtures/captcha/,
+ * tests/fixtures/giphy/ and tests/fixtures/translation/) or transport failures, in order,
  * the last one for every further request, and records the requests (a form's fields are its body, with no headers;
  * a GET has an empty body). Nothing reaches the network.
  */
@@ -32,14 +32,6 @@ final class RecordedRemoteHttp implements RemoteHttp
     public static function fixture(string $name, int $status = 200): self
     {
         return new self([new RemoteResponse($status, self::read('toxicity/' . $name))]);
-    }
-
-    /**
-     * Answers a language model fixture's body with a status.
-     */
-    public static function llm(string $name, int $status = 200): self
-    {
-        return new self([new RemoteResponse($status, self::read('llm/' . $name))]);
     }
 
     /**

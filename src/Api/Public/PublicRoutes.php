@@ -120,15 +120,16 @@ use Quelora\Comments\Infrastructure\Http\Admin\AdminCapability;
 use Quelora\Comments\Infrastructure\Http\Controller;
 use Quelora\Comments\Infrastructure\Http\Remote\WordPressRemoteHttp;
 use Quelora\Comments\Infrastructure\Usage\ExternalSpend;
+use Quelora\Comments\Infrastructure\Usage\MeteredAiClient;
 use Quelora\Comments\Infrastructure\Usage\MeteredRemoteHttp;
 use Quelora\Comments\Infrastructure\Id\ObjectIdGenerator;
 use Quelora\Comments\Infrastructure\Jobs\JobQueue;
 use Quelora\Comments\Infrastructure\Logging\ServerLog;
 use Quelora\Comments\Infrastructure\Settings\OptionStore;
 use Quelora\Comments\Infrastructure\Settings\Post\SitePostConfigStore;
-use Quelora\Comments\Infrastructure\Settings\Site\ModerationSecrets;
 use Quelora\Comments\Infrastructure\Settings\Site\SiteSettingsStore;
 use Quelora\Comments\Infrastructure\Settings\Site\ToxicitySecrets;
+use Quelora\Comments\Integrations\AiClient\WordPressAiClient;
 use Quelora\Comments\Integrations\Giphy\GifSearch;
 use Quelora\Comments\Integrations\Giphy\GifSwitch;
 use Quelora\Comments\Integrations\Translation\CommentTranslator;
@@ -676,8 +677,9 @@ final class PublicRoutes
     }
 
     /**
-     * The language model check of new comments and edits with the site's saved settings and the real providers
-     * (decisions D23, D24), whose tokens are counted per day. The settings are read when a comment is checked.
+     * The language model check of new comments and edits with the site's saved settings, asked through WordPress's
+     * AI Client (decisions D23, D24), whose tokens are counted per day. The settings are read when a comment is
+     * checked.
      */
     private function contentModerator(): SiteContentModerator
     {
@@ -685,11 +687,11 @@ final class PublicRoutes
 
         return new SiteContentModerator(
             LlmProviders::analysis(
-                new MeteredRemoteHttp(new WordPressRemoteHttp(), ExternalSpend::MODERATION),
+                new MeteredAiClient(new WordPressAiClient(), ExternalSpend::MODERATION),
                 new TokenUsage($this->options, $this->clock)
             ),
-            static fn (): array => ModerationSecrets::saved($store->load()),
-            // The server's error log: the line names the provider's failure, no text, author or key.
+            static fn (): array => $store->load()->module('moderation'),
+            // The server's error log: the line names the provider's failure, no text or author.
             ServerLog::writer()
         );
     }
@@ -927,7 +929,7 @@ final class PublicRoutes
 
         return new ThreadModerators(
             static fn (): bool => CloudMode::CLOUD !== $mode->current()
-                && $store->load()->moderation()->threadModerationOn(),
+                && $store->load()->moderation()->threadModerationOn(WordPressAiClient::present()),
             new UserProfiles($profiles),
             static fn (int $userId): bool => user_can($userId, AdminCapability::CONTENT)
         );

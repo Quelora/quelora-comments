@@ -215,8 +215,9 @@ final class ConfigContractTest extends PublicRoutesTestCase
         $this->assertSame(['frontend' => true], $this->config()['moderation'], 'On while AI moderation is off.');
         $before = $this->config()['configVersion'];
 
-        // AI moderation on (enabled, with a key): kept only by the administrator's setting, off by default.
-        $moderation = ['enabled' => true, 'provider' => 'OpenAI', 'apiKey' => 'sk-test-thread-moderation'];
+        // AI moderation on (turned on, on a WordPress with the AI Client): kept only by the administrator's
+        // setting, off by default.
+        $moderation = ['enabled' => true];
         $this->settings()->save(['moderation' => $moderation]);
         $off = $this->config();
         $this->assertArrayNotHasKey('moderation', $off, 'Absent = off (specs/frontend-moderation.md §3.3).');
@@ -225,8 +226,10 @@ final class ConfigContractTest extends PublicRoutesTestCase
         $this->settings()->save(['moderation' => $moderation + ['threadModeration' => true]]);
         $this->assertSame(['frontend' => true], $this->config()['moderation']);
 
-        // Enabled without a key moderates nothing: the switch is on whatever the setting.
-        $this->settings()->save(['moderation' => ['apiKey' => '', 'threadModeration' => false] + $moderation]);
+        // Where WordPress's AI is turned off the AI moderates nothing: the switch is on whatever the setting.
+        $this->settings()->save(['moderation' => ['threadModeration' => false] + $moderation]);
+        $this->assertArrayNotHasKey('moderation', $this->config());
+        add_filter('wp_supports_ai', '__return_false');
         $this->assertSame(['frontend' => true], $this->config()['moderation']);
     }
 

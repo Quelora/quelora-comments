@@ -63,7 +63,7 @@ final class SetupStateTest extends AdminRoutesTestCase
         Plugin::create(QUELORA_COMMENTS_FILE, $wpdb)->migrateIfNeeded();
         do_action('activate_' . plugin_basename(QUELORA_COMMENTS_FILE), false);
 
-        $this->assertSame(13, (int) $this->options->get(OptionNames::SCHEMA_VERSION));
+        $this->assertSame(14, (int) $this->options->get(OptionNames::SCHEMA_VERSION));
         $this->assertFalse($this->options->has(OptionNames::SETUP_PENDING));
         $this->logIn('administrator');
         $this->assertTrue($this->bootstrap()['configured']);
