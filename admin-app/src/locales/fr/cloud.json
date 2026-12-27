@@ -79,6 +79,11 @@
     "title": "Quelora Cloud n’est pas encore disponible",
     "text": "Pour l’instant, Quelora Cloud n’accepte pas de nouveaux sites. Tout ce que fait l’extension continue de fonctionner sur ce site."
   },
+  "availability": {
+    "title": "Disponibilité de Quelora Cloud",
+    "text": "Quelora Cloud est facultatif et n’accepte peut-être pas encore de nouveaux sites. La vérification contacte comments.quelora.org depuis le serveur de ce site : la requête ne contient aucune donnée du site et le serveur de Quelora voit l’adresse IP de ce serveur. Rien n’est contacté avant.",
+    "check": "Vérifier la disponibilité"
+  },
   "account": {
     "title": "Votre compte Quelora Cloud",
     "lead": "Les commentaires, les membres et la modération sont stockés par Quelora Cloud ({{host}}). Vous continuez à les gérer ici dans wp-admin.",

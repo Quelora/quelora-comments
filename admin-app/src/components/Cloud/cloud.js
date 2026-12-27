@@ -373,14 +373,31 @@ export function inLanguage( url, language ) {
 }
 
 /**
- * Whether Quelora Cloud takes no new site (decision D165; `GET /cloud/status` `availability`): the Cloud tab then says
- * so instead of offering the connection and the move. A connected site, or one in cloud mode, always reads available.
+ * Whether Quelora Cloud is known to take no new site (decision D165): the Cloud tab then shows a notice instead of
+ * the connection and the move. An answer that was never asked for is not a closed cloud (cloudUnchecked()).
  *
  * @param {?Object} status `GET /cloud/status`.
  * @return {boolean} Whether the cloud is not offered.
  */
 export function cloudUnavailable( status ) {
-	return status?.availability?.available === false;
+	return (
+		status?.availability?.available === false &&
+		status.availability.checked !== false
+	);
+}
+
+/**
+ * Whether the site has not asked yet if Quelora Cloud takes new sites: nothing is read until an administrator
+ * presses "Check availability", so the tab offers that button instead of the connection and the move.
+ *
+ * @param {?Object} status `GET /cloud/status`.
+ * @return {boolean} Whether the answer is unknown.
+ */
+export function cloudUnchecked( status ) {
+	return (
+		status?.availability?.available === false &&
+		status.availability.checked === false
+	);
 }
 
 /**

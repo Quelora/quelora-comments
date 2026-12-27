@@ -36,7 +36,7 @@ final class ExternalServicesTest extends TestCase
      */
     private const CONTACTED = [
         'comments.quelora.org' => 'Quelora Cloud\'s availability switch (cloud.json), from the server, when an'
-            . ' administrator opens the Cloud tab of a site that is not connected (decision D165)',
+            . ' administrator presses "Check availability" in the Cloud tab or connects (decision D165)',
         'api.giphy.com' => 'GIF search and trending, from the server',
         'media.giphy.com' => 'GIF images, from the browsers',
         'challenges.cloudflare.com' => 'Turnstile script (browsers) and verification (server)',

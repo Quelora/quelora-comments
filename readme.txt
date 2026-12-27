@@ -49,8 +49,9 @@ settings and keys saved in Quelora → Settings, and Akismet is not used. Addres
 see the FAQ.
 
 = Quelora Cloud availability =
-Opening Quelora → Cloud on a site that is not connected reads https://comments.quelora.org/cloud.json (whether
-the cloud takes new sites), kept 12 hours; the request carries no site data (see the FAQ).
+Only when an administrator presses "Check availability" in Quelora → Cloud, or connects, the site reads
+https://comments.quelora.org/cloud.json (whether the cloud takes new sites), kept 12 hours; the request carries no
+site data (see the FAQ).
 
 = Quelora Cloud (optional hosting of the community data) =
 Quelora Cloud, an optional Quelora service, can host a site's community data instead of its database. Nothing is
@@ -287,25 +288,28 @@ counts its rate limits in the database (the read limits in APCu when the server 
 = Why does Quelora → Cloud say Quelora Cloud is not available? =
 
 Quelora Cloud is not open to new sites yet. Whether it takes them is a switch the Quelora team publishes as a small
-static file, so the cloud opens without a plugin update. When an administrator opens Quelora → Cloud on a site that is
-not connected, the site's server reads https://comments.quelora.org/cloud.json with a plain GET that carries no site
-data: no query, no cookie, and the plugin's own User-Agent (`Quelora-Comments/<version>`) instead of WordPress's,
-which would name the site's address. The answer is kept for 12 hours (1 hour after a failure). While the file says
-the cloud is not open, or cannot be read, the tab says so and offers no connection; nothing else changes. The file is
-never read on activation, on the public site, by a scheduled job or by a site that is already connected, which keeps
-working whatever the file says. The Dashboard tab mentions Quelora Cloud only once the Cloud tab learned it is open.
+static file, so the cloud opens without a plugin update. Opening Quelora → Cloud contacts nothing: on a site that is
+not connected, the tab says what the check contacts and waits for the "Check availability" button. Only then, or when
+an administrator connects the site after accepting the cloud's terms, the site's server reads
+https://comments.quelora.org/cloud.json with a plain GET that carries no site data: no query, no cookie, and the
+plugin's own User-Agent (`Quelora-Comments`, without a version) instead of WordPress's, which would name the site's
+address. Quelora's server sees the address of the site's server, as any server does. The answer is kept for 12 hours
+(1 hour after a failure) and is not read again until an administrator asks. While the file says the cloud is not
+open, or cannot be read, the tab says so and offers no connection; nothing else changes. The file is never read on
+activation, on the public site, by a scheduled job or by a site that is already connected, which keeps working
+whatever the file says. The Dashboard tab mentions Quelora Cloud only once the kept answer says it is open.
 
 = Does it send data to other services? =
 
 Not by default. A service is contacted only when an administrator turns it on and enters the site's own key, connects
 the site to Quelora Cloud or imports a gamification pack from an address, or when the Akismet plugin is active with a
-key. Opening Quelora → Cloud reads whether Quelora Cloud takes new sites, a request that carries no site data (see
-"Quelora Cloud availability"). Visitors' browsers load members' avatars as WordPress shows them (usually from Gravatar) and the images of GIFs
-in comments from Giphy, and, after a visitor clicks a video or audio placeholder, the player of that service. Push
-notifications, once an administrator turns them on, go through the push services of the browsers of the members who
-turn them on. If an administrator allows audio comments with transcription, members' browsers transcribe their
-recordings with the browser vendor's speech service. Each service, what it receives and when, is listed under
-"External services".
+key. Whether Quelora Cloud takes new sites is read only when an administrator presses "Check availability" in Quelora
+→ Cloud or connects, a request that carries no site data (see "Quelora Cloud availability"). Visitors' browsers load
+members' avatars as WordPress shows them (usually from Gravatar) and the images of GIFs in comments from Giphy, and,
+after a visitor clicks a video or audio placeholder, the player of that service. Push notifications, once an
+administrator turns them on, go through the push services of the browsers of the members who turn them on. If an
+administrator allows audio comments with transcription, members' browsers transcribe their recordings with the browser
+vendor's speech service. Each service, what it receives and when, is listed under "External services".
 
 = Which addresses in the code are never contacted? =
 

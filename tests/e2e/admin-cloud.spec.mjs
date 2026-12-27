@@ -112,8 +112,27 @@ function forgetNotices( userId ) {
 	] );
 }
 
+/**
+ * The answer of an open availability switch, kept as if an administrator had pressed "Check availability": what the
+ * site's setup leaves (tests/e2e/site/setup.php), put back by the tests that forget it.
+ */
+const KEEP_OPEN =
+	"set_transient( 'quelora_comments_cloud_availability', [ 'available' => true, 'signUpUrl' => null, 'checkedAt' => time(), 'failed' => false ], DAY_IN_SECONDS );";
+
+/**
+ * Whether an answer of the availability switch is kept.
+ *
+ * @return {string} `yes` or `no`.
+ */
+function answerKept() {
+	return wp( [
+		'eval',
+		"echo false === get_transient( 'quelora_comments_cloud_availability' ) ? 'no' : 'yes';",
+	] );
+}
+
 test(
-	'while Quelora Cloud takes no new site, the Cloud tab says so and nothing promotes or connects it (D165)',
+	'the Cloud tab asks whether Quelora Cloud takes new sites only on the button; closed, nothing promotes or connects it (D165)',
 	GLOBAL_STATE,
 	async ( { page } ) => {
 		const { users } = site();
@@ -122,23 +141,50 @@ test(
 		wp( [ 'transient', 'delete', 'quelora_comments_cloud_availability' ] );
 		try {
 			await logIn( page, 'admin' );
-			// Before the Cloud tab learned anything, the Dashboard tab does not promote the cloud, nor ask the switch.
+			// Before anyone asked, the Dashboard tab does not promote the cloud, nor ask the switch.
 			await openScreen( page, '', 'qlc-dashboard' );
 			await expect(
 				page.getByTestId( 'qlc-notice-cloud-promotion' )
 			).toHaveCount( 0 );
-			expect(
-				wp( [
-					'transient',
-					'get',
-					'quelora_comments_cloud_availability',
-				] )
-			).toBe( '' );
+			expect( answerKept() ).toBe( 'no' );
 
-			await openScreen( page, '&tab=cloud', 'qlc-cloud' );
+			// Opening the tab reads nothing: it says what the check contacts and waits for the button, in the
+			// overview and in place of the connection and the move.
+			await openScreen( page, '&tab=cloud', 'qlc-cloud-availability' );
+			await expect(
+				page.getByTestId( 'qlc-cloud-availability' )
+			).toContainText( 'comments.quelora.org' );
+			await expect(
+				page.getByTestId( 'qlc-cloud-unavailable' )
+			).toHaveCount( 0 );
+			await expect(
+				page.getByTestId( 'qlc-cloud-promotion-move' )
+			).toHaveCount( 0 );
+			for ( const section of [ 'connection', 'move' ] ) {
+				await openScreen(
+					page,
+					`&tab=cloud&section=${ section }`,
+					'qlc-cloud-availability'
+				);
+				await expect(
+					page.getByTestId( 'qlc-cloud-connect-form' )
+				).toHaveCount( 0 );
+				await expect(
+					page.getByTestId( 'qlc-cloud-terms' )
+				).toHaveCount( 0 );
+			}
+			expect( answerKept() ).toBe( 'no' );
+
+			// The button asks; the switch answers closed.
+			await openScreen( page, '&tab=cloud', 'qlc-cloud-availability' );
+			await page.getByTestId( 'qlc-cloud-availability-check' ).click();
 			await expect(
 				page.getByTestId( 'qlc-cloud-unavailable' )
 			).toContainText( 'Quelora Cloud is not available yet' );
+			await expect(
+				page.getByTestId( 'qlc-cloud-availability' )
+			).toHaveCount( 0 );
+			expect( answerKept() ).toBe( 'yes' );
 			await expect(
 				page.getByTestId( 'qlc-cloud-promotion' )
 			).toBeVisible();
@@ -163,14 +209,19 @@ test(
 				page.getByTestId( 'qlc-notice-cloud-promotion' )
 			).toHaveCount( 0 );
 
-			// Opened: the next read of the Cloud tab offers it again, and the Dashboard tab follows.
+			// Opened: once the kept answer is gone and an administrator asks again, the tab offers the cloud, and
+			// the Dashboard tab follows.
 			wp( [ 'option', 'delete', 'quelora_e2e_cloud_closed' ] );
 			wp( [
 				'transient',
 				'delete',
 				'quelora_comments_cloud_availability',
 			] );
-			await openScreen( page, '&tab=cloud', 'qlc-cloud-promotion-move' );
+			await openScreen( page, '&tab=cloud', 'qlc-cloud-availability' );
+			await page.getByTestId( 'qlc-cloud-availability-check' ).click();
+			await expect(
+				page.getByTestId( 'qlc-cloud-promotion-move' )
+			).toBeVisible();
 			await expect(
 				page.getByTestId( 'qlc-cloud-unavailable' )
 			).toHaveCount( 0 );
@@ -180,11 +231,7 @@ test(
 			).toBeVisible();
 		} finally {
 			wp( [ 'option', 'delete', 'quelora_e2e_cloud_closed' ] );
-			wp( [
-				'transient',
-				'delete',
-				'quelora_comments_cloud_availability',
-			] );
+			wp( [ 'eval', KEEP_OPEN ] );
 			forgetNotices( users.admin.id );
 		}
 	}
@@ -198,11 +245,8 @@ test(
 		const { users, post } = site();
 		forgetNotices( users.admin.id );
 		wp( [ 'option', 'update', 'quelora_e2e_cloud', '1' ] );
-		// As if the Cloud tab had learned that Quelora Cloud takes new sites: the Dashboard line waits for it (D165).
-		wp( [
-			'eval',
-			"set_transient( 'quelora_comments_cloud_availability', [ 'available' => true, 'signUpUrl' => null, 'checkedAt' => time(), 'failed' => false ], 3600 );",
-		] );
+		// As if an administrator had asked and Quelora Cloud takes new sites: the Dashboard line waits for it (D165).
+		wp( [ 'eval', KEEP_OPEN ] );
 		expect( cloud( 'terms', 'forget', users.admin.login ) ).toBe( 'false' );
 		const recorded = record( page );
 		try {

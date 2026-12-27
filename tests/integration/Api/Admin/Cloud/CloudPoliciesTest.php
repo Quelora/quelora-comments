@@ -16,8 +16,8 @@ final class CloudPoliciesTest extends CloudModeTestCase
 {
     /**
      * The admin routes of specs/admin-api.md §1, the cloud connection (with the acceptance of the cloud's terms,
-     * decision D149), export, migration (with the upload to the cloud, decision D158) and import routes (with the
-     * download from the cloud), and
+     * decision D149, and the check of its availability an administrator asks for, decision D165), export, migration
+     * (with the upload to the cloud, decision D158) and import routes (with the download from the cloud), and
      * gamification's settings routes, which exist while it is off (specs/gamification.md §6.2), and the notices
      * routes of the app shell ("What's new", dismissals), the uninstall switch (GET and PUT, local), the access
      * settings (read limits and block list, four local routes), the Usage tab (measures and top readers, two local
@@ -27,7 +27,7 @@ final class CloudPoliciesTest extends CloudModeTestCase
      * decision D155), the site verification token (GET, PUT and DELETE, local; decision D156) and the setup wizard's
      * import of native comments (GET and POST, local; task 4.8).
      */
-    private const ROUTE_COUNT = 82;
+    private const ROUTE_COUNT = 83;
 
     public function test_every_admin_route_has_a_cloud_policy(): void
     {

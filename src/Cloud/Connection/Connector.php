@@ -90,10 +90,12 @@ final class Connector
      */
     public function connect(string $connectionString, ?string $dashboardApiUrl): array
     {
+        // The terms first: the availability switch is read from Quelora's server, and nothing is contacted before
+        // an administrator accepted them (WordPress.org guideline 7).
+        $this->terms->require();
         if (null !== $this->availability && null === $this->store->load($this->clientId->current())) {
             $this->availability->require();
         }
-        $this->terms->require();
         try {
             $parsed = ConnectionString::parse($connectionString, $this->dev->honoured());
         } catch (InvalidConnectionString $invalid) {

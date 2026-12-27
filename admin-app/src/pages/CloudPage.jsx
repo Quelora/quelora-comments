@@ -15,6 +15,8 @@
  *
  * While Quelora Cloud takes no new site (decision D165, `availability` of the status), a site without a connection
  * sees a short notice instead of the connection, the move and the terms, and the promotion without its move button.
+ * Until an administrator asks, the answer is unknown: the same places show what the check contacts and its button,
+ * and opening the tab reads nothing from Quelora's server.
  *
  * The tab has no settings form, so no Save bar: each action applies at once, the destructive ones after a question,
  * and a typed connection string that was not connected asks before it is left behind. The connection's routes answer
@@ -35,9 +37,11 @@ import {
 import { getMigration, getStatus } from '../api/cloud';
 import SectionNav from '../components/Common/SectionNav';
 import AccountCard from '../components/Cloud/AccountCard';
+import AvailabilityCheck from '../components/Cloud/AvailabilityCheck';
 import {
 	MODES,
 	cloudUnavailable,
+	cloudUnchecked,
 	routeOf,
 	sectionGroups,
 	sectionOf,
@@ -142,9 +146,11 @@ export default function CloudPage() {
 		( mode === MODES.cloud || bootstrap.mode === MODES.cloud );
 
 	const unavailable = cloudUnavailable( status );
+	const unchecked = cloudUnchecked( status );
 	// The terms where an action needs them, and wherever a newer version waits for an administrator.
 	const showTerms =
 		! unavailable &&
+		! unchecked &&
 		Boolean( status.terms ) &&
 		( [ 'connection', 'move' ].includes( open.key ) ||
 			( ! status.terms.current &&
@@ -168,9 +174,12 @@ export default function CloudPage() {
 				) : (
 					<>
 						{ unavailable && <UnavailableNotice /> }
+						{ unchecked && (
+							<AvailabilityCheck onChanged={ changed } />
+						) }
 						<PromotionCard
 							moving={ mode === MODES.migrating }
-							canMove={ ! unavailable }
+							canMove={ ! unavailable && ! unchecked }
 						/>
 					</>
 				) }
@@ -178,6 +187,8 @@ export default function CloudPage() {
 		);
 	} else if ( unavailable && [ 'connection', 'move' ].includes( open.key ) ) {
 		content = <UnavailableNotice />;
+	} else if ( unchecked && [ 'connection', 'move' ].includes( open.key ) ) {
+		content = <AvailabilityCheck onChanged={ changed } />;
 	} else if ( open.key === 'connection' ) {
 		content = (
 			<ConnectionSection

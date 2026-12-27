@@ -10,6 +10,7 @@ const {
 	checklistSummary,
 	cloudLinks,
 	cloudUnavailable,
+	cloudUnchecked,
 	earlyChecks,
 	enterpriseModules,
 	failureOf,
@@ -341,11 +342,38 @@ test( 'the Cloud tab tells a closed cloud from an open or unknown one (decision 
 		true
 	);
 	assert.equal(
+		cloudUnavailable( {
+			availability: { available: false, checked: true },
+		} ),
+		true
+	);
+	assert.equal(
 		cloudUnavailable( { availability: { available: true } } ),
 		false
 	);
 	assert.equal( cloudUnavailable( { availability: null } ), false );
 	assert.equal( cloudUnavailable( null ), false );
+} );
+
+test( 'an answer nobody asked for is neither a closed nor an open cloud: the tab offers to ask', () => {
+	const unasked = { availability: { available: false, checked: false } };
+	assert.equal( cloudUnchecked( unasked ), true );
+	assert.equal( cloudUnavailable( unasked ), false );
+	// A kept answer, open or closed, and a connected site (never asked, never cut off) are not waiting for the click.
+	assert.equal(
+		cloudUnchecked( { availability: { available: false, checked: true } } ),
+		false
+	);
+	assert.equal(
+		cloudUnchecked( { availability: { available: true, checked: true } } ),
+		false
+	);
+	assert.equal(
+		cloudUnchecked( { availability: { available: true, checked: false } } ),
+		false
+	);
+	assert.equal( cloudUnchecked( { availability: null } ), false );
+	assert.equal( cloudUnchecked( null ), false );
 } );
 
 test( 'the shell shows one notice: the cloud refusal, then what is new, then the promotion', () => {

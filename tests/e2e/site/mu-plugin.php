@@ -39,7 +39,8 @@
  * mock's migration routes (uploads and exports, decision D158) keep their state in `quelora_e2e_cloud_migration`.
  *
  * Quelora Cloud's availability switch (decision D165, `https://comments.quelora.org/cloud.json`) answers open, or
- * closed while `quelora_e2e_cloud_closed` is `1` (tests/e2e/admin-cloud.spec.mjs), and never reaches the network.
+ * closed while `quelora_e2e_cloud_closed` is `1` (tests/e2e/admin-cloud.spec.mjs), and never reaches the network. The
+ * plugin reads it only when an administrator asks; the site's setup keeps an open answer (tests/e2e/site/setup.php).
  *
  * Inert unless the `quelora_e2e` option is set: the PHPUnit suites run in the same environment, with their own
  * tables, and must not see it.

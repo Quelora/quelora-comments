@@ -140,8 +140,8 @@ final class CloudServices
     }
 
     /**
-     * Whether Quelora Cloud takes new sites (decision D165): the Quelora team's switch, read when an administrator
-     * opens the Cloud tab or connects, kept for hours.
+     * Whether Quelora Cloud takes new sites (decision D165): the Quelora team's switch, read only when an
+     * administrator asks for it in the Cloud tab or connects, kept for hours.
      */
     public function availability(): CloudAvailability
     {
@@ -149,7 +149,7 @@ final class CloudServices
             $this->http,
             new WordPressTransients(),
             static fn (): int => time(),
-            'Quelora-Comments/' . (defined('QUELORA_COMMENTS_VERSION') ? QUELORA_COMMENTS_VERSION : 'dev')
+            'Quelora-Comments'
         );
     }
 

@@ -44,9 +44,13 @@ use WP_REST_Response;
  *   kept and which web server WordPress detected, for the Cloud tab's advice, task 5.9) and `terms` (CloudTerms:
  *   the Terms of Service and Privacy Policy asked for, whether their acceptance is current, and the stored one with
  *   the accepting administrator's display name, `userName`, decision D149) and `availability`
- *   (`{"available", "signUpUrl", "checked"}`: whether Quelora Cloud takes new sites, decision D165). The one remote
- *   read is that switch (CloudAvailability), and only for a site in local mode without a connection, kept for hours;
- *   a connected site or one in cloud mode is never cut off by it and answers `{"available": true, "checked": false}`.
+ *   (`{"available", "signUpUrl", "checked"}`: whether Quelora Cloud takes new sites, decision D165). The status
+ *   calls nothing remote: `availability` is the kept answer, and `{"available": false, "checked": false}` while
+ *   nothing is kept, where the Cloud tab offers to ask. A connected site or one in cloud mode is never cut off by
+ *   the switch and answers `{"available": true, "checked": false}`.
+ * - `POST /cloud/availability`: an administrator asks whether Quelora Cloud takes new sites. The one remote read
+ *   outside Connect: the switch (CloudAvailability), a request without site data, only for a site in local mode
+ *   without a connection. Answers the status.
  * - `POST /cloud/terms` `{"termsVersion", "privacyVersion"}`: the current user, an administrator, accepts the
  *   versions the Cloud tab showed; 409 `terms_outdated` when they are not the ones this release asks for (a page
  *   loaded before an update). Answers the status. Calls nothing remote.
@@ -146,6 +150,13 @@ final class CloudConnectionController extends AdminController
                 '/cloud/status',
                 AdminCapability::CLOUD,
                 fn (): WP_REST_Response => $this->json(['success' => true] + $this->describe()),
+                cloud: CloudPolicy::LOCAL
+            ),
+            new AdminRoute(
+                'POST',
+                '/cloud/availability',
+                AdminCapability::CLOUD,
+                fn (): WP_REST_Response => $this->checkAvailability(),
                 cloud: CloudPolicy::LOCAL
             ),
             new AdminRoute(
@@ -361,7 +372,8 @@ final class CloudConnectionController extends AdminController
     }
 
     /**
-     * Whether the cloud takes new sites, read only for a site in local mode without a connection (D165).
+     * Whether the cloud takes new sites, as last answered to a site in local mode without a connection (D165). Never
+     * asks: `checked` false with `available` false means nothing is kept.
      *
      * @return array{available: bool, signUpUrl: string|null, checked: bool}
      */
@@ -370,9 +382,28 @@ final class CloudConnectionController extends AdminController
         if (null === $this->availability || $connected || !$this->mode->isLocal()) {
             return ['available' => true, 'signUpUrl' => null, 'checked' => false];
         }
-        $answer = $this->availability->check();
+        $answer = $this->availability->known();
+        if (null === $answer) {
+            return ['available' => false, 'signUpUrl' => null, 'checked' => false];
+        }
 
         return ['available' => $answer['available'], 'signUpUrl' => $answer['signUpUrl'], 'checked' => true];
+    }
+
+    /**
+     * An administrator asks whether Quelora Cloud takes new sites: reads the switch, for a site it applies to.
+     */
+    private function checkAvailability(): WP_REST_Response
+    {
+        if (
+            null !== $this->availability
+            && $this->mode->isLocal()
+            && null === $this->store->load($this->clientId->current())
+        ) {
+            $this->availability->refresh();
+        }
+
+        return $this->json(['success' => true] + $this->describe());
     }
 
     /**

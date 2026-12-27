@@ -33,6 +33,14 @@ delete_option('quelora_settings');
 delete_option('quelora_post_config');
 delete_option('quelora_e2e_outbound');
 delete_option('quelora_e2e_mails');
+// As if an administrator had pressed "Check availability" and Quelora Cloud takes new sites (decision D165): the Cloud
+// tab reads the kept answer and never asks on its own, so the specs of the connection and the move meet the cloud
+// they expect. admin-cloud.spec.mjs forgets it to test the button.
+set_transient(
+    'quelora_comments_cloud_availability',
+    ['available' => true, 'signUpUrl' => null, 'checkedAt' => time(), 'failed' => false],
+    DAY_IN_SECONDS
+);
 // A run cut short in cloud mode (cloud-mode.spec.mjs) would leave every page pointing the widget at the mock cloud.
 foreach (
     [

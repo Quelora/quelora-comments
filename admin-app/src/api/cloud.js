@@ -17,6 +17,15 @@ import http from '../platform/http';
 export const getStatus = async () => ( await http.get( '/cloud/status' ) ).data;
 
 /**
+ * Asks whether Quelora Cloud takes new sites (decision D165): the site's server reads the availability switch, the
+ * one request the tab starts before a connection, and only when an administrator presses the button.
+ *
+ * @return {Promise<Object>} The status, with `availability`.
+ */
+export const checkAvailability = async () =>
+	( await http.post( '/cloud/availability' ) ).data;
+
+/**
  * Accepts Quelora Cloud's Terms of Service and Privacy Policy in the versions the tab showed (decision D149).
  *
  * @param {string} termsVersion   The Terms of Service version.

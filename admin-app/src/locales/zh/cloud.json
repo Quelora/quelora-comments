@@ -79,6 +79,11 @@
     "title": "Quelora Cloud 暂未开放",
     "text": "Quelora Cloud 目前不接受新站点。插件的所有功能在本站点上照常运行。"
   },
+  "availability": {
+    "title": "Quelora Cloud 可用性",
+    "text": "Quelora Cloud 为可选服务，目前可能尚未接受新站点。检查时，本站点的服务器会连接 comments.quelora.org：请求不携带任何站点数据，Quelora 的服务器会看到本服务器的 IP 地址。在此之前不会连接任何服务。",
+    "check": "检查可用性"
+  },
   "account": {
     "title": "您的 Quelora Cloud 账户",
     "lead": "评论、成员和审核数据由 Quelora Cloud（{{host}}）存储。您仍在此处的 wp-admin 中处理它们。",

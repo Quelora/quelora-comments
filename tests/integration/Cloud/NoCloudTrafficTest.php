@@ -25,8 +25,9 @@ use WP_Error;
  * Consent (specs/cloud-mode.md §1.2 rules 1 and 4): the loaded plugin sends no request before an administrator saves
  * a connection, and a saved connection is only called by an administrator's Connect or Test, never by loading the
  * plugin, a page view, the admin pages or the settings routes; no page and no settings answer holds a cloud secret.
- * The one exception is Quelora Cloud's availability switch (decision D165), which the Cloud tab's status reads for a
- * site without a connection and which carries no site data; a page view and the admin pages never read it.
+ * Quelora Cloud's availability switch (decision D165) is no exception: opening the Cloud tab reads the kept answer,
+ * and the file is read only when an administrator presses "Check availability" or connects (WordPress.org
+ * guideline 7); the request carries no site data.
  *
  * In local mode no cloud hook exists (specs/cloud-mode.md §6.1, stages 5.4 and 5.5): the WordPress events the cloud
  * sync follows, a page view and WordPress's personal data tools queue no cloud job and send nothing, even on a
@@ -81,9 +82,12 @@ final class NoCloudTrafficTest extends AdminRoutesTestCase
 
         $html = $this->everything();
 
-        // The Cloud tab's status reads the availability switch, without site data (D165), and nothing else.
-        $this->assertSame(['GET ' . CloudAvailability::URL], $this->requests);
+        $this->assertSame([], $this->requests, 'The Cloud tab\'s status reads nothing either: nobody asked.');
         $this->assertStringContainsString('QUELORA_CONFIG', $html, 'The page and the admin pages were rendered.');
+
+        // The switch is read when an administrator asks, and only then (D165).
+        $this->assertSame(200, $this->call('POST', '/cloud/availability', [], ['cid' => 'local'])->get_status());
+        $this->assertSame(['GET ' . CloudAvailability::URL], $this->requests);
     }
 
     public function test_a_saved_connection_is_not_called_on_its_own_and_its_secrets_stay_on_the_server(): void

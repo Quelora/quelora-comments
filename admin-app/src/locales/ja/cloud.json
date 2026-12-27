@@ -79,6 +79,11 @@
     "title": "Quelora Cloud はまだご利用いただけません",
     "text": "現在、Quelora Cloud は新しいサイトを受け付けていません。プラグインの機能はすべて、このサイトで引き続き動作します。"
   },
+  "availability": {
+    "title": "Quelora Cloud の利用可否",
+    "text": "Quelora Cloud は任意のサービスで、まだ新しいサイトを受け付けていない場合があります。確認すると、このサイトのサーバーから comments.quelora.org に接続します。リクエストにサイトのデータは含まれず、Quelora のサーバーにはこのサーバーの IP アドレスが見えます。それまでは一切接続しません。",
+    "check": "利用可否を確認"
+  },
   "account": {
     "title": "Quelora Cloud アカウント",
     "lead": "コメント、メンバー、モデレーションは Quelora Cloud（{{host}}）に保存されます。操作はこれまでどおりここ wp-admin で行えます。",

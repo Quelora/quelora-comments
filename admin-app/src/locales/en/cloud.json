@@ -79,6 +79,11 @@
     "title": "Quelora Cloud is not available yet",
     "text": "Quelora Cloud is not taking new sites for now. Everything the plugin does keeps working on this site."
   },
+  "availability": {
+    "title": "Quelora Cloud availability",
+    "text": "Quelora Cloud is optional and may not take new sites yet. Checking contacts comments.quelora.org from this site's server: the request carries no site data, and Quelora's server sees this server's IP address. Nothing is contacted before.",
+    "check": "Check availability"
+  },
   "account": {
     "title": "Your Quelora Cloud account",
     "lead": "Comments, members and moderation are stored by Quelora Cloud ({{host}}). You keep working with them here in wp-admin.",

@@ -61,7 +61,7 @@ final class CloudAvailabilityTest extends TestCase
         $availability->require();
     }
 
-    public function testTheRequestIsAPlainGetWithTheReleasesUserAgentAndAShortTimeout(): void
+    public function testTheRequestIsAPlainGetWithThePluginsUserAgentWithoutAVersionAndAShortTimeout(): void
     {
         $http = RecordedRemoteHttp::body(self::OPEN);
 
@@ -70,10 +70,36 @@ final class CloudAvailabilityTest extends TestCase
         self::assertCount(1, $http->requests);
         self::assertSame('https://comments.quelora.org/cloud.json', $http->requests[0]['url']);
         self::assertSame(
-            ['Accept' => 'application/json', 'User-Agent' => 'Quelora-Comments/1.0.2'],
+            ['Accept' => 'application/json', 'User-Agent' => 'Quelora-Comments'],
             $http->requests[0]['headers']
         );
         self::assertSame(3.0, $http->requests[0]['timeout']);
+    }
+
+    public function testTheKeptAnswerIsReadWithoutAsking(): void
+    {
+        $http = RecordedRemoteHttp::body(self::CLOSED);
+        $availability = $this->availability($http);
+
+        self::assertNull($availability->known(), 'Nothing is kept before anyone asked.');
+        self::assertCount(0, $http->requests, 'Reading the kept answer asks nothing.');
+
+        $asked = $availability->refresh();
+
+        self::assertSame($asked, $availability->known());
+        self::assertCount(1, $http->requests);
+    }
+
+    public function testAskingAgainReadsTheFileEvenWithAKeptAnswer(): void
+    {
+        $http = RecordedRemoteHttp::body(self::OPEN);
+        $availability = $this->availability($http);
+
+        $availability->refresh();
+        $availability->refresh();
+
+        self::assertCount(2, $http->requests, 'Each press of the button is a request.');
+        self::assertTrue($availability->known()['available'] ?? false);
     }
 
     public function testAKeptAnswerIsUsedWithoutAskingAgain(): void
@@ -191,6 +217,6 @@ final class CloudAvailabilityTest extends TestCase
 
     private function availability(RecordedRemoteHttp $http): CloudAvailability
     {
-        return new CloudAvailability($http, $this->cache, static fn (): int => self::NOW, 'Quelora-Comments/1.0.2');
+        return new CloudAvailability($http, $this->cache, static fn (): int => self::NOW, 'Quelora-Comments');
     }
 }

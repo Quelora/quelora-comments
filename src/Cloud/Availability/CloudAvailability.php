@@ -22,11 +22,13 @@ use Quelora\Comments\Infrastructure\Http\Remote\RemoteHttp;
  * {"schema": 1, "cloud": {"available": false, "signup_url": "https://comments.quelora.org/en/sign-up"}}
  * ```
  *
- * - Read only when an administrator opens Quelora → Cloud (and when one connects): never on activation, on the
- *   public site or from a scheduled job.
- * - The request carries no site data: a GET without a query, with the plugin's own User-Agent instead of WordPress's,
- *   which names the site's address.
- * - The answer is kept 12 hours, a failure 1 hour, so the tab does not ask on every load.
+ * - Read only when an administrator asks: the "Check availability" button of Quelora → Cloud (refresh()), and
+ *   Connect once the cloud's terms are accepted (require()). Opening the tab reads the kept answer and nothing else
+ *   (known()); never on activation, on the public site or from a scheduled job (WordPress.org guideline 7).
+ * - The request carries no site data: a GET without a query, with the plugin's own User-Agent, `Quelora-Comments`
+ *   without a version, instead of WordPress's, which names the site's address.
+ * - The answer is kept 12 hours, a failure 1 hour. When it expires the tab says it has not asked: nothing is
+ *   read again until an administrator asks.
  * - Anything but a valid answer of schema 1 (a timeout, a network error, a status other than 200, a body that is not
  *   that JSON) means "not available": the cloud is not offered, and everything else keeps working on the site.
  * - Only `cloud.available` and `cloud.signup_url` are read; other members are left for later schema-1 additions. The
@@ -66,7 +68,7 @@ final class CloudAvailability
      * @param RemoteHttp      $http      WordPress's HTTP API.
      * @param Transients      $cache     Keeps the answer.
      * @param Closure(): int  $now       The current time.
-     * @param string          $userAgent The request's User-Agent, `Quelora-Comments/<version>`.
+     * @param string          $userAgent The request's User-Agent, `Quelora-Comments`.
      */
     public function __construct(
         private RemoteHttp $http,
@@ -78,16 +80,34 @@ final class CloudAvailability
     }
 
     /**
-     * Whether new sites may connect, from the kept answer or, when none is kept, from the file.
+     * Whether new sites may connect, from the kept answer or, when none is kept, from the file: for Connect, an
+     * administrator's own act.
      *
      * @return array{available: bool, signUpUrl: string|null, checkedAt: int, failed: bool}
      */
     public function check(): array
     {
-        $kept = self::kept($this->cache->get(self::TRANSIENT));
-        if (null !== $kept) {
-            return $kept;
-        }
+        return $this->known() ?? $this->refresh();
+    }
+
+    /**
+     * The kept answer, without asking: what the Cloud tab's status shows. Null when nothing is kept, so the tab
+     * offers to ask.
+     *
+     * @return array{available: bool, signUpUrl: string|null, checkedAt: int, failed: bool}|null
+     */
+    public function known(): ?array
+    {
+        return self::kept($this->cache->get(self::TRANSIENT));
+    }
+
+    /**
+     * Asks the file and keeps the answer: the Cloud tab's "Check availability" button.
+     *
+     * @return array{available: bool, signUpUrl: string|null, checkedAt: int, failed: bool}
+     */
+    public function refresh(): array
+    {
         $answer = $this->fetch();
         $this->cache->set(self::TRANSIENT, $answer, $answer['failed'] ? self::FAILURE_TTL : self::TTL);
 

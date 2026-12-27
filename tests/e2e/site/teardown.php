@@ -17,4 +17,5 @@ if (is_file($quelora_e2e_mu_plugin)) {
 delete_option('quelora_e2e');
 delete_option('quelora_e2e_cloud');
 delete_option('quelora_e2e_fixtures');
+delete_transient('quelora_comments_cloud_availability');
 update_option('show_avatars', '1');
