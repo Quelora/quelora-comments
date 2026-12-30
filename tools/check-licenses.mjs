@@ -4,7 +4,7 @@
  * - every file a release ships (the repository's files without the `export-ignore` ones, as `git archive` packs them,
  *   untracked files included so a new file is caught before its commit) matches a row of the inventory table of
  *   docs/licenses.md, every row matches a shipped file, and every row's license is one a release may bundle;
- * - every license of THIRD-PARTY-NOTICES's lists is one a release may bundle;
+ * - every license of THIRD-PARTY-NOTICES.txt's lists is one a release may bundle;
  * - every PHP, JavaScript and CSS source file of the plugin (`src/`, `admin-app/`, `blocks/`, the root's PHP
  *   files) says `SPDX-License-Identifier: MIT` in its first comment, and no shipped file names another SPDX
  *   license;
@@ -241,10 +241,13 @@ function checkInventory( files ) {
 }
 
 /**
- * Checks the license of every component THIRD-PARTY-NOTICES lists.
+ * Checks the license of every component THIRD-PARTY-NOTICES.txt lists.
  */
 function checkNotices() {
-	const notices = readFileSync( join( ROOT, 'THIRD-PARTY-NOTICES' ), 'utf8' );
+	const notices = readFileSync(
+		join( ROOT, 'THIRD-PARTY-NOTICES.txt' ),
+		'utf8'
+	);
 	const lines = notices.split( '\nLICENSE TEXTS\n' )[ 0 ].split( '\n' );
 	let count = 0;
 	for ( const line of lines ) {
@@ -255,7 +258,7 @@ function checkNotices() {
 		if ( ! match ) {
 			if ( line.startsWith( '- ' ) ) {
 				errors.push(
-					`THIRD-PARTY-NOTICES: no license read from "${ line }".`
+					`THIRD-PARTY-NOTICES.txt: no license read from "${ line }".`
 				);
 			}
 			continue;
@@ -263,12 +266,12 @@ function checkNotices() {
 		count++;
 		if ( ! allowed( match[ 2 ] ) ) {
 			errors.push(
-				`THIRD-PARTY-NOTICES: ${ match[ 1 ] } is under "${ match[ 2 ] }", which a release may not bundle.`
+				`THIRD-PARTY-NOTICES.txt: ${ match[ 1 ] } is under "${ match[ 2 ] }", which a release may not bundle.`
 			);
 		}
 	}
 	if ( count === 0 ) {
-		errors.push( 'THIRD-PARTY-NOTICES lists no component.' );
+		errors.push( 'THIRD-PARTY-NOTICES.txt lists no component.' );
 	}
 }
 
@@ -312,7 +315,11 @@ function checkHeaders( files ) {
  * @param {string[]} files The shipped files.
  */
 function checkPluginLicense( files ) {
-	for ( const file of [ 'LICENSE', 'THIRD-PARTY-NOTICES', 'readme.txt' ] ) {
+	for ( const file of [
+		'LICENSE',
+		'THIRD-PARTY-NOTICES.txt',
+		'readme.txt',
+	] ) {
 		if ( ! files.includes( file ) ) {
 			errors.push( `${ file } does not ship.` );
 		}

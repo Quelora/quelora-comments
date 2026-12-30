@@ -13,12 +13,12 @@ namespace Quelora\Comments\Frontend;
  * site itself (decision D44); nothing names the plugin folder, which may be renamed.
  *
  * The version string is the plugin version followed by the vendored widget build, the first seven characters of the
- * commit `widget/BUILD-INFO` records: `1.0.0-a444f74`. It is added as `?ver=` to the files the page loads (the
+ * commit `widget/BUILD-INFO.txt` records: `1.0.0-a444f74`. It is added as `?ver=` to the files the page loads (the
  * widget's script and stylesheet, which the loader adds, and the vendored Emoji Mart) and passed to the widget as
  * `buildVersion`, which versions its locale requests and their cache keys in localStorage (widget change W6). The
  * build is part of it because a new widget build may be vendored without a plugin version bump: with the plugin
  * version alone, browsers would keep the previous build's files and translations, and a key the new build added
- * would show raw. Without a readable `BUILD-INFO` the version is the plugin version alone.
+ * would show raw. Without a readable `BUILD-INFO.txt` the version is the plugin version alone.
  *
  * The widget strips the query from its own URL, so the worker URL carries the version explicitly (§3.2 item 5): a
  * cached old worker entry would import chunks whose hashed names no longer exist after an update.
@@ -28,7 +28,7 @@ final class WidgetAssets
     /**
      * The vendored build's record (repository, commit, command, time), relative to the plugin folder.
      */
-    public const BUILD_INFO = 'widget/BUILD-INFO';
+    public const BUILD_INFO = 'widget/BUILD-INFO.txt';
 
     /**
      * Characters of the build commit in the version string.
@@ -72,7 +72,7 @@ final class WidgetAssets
     private const SSE_WORKER = ['name' => 'SSEWorker', 'path' => './modules/sse/sseWorker.js'];
 
     /**
-     * The version string, once version() has read `BUILD-INFO`.
+     * The version string, once version() has read `BUILD-INFO.txt`.
      */
     private ?string $assetVersion = null;
 
@@ -94,8 +94,8 @@ final class WidgetAssets
 
     /**
      * The version added to asset URLs and passed as `buildVersion`: the plugin version and the vendored build, or the
-     * plugin version alone when `BUILD-INFO` is missing or names no commit. `BUILD-INFO` is read on the first call
-     * only; Plugin builds one instance per request, and only for a page that prints the widget.
+     * plugin version alone when `BUILD-INFO.txt` is missing or names no commit. It is read on the first call only;
+     * Plugin builds one instance per request, and only for a page that prints the widget.
      */
     public function version(): string
     {
@@ -204,7 +204,7 @@ final class WidgetAssets
     }
 
     /**
-     * The first characters of the commit a `BUILD-INFO` file records on its `commit:` line, in lower case, or null
+     * The first characters of the commit a `BUILD-INFO.txt` file records on its `commit:` line, in lower case, or null
      * when the file is missing or unreadable or has no such line with a hexadecimal commit.
      *
      * @param string $file The file's absolute path.

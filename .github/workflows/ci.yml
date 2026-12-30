@@ -62,7 +62,7 @@ jobs:
         run: npm run build:check
       - name: Bundle budget
         run: npm run build:budget
-      - name: THIRD-PARTY-NOTICES is up to date
+      - name: THIRD-PARTY-NOTICES.txt is up to date
         run: npm run notices:check
       - name: Licenses of the shipped files
         run: npm run licenses:check

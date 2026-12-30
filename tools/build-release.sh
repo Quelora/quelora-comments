@@ -61,10 +61,18 @@ if [ -n "$forbidden" ]; then
     printf 'The release copy contains files it must not ship:\n%s\n' "$forbidden" >&2
     exit 1
 fi
-# widget/BUILD-INFO names the widget build, which is part of the asset version (src/Frontend/WidgetAssets.php).
-for required in quelora-comments.php readme.txt LICENSE THIRD-PARTY-NOTICES vendor/autoload.php build/admin-app.js \
+# The WordPress.org review takes only the file types a plugin normally holds: every file has one of these extensions
+# (or is named LICENSE), so a file without one does not ship.
+unexpected="$(cd "$copy" && find . -type f | sed 's|^\./||' | grep -Ev \
+    '\.(php|js|jsx|css|json|md|txt|pot|wasm)$|(^|/)LICENSE$' || true)"
+if [ -n "$unexpected" ]; then
+    printf 'The release copy contains files of a type a plugin does not normally hold:\n%s\n' "$unexpected" >&2
+    exit 1
+fi
+# widget/BUILD-INFO.txt names the widget build, which is part of the asset version (src/Frontend/WidgetAssets.php).
+for required in quelora-comments.php readme.txt LICENSE THIRD-PARTY-NOTICES.txt vendor/autoload.php build/admin-app.js \
     build/blocks.js blocks/style.css blocks/recent-comments/block.json blocks/most-commented/block.json \
-    blocks/top-commenters/block.json widget/quelora.js widget/BUILD-INFO; do
+    blocks/top-commenters/block.json widget/quelora.js widget/BUILD-INFO.txt; do
     [ -f "$copy/$required" ] || { echo "The release copy lacks ${required}." >&2; exit 1; }
 done
 

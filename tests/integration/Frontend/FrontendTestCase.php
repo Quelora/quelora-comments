@@ -131,11 +131,11 @@ abstract class FrontendTestCase extends RepositoryTestCase
 
     /**
      * The asset version the plugin's own build gives: the test's plugin version and the first seven characters of
-     * the commit `widget/BUILD-INFO` records.
+     * the commit `widget/BUILD-INFO.txt` records.
      */
     protected static function assetVersion(): string
     {
-        $info = (string) file_get_contents(QUELORA_COMMENTS_DIR . 'widget/BUILD-INFO');
+        $info = (string) file_get_contents(QUELORA_COMMENTS_DIR . 'widget/BUILD-INFO.txt');
         preg_match('/^commit: ([0-9a-f]{40})$/m', $info, $match);
 
         return self::VERSION . '-' . substr($match[1] ?? '', 0, 7);

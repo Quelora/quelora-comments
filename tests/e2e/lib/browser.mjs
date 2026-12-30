@@ -96,6 +96,17 @@ export class Visitor {
 	}
 
 	/**
+	 * The token requests: MINT_PATH alone, without the loader's request for their nonce (`?action=rest-nonce`).
+	 *
+	 * @return {Object[]} `{ method, url }` of each.
+	 */
+	mints() {
+		return this.requests.filter(
+			( request ) => request.url === this.origin + MINT_PATH
+		);
+	}
+
+	/**
 	 * The writes sent to the public API.
 	 *
 	 * @return {Object[]} `{ method, url }` of each.
@@ -272,20 +283,29 @@ export class Visitor {
 	}
 
 	/**
-	 * Mints a token as the loader does, in this visitor's page: same origin, the visitor's cookies.
+	 * Mints a token as the loader does, in this visitor's page: same origin, the visitor's cookies and the nonce
+	 * WordPress gives them.
 	 *
 	 * @return {Promise<Object>} The mint endpoint's JSON body.
 	 */
 	mint() {
 		return this.page.evaluate( async ( path ) => {
-			const response = await window.fetch( path, {
-				method: 'POST',
-				credentials: 'same-origin',
-				headers: {
-					'Content-Type': 'application/x-www-form-urlencoded',
-				},
-				body: 'action=quelora_refresh_token',
-			} );
+			const post = ( url, body ) =>
+				window.fetch( url, {
+					method: 'POST',
+					credentials: 'same-origin',
+					headers: {
+						'Content-Type': 'application/x-www-form-urlencoded',
+					},
+					body,
+				} );
+			const nonce = await (
+				await post( path + '?action=rest-nonce', '' )
+			).text();
+			const response = await post(
+				path,
+				'action=quelora_refresh_token&nonce=' + nonce
+			);
 			return response.json();
 		}, MINT_PATH );
 	}

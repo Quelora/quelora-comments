@@ -7,7 +7,8 @@
  *
  * The session: when the `quelora_li` hint cookie says a user is logged in, a token is minted by a same-origin POST to
  * admin-ajax (never printed in the cacheable page, decision D3) and handed to the widget with `Quelora.setSession()`
- * before it starts (`autoInit: false`). The loader keeps its own copy of the session in `localStorage`, with the
+ * before it starts (`autoInit: false`). The mint asks for a WordPress nonce, which the page does not carry for the same
+ * reason: the loader asks core's `rest-nonce` action for one right before each mint. The loader keeps its own copy of the session in `localStorage`, with the
  * hint's value, an opaque discriminator of the WordPress login (D143). A later page view, in this tab or another,
  * reuses that session while the hint still carries the same value and the token has more than five minutes left; it
  * mints only otherwise. So the widget keeps one token across page views (its encrypted profile cache stays readable)
@@ -206,49 +207,89 @@
 	}
 
 	/**
-	 * One request to the mint endpoint.
+	 * One mint: a nonce from WordPress, then the token.
 	 *
 	 * @param {?string} value The hint's value when the request left.
 	 * @return {Promise<{copy: ?Object, ended: boolean}>} The new copy, or why there is none.
 	 */
 	function request( value ) {
-		const sentAt = Date.now();
 		const controller = window.AbortController
 			? new window.AbortController()
 			: null;
 		const abort = controller
 			? window.setTimeout( () => controller.abort(), MINT_ABORT_MS )
 			: 0;
-		return window
-			.fetch( boot.ajaxUrl, {
-				method: 'POST',
-				credentials: 'same-origin',
-				headers: {
-					'Content-Type': 'application/x-www-form-urlencoded',
-				},
-				body: 'action=' + encodeURIComponent( boot.action ),
-				signal: controller ? controller.signal : undefined,
-			} )
-			.then( ( response ) => {
-				if ( response.status === 401 ) {
-					return { copy: null, ended: true };
-				}
-				return response.ok
-					? response.json().then( ( body ) => ( {
-							copy: toCopy(
-								body && body.success ? body.data : null,
-								value,
-								sentAt
-							),
-							ended: false,
-						} ) )
-					: { copy: null, ended: false };
-			} )
+		const signal = controller ? controller.signal : undefined;
+		return post( boot.nonceUrl, '', signal )
+			.then( ( response ) =>
+				response.text().then( ( text ) => {
+					const nonce = text.trim();
+					// WordPress's answer to a visitor who is not logged in.
+					if ( nonce === '0' ) {
+						return { copy: null, ended: true };
+					}
+					return response.ok && nonce
+						? mint( nonce, value, signal )
+						: { copy: null, ended: false };
+				} )
+			)
 			.catch( () => ( { copy: null, ended: false } ) )
 			.then( ( result ) => {
 				window.clearTimeout( abort );
 				return result;
 			} );
+	}
+
+	/**
+	 * A same-origin form POST with the visitor's cookies. The nonce is asked for by POST too, so no cache answers it.
+	 *
+	 * @param {string}       url    The address.
+	 * @param {string}       body   The form's encoded fields.
+	 * @param {?AbortSignal} signal Ends the request.
+	 * @return {Promise<Response>} The answer.
+	 */
+	function post( url, body, signal ) {
+		return window.fetch( url, {
+			method: 'POST',
+			credentials: 'same-origin',
+			headers: {
+				'Content-Type': 'application/x-www-form-urlencoded',
+			},
+			body,
+			signal,
+		} );
+	}
+
+	/**
+	 * The request to the mint endpoint.
+	 *
+	 * @param {string}       nonce  The nonce WordPress gave to this login.
+	 * @param {?string}      value  The hint's value when the request left.
+	 * @param {?AbortSignal} signal Ends the request.
+	 * @return {Promise<{copy: ?Object, ended: boolean}>} The new copy, or why there is none.
+	 */
+	function mint( nonce, value, signal ) {
+		const sentAt = Date.now();
+		const body =
+			'action=' +
+			encodeURIComponent( boot.action ) +
+			'&nonce=' +
+			encodeURIComponent( nonce );
+		return post( boot.ajaxUrl, body, signal ).then( ( response ) => {
+			if ( response.status === 401 ) {
+				return { copy: null, ended: true };
+			}
+			return response.ok
+				? response.json().then( ( answer ) => ( {
+						copy: toCopy(
+							answer && answer.success ? answer.data : null,
+							value,
+							sentAt
+						),
+						ended: false,
+					} ) )
+				: { copy: null, ended: false };
+		} );
 	}
 
 	/**

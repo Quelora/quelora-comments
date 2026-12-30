@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Quelora\Comments\Frontend\WidgetAssets;
 
 /**
- * The asset version: the plugin version and the vendored widget build recorded in `widget/BUILD-INFO`, so a new
+ * The asset version: the plugin version and the vendored widget build recorded in `widget/BUILD-INFO.txt`, so a new
  * build changes the `?ver=` of the widget's files and the `buildVersion` of its cached translations even when the
  * plugin version stays the same. Without a readable record it is the plugin version alone.
  */

@@ -1,5 +1,5 @@
 /**
- * Writes THIRD-PARTY-NOTICES: the third-party software a release bundles, with its licenses and their texts.
+ * Writes THIRD-PARTY-NOTICES.txt: the third-party software a release bundles, with its licenses and their texts.
  *
  * - The admin app and post editor scripts (`build/`): the npm packages webpack put in the output, as the build lists
  *   them (`node_modules/.cache/quelora-comments/bundled-packages.json`, written by admin-app/webpack.config.js), with
@@ -35,7 +35,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath( new URL( '../', import.meta.url ) );
-const OUTPUT = join( ROOT, 'THIRD-PARTY-NOTICES' );
+const OUTPUT = join( ROOT, 'THIRD-PARTY-NOTICES.txt' );
 const BUNDLED = join(
 	ROOT,
 	'node_modules/.cache/quelora-comments/bundled-packages.json'
@@ -196,7 +196,7 @@ function wrap( text ) {
 }
 
 /**
- * The text of THIRD-PARTY-NOTICES.
+ * The text of THIRD-PARTY-NOTICES.txt.
  *
  * @return {string} The file's content.
  */
@@ -540,13 +540,13 @@ if ( args[ 0 ] === '--update-crates' ) {
 			: '';
 		if ( current !== text ) {
 			console.error(
-				'THIRD-PARTY-NOTICES is out of date: run `npm run notices` and commit it.'
+				'THIRD-PARTY-NOTICES.txt is out of date: run `npm run notices` and commit it.'
 			);
 			process.exit( 1 );
 		}
-		console.log( 'THIRD-PARTY-NOTICES is up to date.' );
+		console.log( 'THIRD-PARTY-NOTICES.txt is up to date.' );
 	} else {
 		writeFileSync( OUTPUT, text );
-		console.log( 'THIRD-PARTY-NOTICES written.' );
+		console.log( 'THIRD-PARTY-NOTICES.txt written.' );
 	}
 }

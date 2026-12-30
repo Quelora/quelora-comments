@@ -455,9 +455,10 @@ test.describe( 'audio comments', GLOBAL_STATE, () => {
 			bitrate: 16000,
 		} );
 		await openFresh( speaker );
+		const { data } = await speaker.mint();
 		// 48 kB at 16 kbit/s are 24 s, more than 5 s and its 20% margin.
 		const answer = await speaker.page.evaluate(
-			async ( { entity, clientId } ) => {
+			async ( { entity, clientId, token } ) => {
 				const header = [
 					0x1a, 0x45, 0xdf, 0xa3, 0x9f, 0x42, 0x86, 0x81, 0x01, 0x42,
 					0x82, 0x84, 0x77, 0x65, 0x62, 0x6d,
@@ -477,22 +478,12 @@ test.describe( 'audio comments', GLOBAL_STATE, () => {
 				const hash = [ ...new Uint8Array( digest ) ]
 					.map( ( byte ) => byte.toString( 16 ).padStart( 2, '0' ) )
 					.join( '' );
-				const minted = await (
-					await fetch( '/wp-admin/admin-ajax.php', {
-						method: 'POST',
-						credentials: 'same-origin',
-						headers: {
-							'Content-Type': 'application/x-www-form-urlencoded',
-						},
-						body: 'action=quelora_refresh_token',
-					} )
-				).json();
 				const response = await fetch(
 					`/wp-json/quelora/v1/comments/${ entity }/comment`,
 					{
 						method: 'POST',
 						headers: {
-							Authorization: `Bearer ${ minted.data.token }`,
+							Authorization: `Bearer ${ token }`,
 							'Content-Type': 'application/json',
 							'X-Client-Id': clientId,
 						},
@@ -504,6 +495,7 @@ test.describe( 'audio comments', GLOBAL_STATE, () => {
 			{
 				entity: post.entity,
 				clientId: wp( [ 'option', 'get', 'quelora_client_id' ] ),
+				token: data.token,
 			}
 		);
 		expect( answer.status ).toBe( 500 );

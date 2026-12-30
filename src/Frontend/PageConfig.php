@@ -304,8 +304,9 @@ final class PageConfig
     /**
      * `window.QUELORA_BOOT`, read by the loader.
      *
-     * The mint URL is relative, so the request always goes to the page's own origin (the endpoint refuses others),
-     * even where the admin area is forced to HTTPS. The cookie path and domain let the loader drop a stale hint.
+     * The mint URL is relative, so the request always goes to the page's own origin, even where the admin area is
+     * forced to HTTPS. `nonceUrl` is core's own action that gives a logged-in user the nonce the mint asks for: the
+     * page may come from a cache, so it carries no nonce. The cookie path and domain let the loader drop a stale hint.
      *
      * @return array<string, mixed>
      */
@@ -316,6 +317,7 @@ final class PageConfig
             'ver' => $this->assets->version(),
             'ajaxUrl' => admin_url('admin-ajax.php', 'relative'),
             'action' => TokenMintEndpoint::ACTION,
+            'nonceUrl' => admin_url('admin-ajax.php?action=rest-nonce', 'relative'),
             'hint' => LoginHint::COOKIE,
             'cookiePath' => LoginHint::path(),
             'cookieDomain' => LoginHint::domain(),

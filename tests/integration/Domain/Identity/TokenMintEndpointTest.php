@@ -12,8 +12,8 @@ use Quelora\Comments\Infrastructure\Settings\OptionNames;
 use WP_Session_Tokens;
 
 /**
- * Covers the mint endpoint of specs/widget-integration.md §7.2: who gets a token, which requests are refused, and
- * that no token ever reaches the HTML of a page.
+ * Covers the mint endpoint of specs/widget-integration.md §7.2: who gets a token, and that neither a token nor a nonce
+ * ever reaches the HTML of a page. The nonce every request needs is covered through admin-ajax (TokenMintAjaxTest).
  */
 final class TokenMintEndpointTest extends IdentityTestCase
 {
@@ -21,7 +21,7 @@ final class TokenMintEndpointTest extends IdentityTestCase
     {
         wp_set_current_user(0);
 
-        $response = $this->endpoint()->respond('POST', null, null, null);
+        $response = $this->endpoint()->respond('POST');
 
         $this->assertSame(401, $response->status);
         $this->assertSame(['success' => false], $response->body);
@@ -33,7 +33,7 @@ final class TokenMintEndpointTest extends IdentityTestCase
         wp_set_current_user($userId);
         $_SERVER['HTTP_REFERER'] = home_url('/a-post/?x=1&y=2');
 
-        $response = $this->endpoint()->respond('POST', home_url(), 'same-origin', null);
+        $response = $this->endpoint()->respond('POST');
 
         $this->assertSame(200, $response->status);
         $this->assertTrue($response->body['success']);
@@ -67,10 +67,10 @@ final class TokenMintEndpointTest extends IdentityTestCase
         $second = WP_Session_Tokens::get_instance($userId)->create(time() + HOUR_IN_SECONDS);
 
         $_COOKIE[LOGGED_IN_COOKIE] = wp_generate_auth_cookie($userId, time() + HOUR_IN_SECONDS, 'logged_in', $first);
-        $one = $this->endpoint()->respond('POST', null, 'same-origin', null)->body['data'];
-        $again = $this->endpoint()->respond('POST', null, 'same-origin', null)->body['data'];
+        $one = $this->endpoint()->respond('POST')->body['data'];
+        $again = $this->endpoint()->respond('POST')->body['data'];
         $_COOKIE[LOGGED_IN_COOKIE] = wp_generate_auth_cookie($userId, time() + HOUR_IN_SECONDS, 'logged_in', $second);
-        $other = $this->endpoint()->respond('POST', null, 'same-origin', null)->body['data'];
+        $other = $this->endpoint()->respond('POST')->body['data'];
         unset($_COOKIE[LOGGED_IN_COOKIE]);
 
         $this->assertMatchesRegularExpression('/^[0-9a-f]{32}$/', $one['hint']);
@@ -80,65 +80,17 @@ final class TokenMintEndpointTest extends IdentityTestCase
         $this->assertStringNotContainsString($one['hint'], $first, 'Not a part of the session token.');
     }
 
-    public function test_cross_site_requests_and_bad_nonces_get_403(): void
-    {
-        wp_set_current_user(self::factory()->user->create());
-        $endpoint = $this->endpoint();
-
-        $this->assertSame(403, $endpoint->respond('POST', 'https://attacker.example', null, null)->status);
-        $this->assertSame(403, $endpoint->respond('POST', 'null', null, null)->status);
-        $this->assertSame(403, $endpoint->respond('POST', null, 'cross-site', null)->status);
-        $this->assertSame(403, $endpoint->respond('POST', null, 'same-site', null)->status);
-        $this->assertSame(403, $endpoint->respond('POST', null, null, 'not-a-nonce')->status);
-        $this->assertSame(403, $endpoint->respond('POST', null, null, wp_create_nonce('another-action'))->status);
-        $this->assertSame(['success' => false], $endpoint->respond('POST', null, null, 'bad')->body);
-
-        $nonce = wp_create_nonce('quelora_refresh_token');
-        $this->assertSame(200, $endpoint->respond('POST', null, null, $nonce)->status, 'The original nonce.');
-        $this->assertSame(200, $endpoint->respond('POST', home_url(), null, null)->status);
-        $this->assertSame(200, $endpoint->respond('POST', site_url(), 'same-origin', null)->status);
-    }
-
-    /**
-     * WordPress's list of allowed origins drops the port, so a site on `http://localhost:8889` refused its own
-     * pages (found by the end-to-end suite).
-     */
-    public function test_the_site_origin_is_accepted_with_its_port(): void
-    {
-        wp_set_current_user(self::factory()->user->create());
-        $endpoint = $this->endpoint();
-        $home = static fn (): string => 'http://localhost:8889';
-        add_filter('home_url', $home);
-        add_filter('site_url', $home);
-
-        try {
-            $this->assertSame(200, $endpoint->respond('POST', 'http://localhost:8889', 'same-origin', null)->status);
-            $this->assertSame(403, $endpoint->respond('POST', 'http://localhost:8890', 'same-origin', null)->status);
-            $this->assertSame(403, $endpoint->respond('POST', 'https://localhost:8889', 'same-origin', null)->status);
-        } finally {
-            remove_filter('home_url', $home);
-            remove_filter('site_url', $home);
-        }
-    }
-
-    public function test_a_bad_nonce_is_refused_before_the_login_check(): void
-    {
-        wp_set_current_user(0);
-
-        $this->assertSame(403, $this->endpoint()->respond('POST', null, null, 'not-a-nonce')->status);
-    }
-
     public function test_only_post_mints(): void
     {
         wp_set_current_user(self::factory()->user->create());
 
-        $this->assertSame(405, $this->endpoint()->respond('GET', null, null, null)->status);
+        $this->assertSame(405, $this->endpoint()->respond('GET')->status);
     }
 
-    public function test_the_action_is_registered_for_visitors_and_users(): void
+    public function test_the_action_is_registered_for_logged_in_users_only(): void
     {
         $this->assertNotFalse(has_action('wp_ajax_' . TokenMintEndpoint::ACTION));
-        $this->assertNotFalse(has_action('wp_ajax_nopriv_' . TokenMintEndpoint::ACTION));
+        $this->assertFalse(has_action('wp_ajax_nopriv_' . TokenMintEndpoint::ACTION));
     }
 
     public function test_activation_creates_the_secret_encrypted(): void
@@ -179,7 +131,7 @@ final class TokenMintEndpointTest extends IdentityTestCase
         $html = (string) ob_get_clean();
 
         $this->assertDoesNotMatchRegularExpression('/eyJ[\w-]*\.eyJ[\w-]*\.[\w-]+/', $html);
-        $this->assertStringNotContainsString(wp_create_nonce(TokenMintEndpoint::ACTION), $html);
+        $this->assertStringNotContainsString(wp_create_nonce(TokenMintEndpoint::NONCE_ACTION), $html);
     }
 
     public function test_no_rest_route_mints_a_token(): void

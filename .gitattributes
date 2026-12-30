@@ -41,7 +41,7 @@
 /phpcs.xml.dist export-ignore
 /phpstan.neon.dist export-ignore
 /phpunit.xml.dist export-ignore
-# Development documents; the license inventory ships with THIRD-PARTY-NOTICES.
+# Development documents; the license inventory ships with THIRD-PARTY-NOTICES.txt.
 /docs/*.md export-ignore
 /docs/licenses.md -export-ignore
 /docs/screenshots export-ignore

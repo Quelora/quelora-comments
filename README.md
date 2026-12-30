@@ -78,7 +78,7 @@ every individual check and how to run the integration tests against a specific W
 `npm run build` bundles the admin app and the blocks into `build/`, which is committed: after changing `admin-app/`
 or `blocks/`, run it and commit `build/` with the change. `npm run build:check` (part of `verify`) fails when
 `build/` is stale, and `npm run build:budget` when a script outgrows its gzip budget. When the bundled npm packages
-change, `npm run notices` rewrites `THIRD-PARTY-NOTICES`; `npm run i18n:pot` regenerates the gettext template after
+change, `npm run notices` rewrites `THIRD-PARTY-NOTICES.txt`; `npm run i18n:pot` regenerates the gettext template after
 a change to a PHP or editor string.
 
 ## The vendored widget
@@ -87,10 +87,10 @@ The comment widget that runs in visitors' browsers is developed in its own publi
 [`Quelora/quelora-comments-widget`](https://github.com/Quelora/quelora-comments-widget) (MIT), and its WebAssembly
 modules (Markdown parser, image processor) in
 [`Quelora/quelora-comments-wasm`](https://github.com/Quelora/quelora-comments-wasm) (MIT). `widget/` holds the
-widget's community build, copied unchanged from a tagged release (currently `v1.0.0`; `widget/BUILD-INFO` records the
-tag, commit and build command). To update it, build the new tag in the widget repository
+widget's community build, copied unchanged from a tagged release (currently `v1.0.0`; `widget/BUILD-INFO.txt` records
+the tag, commit and build command). To update it, build the new tag in the widget repository
 (`npm ci && npm run build:community`, or take the `-dist.zip` attached to its release), replace everything in
-`widget/` except `README.md` and `vendor/`, update `BUILD-INFO`, `widget/README.md` and `tools/third-party/widget.json`
+`widget/` except `README.md` and `vendor/`, update `BUILD-INFO.txt`, `widget/README.md` and `tools/third-party/widget.json`
 if the bundled third-party code changed, and run `npm run verify` (the translation and license checks cover the
 widget's files). Changes to the widget itself go to the widget repository. See [`widget/README.md`](widget/README.md).
 
@@ -118,7 +118,7 @@ npm run plugin-check         # WordPress Plugin Check on the unpacked zip, in th
 The zip is `git archive HEAD` (the `export-ignore` rules of `.gitattributes` leave out tests, tools, development
 configuration and documents) plus Composer's production autoloader. It ships the PHP, the committed `build/`, the
 vendored widget, the admin app's source with its webpack config and `package.json` (the human-readable source of the
-minified build), `readme.txt`, `LICENSE`, `THIRD-PARTY-NOTICES` and the license inventory
+minified build), `readme.txt`, `LICENSE`, `THIRD-PARTY-NOTICES.txt` and the license inventory
 [`docs/licenses.md`](docs/licenses.md). The build fails if a test, tool, hidden file, source map or lock file gets in.
 Two builds of one commit produce the same zip.
 
@@ -134,4 +134,4 @@ by hand.
 ## License
 
 MIT, see [`LICENSE`](LICENSE). Every source file says so in its first comment (`SPDX-License-Identifier: MIT`).
-[`THIRD-PARTY-NOTICES`](THIRD-PARTY-NOTICES) lists the third-party software a release bundles, with their licenses.
+[`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt) lists the third-party software a release bundles, with their licenses.

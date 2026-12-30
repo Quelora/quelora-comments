@@ -21,7 +21,7 @@ picker in `vendor/emoji-mart/` (below). The plugin serves it from its own folder
   or peer-to-peer relays), has no chat, call, P2P or resilience code (D160), and shows one neutral message
   ("Comments are temporarily unavailable.") for a suspended Quelora Cloud tenant.
 - Build: `npm ci && npm run build:community` in that repository (Rollup config `js/rollup.community.config.js`, CSS
-  from `scripts/build-community-css.mjs`). `BUILD-INFO` records the repository, the tag, the commit, the command with
+  from `scripts/build-community-css.mjs`). `BUILD-INFO.txt` records the repository, the tag, the commit, the command with
   the Node.js version, and the build time. The plugin adds the commit's first seven characters to its version for the
   asset version (`?ver=` and the widget's `buildVersion`, `src/Frontend/WidgetAssets.php`), so browsers fetch a new
   build's files and translations even when the plugin version stays the same.

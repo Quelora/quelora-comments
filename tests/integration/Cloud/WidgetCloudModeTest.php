@@ -30,6 +30,7 @@ use Quelora\Comments\Plugin;
 use Quelora\Comments\Tests\Integration\Api\Admin\Cloud\CloudModeTestCase;
 use Quelora\Comments\Tests\Unit\Doubles\MockCloud;
 use Quelora\Comments\Tests\Unit\Doubles\MockCloudAdmin;
+use WPDieException;
 
 /**
  * The widget in cloud mode (stage 5.3, specs/cloud-mode.md §5): the page points the widget at the cloud public API
@@ -381,6 +382,24 @@ final class WidgetCloudModeTest extends CloudModeTestCase
         $this->assertSame(0, self::queued(), 'A synced user is not queued again.');
     }
 
+    /**
+     * A page of another site can make a member's browser send the request, but not with the member's nonce
+     * (WordPress.org review of 2026-12-29).
+     */
+    public function test_a_forged_request_gets_no_token_and_queues_no_profile_sync(): void
+    {
+        wp_set_current_user(self::factory()->user->create(['role' => 'subscriber']));
+        $_SERVER['REQUEST_METHOD'] = 'POST';
+
+        $this->assertSame(['success' => false], $this->ajax([]));
+        $this->assertSame(['success' => false], $this->ajax(['nonce' => 'forged']));
+        $this->assertSame(0, self::queued());
+
+        $this->assertTrue($this->ajax(['nonce' => wp_create_nonce('wp_rest')])['success']);
+        $this->assertSame(1, self::queued(), 'The member\'s own page does.');
+        unset($_SERVER['REQUEST_METHOD']);
+    }
+
     public function test_in_local_mode_tokens_use_the_local_secret_and_queue_nothing(): void
     {
         update_option(OptionNames::MODE, CloudMode::LOCAL);
@@ -442,13 +461,45 @@ final class WidgetCloudModeTest extends CloudModeTestCase
     private function mint(int $userId): string
     {
         wp_set_current_user($userId);
-        $response = self::endpoint()->respond('POST', null, null, null);
+        $response = self::endpoint()->respond('POST');
         $this->assertSame(200, $response->status);
         $data = $response->body['data'];
         $this->assertIsArray($data);
         $this->assertIsString($data['token']);
 
         return $data['token'];
+    }
+
+    /**
+     * The JSON answer of the loaded plugin's mint endpoint to an admin-ajax request with these fields.
+     *
+     * @param array<string, string> $fields
+     *
+     * @return array<string, mixed>
+     */
+    private function ajax(array $fields): array
+    {
+        $die = static fn (): callable => static function (): void {
+            throw new WPDieException();
+        };
+        add_filter('wp_doing_ajax', '__return_true');
+        add_filter('wp_die_ajax_handler', $die, 99);
+        $_REQUEST = $fields;
+        ob_start();
+        try {
+            self::endpoint()->handle();
+            $this->fail('The endpoint ends the request.');
+        } catch (WPDieException) {
+            $answer = json_decode((string) ob_get_contents(), true);
+        } finally {
+            ob_end_clean();
+            $_REQUEST = [];
+            remove_filter('wp_die_ajax_handler', $die, 99);
+            remove_filter('wp_doing_ajax', '__return_true');
+        }
+        $this->assertIsArray($answer);
+
+        return $answer;
     }
 
     /**

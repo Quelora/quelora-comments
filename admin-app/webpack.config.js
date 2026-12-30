@@ -13,7 +13,7 @@
  * - No `-rtl.css` copy: the app's direction follows its own language, not wp-admin's, so its one stylesheet uses
  *   logical properties and `[dir="rtl"]` rules instead (src/styles/overrides.css).
  * - Every build lists the npm packages it bundled in `node_modules/.cache/quelora-comments/bundled-packages.json`,
- *   from which tools/third-party-notices.mjs writes THIRD-PARTY-NOTICES.
+ *   from which tools/third-party-notices.mjs writes THIRD-PARTY-NOTICES.txt.
  *
  * SPDX-License-Identifier: MIT
  */
@@ -219,7 +219,7 @@ const appConfig = {
  * The app with the component catalog, in its own compilation and folder (`build/catalog/`), so the app's own build
  * never references the catalog. wp-admin loads it instead of the app under `WP_DEBUG` when it is there
  * (src/Admin/App/AdminAssets.php). Its packages are those of the app plus the catalog's, so it does not write the
- * bundled packages' list, which THIRD-PARTY-NOTICES reads for the shipped build.
+ * bundled packages' list, which THIRD-PARTY-NOTICES.txt reads for the shipped build.
  */
 const catalogConfig = {
 	...appConfig,

@@ -228,6 +228,7 @@ final class PageOutputTest extends FrontendTestCase
         $this->assertSame(self::assetVersion(), $boot['ver']);
         $this->assertSame('/wp-admin/admin-ajax.php', $boot['ajaxUrl']);
         $this->assertSame(TokenMintEndpoint::ACTION, $boot['action']);
+        $this->assertSame('/wp-admin/admin-ajax.php?action=rest-nonce', $boot['nonceUrl']);
         $this->assertSame('quelora_li', $boot['hint']);
         foreach (['quelora.js', 'css/quelora.min.css', 'worker/queloraWorker.js', 'locales/en/common.json'] as $file) {
             $this->assertFileExists(QUELORA_COMMENTS_DIR . 'widget/' . $file);

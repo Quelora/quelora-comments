@@ -17,13 +17,14 @@ use Quelora\Comments\Infrastructure\Crypto\InvalidEncryptionKey;
 
 /**
  * The cache-safe mint endpoint (specs/widget-integration.md §7.2, decision D3): `POST admin-ajax.php` with
- * `action=quelora_refresh_token`, the original plugin's action name, registered for logged-in and anonymous visitors.
+ * `action=quelora_refresh_token`, the original plugin's action name, for logged-in users.
  *
- * admin-ajax rather than a REST route: REST cookie authentication requires a nonce, and a nonce cannot live in HTML a
- * page cache may serve to someone else. Cross-site requests are refused from the `Origin` and `Sec-Fetch-Site`
- * headers instead; a `nonce` parameter, which the original plugin's script sent, is still verified when present.
- * Even a forged request would gain nothing: the browser does not let another origin read the response. POST answers
- * are never stored by page caches, and the response forbids storing it anywhere.
+ * Every request carries a WordPress nonce, checked before anything else is read or done: a request without a valid
+ * one is refused, so another site cannot make a member's browser ask for a token (or, in cloud mode, queue their
+ * profile sync). The nonce is not printed in the page, whose HTML a page cache may serve to someone else: the loader
+ * asks WordPress for it first, at core's own `admin-ajax.php?action=rest-nonce`, which answers logged-in users only
+ * and whose answer another origin cannot read. POST answers are never stored by page caches, and the response forbids
+ * storing it anywhere.
  *
  * The endpoint is the same in both modes; the token's key follows the mode (TokenIssuer). After each token it hands
  * the user to an optional listener, which in cloud mode queues the user's first profile sync (specs/cloud-mode.md
@@ -32,9 +33,14 @@ use Quelora\Comments\Infrastructure\Crypto\InvalidEncryptionKey;
 final class TokenMintEndpoint
 {
     /**
-     * The admin-ajax action, and the nonce action of the original plugin.
+     * The admin-ajax action.
      */
     public const ACTION = 'quelora_refresh_token';
+
+    /**
+     * The nonce's action: the one core's `rest-nonce` gives to a logged-in user.
+     */
+    public const NONCE_ACTION = 'wp_rest';
 
     /**
      * Sent with every answer: the body is a credential of one user.
@@ -60,19 +66,27 @@ final class TokenMintEndpoint
     }
 
     /**
-     * `wp_ajax_quelora_refresh_token` and `wp_ajax_nopriv_quelora_refresh_token`: answers and ends the request.
+     * `wp_ajax_quelora_refresh_token`: checks the nonce, answers and ends the request.
      */
     public function handle(): void
     {
-        // phpcs:disable WordPress.Security.NonceVerification.Missing -- The nonce is optional by design (see above).
-        $response = $this->respond(
-            self::server('REQUEST_METHOD') ?? 'GET',
-            self::server('HTTP_ORIGIN'),
-            self::server('HTTP_SEC_FETCH_SITE'),
-            isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : null
-        );
-        // phpcs:enable
+        if (false === check_ajax_referer(self::NONCE_ACTION, 'nonce', false)) {
+            $this->send(MintResponse::refused(403));
 
+            return;
+        }
+        $method = isset($_SERVER['REQUEST_METHOD']) && is_string($_SERVER['REQUEST_METHOD'])
+            ? sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD']))
+            : 'GET';
+
+        $this->send($this->respond($method));
+    }
+
+    /**
+     * Sends an answer and ends the request.
+     */
+    private function send(MintResponse $response): void
+    {
         nocache_headers();
         if (!headers_sent()) {
             // Replaces the longer value of nocache_headers() with the one the spec names.
@@ -84,25 +98,15 @@ final class TokenMintEndpoint
     }
 
     /**
-     * The answer for a request, for the current WordPress user.
+     * The answer for the current WordPress user, to a request whose nonce handle() verified.
      *
-     * @param string      $method    HTTP method.
-     * @param string|null $origin    `Origin` header, when sent.
-     * @param string|null $fetchSite `Sec-Fetch-Site` header, when sent.
-     * @param string|null $nonce     `nonce` parameter, when sent.
+     * @param string $method HTTP method.
      */
-    public function respond(string $method, ?string $origin, ?string $fetchSite, ?string $nonce): MintResponse
+    public function respond(string $method): MintResponse
     {
         if ('POST' !== strtoupper($method)) {
             // A GET answer could be stored by a cache along the way.
             return MintResponse::refused(405);
-        }
-        if (
-            (null !== $origin && !self::isSiteOrigin($origin))
-            || (null !== $fetchSite && 'same-origin' !== $fetchSite)
-            || (null !== $nonce && false === wp_verify_nonce($nonce, self::ACTION))
-        ) {
-            return MintResponse::refused(403);
         }
 
         $userId = get_current_user_id();
@@ -132,46 +136,5 @@ final class TokenMintEndpoint
         $referer = wp_get_referer();
 
         return wp_specialchars_decode(wp_logout_url(false === $referer ? home_url('/') : $referer), ENT_QUOTES);
-    }
-
-    /**
-     * Whether an `Origin` header names the site itself: the origin of the home or site URL, port included, or one
-     * WordPress allows (`allowed_http_origins`).
-     *
-     * WordPress's own list drops the port (`get_allowed_http_origins()`), so on a site served on a port other than
-     * the scheme's default, such as `http://localhost:8889`, it refuses the site's own pages.
-     */
-    private static function isSiteOrigin(string $origin): bool
-    {
-        if ('' !== is_allowed_http_origin($origin)) {
-            return true;
-        }
-
-        return in_array($origin, [self::originOf(home_url()), self::originOf(site_url())], true);
-    }
-
-    /**
-     * The origin of a URL as a browser sends it (`scheme://host[:port]`, the port only when not the scheme's
-     * default), or '' when the URL has no scheme or host.
-     */
-    private static function originOf(string $url): string
-    {
-        $parts = wp_parse_url($url);
-        if (!is_array($parts) || !isset($parts['scheme'], $parts['host'])) {
-            return '';
-        }
-        $scheme = strtolower($parts['scheme']);
-        $port = $parts['port'] ?? null;
-        $default = 'https' === $scheme ? 443 : 80;
-
-        return $scheme . '://' . strtolower($parts['host']) . (null === $port || $default === $port ? '' : ':' . $port);
-    }
-
-    /**
-     * A request header or server value, when present.
-     */
-    private static function server(string $name): ?string
-    {
-        return isset($_SERVER[$name]) ? sanitize_text_field(wp_unslash($_SERVER[$name])) : null;
     }
 }

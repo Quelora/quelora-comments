@@ -14,7 +14,7 @@
  * Every step also checks that no request left the site's host (but Turnstile's script, which the test serves).
  */
 import { test, expect } from '@playwright/test';
-import { MINT_PATH, Visitor } from './lib/browser.mjs';
+import { Visitor } from './lib/browser.mjs';
 import { asMember, sql } from './lib/moderation.mjs';
 import {
 	AI_CLIENT,
@@ -139,7 +139,7 @@ function journey( services ) {
 		await a.logIn();
 		await a.openPost();
 
-		const mints = a.requestsTo( MINT_PATH );
+		const mints = a.mints();
 		expect( mints ).toHaveLength( 1 );
 		expect( mints[ 0 ].method ).toBe( 'POST' );
 		const cookies = await a.context.cookies();

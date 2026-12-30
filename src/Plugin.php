@@ -2007,9 +2007,8 @@ final class Plugin
             $this->cloudPrivacy?->register();
         }
         if (null !== $this->tokens) {
-            // Anonymous visitors reach the endpoint too, and get a 401 rather than admin-ajax's bare `0`.
+            // Logged-in users only: WordPress answers an anonymous visitor's request itself (400, `0`).
             add_action('wp_ajax_' . TokenMintEndpoint::ACTION, [$this->tokens, 'handle']);
-            add_action('wp_ajax_nopriv_' . TokenMintEndpoint::ACTION, [$this->tokens, 'handle']);
         }
         $this->api?->register();
         $this->adminApi?->register();

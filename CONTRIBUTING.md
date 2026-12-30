@@ -48,7 +48,7 @@ Thank you for helping. Bug reports, fixes, translations, tests and documentation
   the maintainers' design notes, which are not published. You do not need them: each comment is meant to stand on
   its own. New code does not need such references.
 - **Dependencies**: a new bundled npm package must have a license a WordPress.org plugin may bundle (MIT, ISC, BSD,
-  Apache-2.0 and similar); `npm run notices` updates `THIRD-PARTY-NOTICES` and `npm run licenses:check` verifies it.
+  Apache-2.0 and similar); `npm run notices` updates `THIRD-PARTY-NOTICES.txt` and `npm run licenses:check` verifies it.
 
 ## License
 

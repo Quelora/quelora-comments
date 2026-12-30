@@ -87,8 +87,8 @@ test(
 
 /**
  * The plugin version and the asset version of the checkout: the plugin header's version and the first seven
- * characters of the widget build commit in `widget/BUILD-INFO` (WidgetAssets). The release acceptance test runs this
- * suite against the zip of the same commit, so there it also checks that the zip ships `BUILD-INFO`.
+ * characters of the widget build commit in `widget/BUILD-INFO.txt` (WidgetAssets). The release acceptance test runs
+ * this suite against the zip of the same commit, so there it also checks that the zip ships `BUILD-INFO.txt`.
  *
  * @return {{plugin: string, assets: string}} Both versions.
  */
@@ -98,7 +98,7 @@ function versions() {
 	const plugin = read( 'quelora-comments.php' ).match(
 		/^ \* Version: *(\S+)$/m
 	)[ 1 ];
-	const commit = read( 'widget/BUILD-INFO' ).match(
+	const commit = read( 'widget/BUILD-INFO.txt' ).match(
 		/^commit: ([0-9a-f]{40})$/m
 	)[ 1 ];
 	return { plugin, assets: `${ plugin }-${ commit.slice( 0, 7 ) }` };

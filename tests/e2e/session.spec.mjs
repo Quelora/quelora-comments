@@ -133,7 +133,7 @@ test( 'two page views of one login mint once and read the profile from its cache
 	await expect
 		.poll( async () => ( await stored( a.page ) ).profile )
 		.not.toBeNull();
-	expect( a.requestsTo( MINT_PATH ) ).toHaveLength( 1 );
+	expect( a.mints() ).toHaveLength( 1 );
 	expect( ownProfileRequests( a ) ).toHaveLength( 1 );
 	const first = await stored( a.page );
 	expect( first.copy.hint ).toMatch( /^[0-9a-f]{32}$/ );
@@ -142,16 +142,14 @@ test( 'two page views of one login mint once and read the profile from its cache
 	await a.page.goto( post.url );
 	await a.openPost();
 	await appLoaded( a.page );
-	expect( a.requestsTo( MINT_PATH ), 'no mint on another post' ).toHaveLength(
-		1
-	);
+	expect( a.mints(), 'no mint on another post' ).toHaveLength( 1 );
 	expect( ownProfileRequests( a ) ).toHaveLength( 1 );
 
 	await a.page.reload();
 	await a.openPost();
 	await appLoaded( a.page );
 
-	expect( a.requestsTo( MINT_PATH ), 'no second mint' ).toHaveLength( 1 );
+	expect( a.mints(), 'no second mint' ).toHaveLength( 1 );
 	expect(
 		ownProfileRequests( a ),
 		'the profile came from the cache the same token encrypted'
@@ -171,7 +169,7 @@ test( 'two page views of one login mint once and read the profile from its cache
 		)
 	).toHaveCount( 1 );
 	await appLoaded( tab );
-	expect( a.requestsTo( MINT_PATH ) ).toHaveLength( 1 );
+	expect( a.mints() ).toHaveLength( 1 );
 	await tab.close();
 
 	// The boot sends no health check: neither resilience nor P2P is on.
@@ -217,12 +215,12 @@ test( 'a logout and another member on the same browser: a new mint and nothing o
 	);
 	users.push( a.user.id );
 	a.user = { id, login };
-	const mintsBefore = a.requestsTo( MINT_PATH ).length;
+	const mintsBefore = a.mints().length;
 	await a.logIn();
 	await a.openPost();
 	await appLoaded( a.page );
 
-	expect( a.requestsTo( MINT_PATH ).length ).toBe( mintsBefore + 1 );
+	expect( a.mints().length ).toBe( mintsBefore + 1 );
 	const after = await stored( a.page );
 	expect( after.copy.sub ).toBe( author( id ) );
 	expect( after.copy.hint ).not.toBe( copy.hint );
@@ -247,7 +245,7 @@ test( 'a tab that comes back after its token expired renews it', async ( {
 		.poll( async () => ( await stored( page ) ).copy )
 		.not.toBeNull();
 	const before = ( await stored( page ) ).copy;
-	const mints = c.requestsTo( MINT_PATH ).length;
+	const mints = c.mints().length;
 
 	// The tab was hidden for twenty minutes: its timers did not run.
 	await page.clock.setSystemTime( Date.now() + 20 * 60 * 1000 );
@@ -255,9 +253,7 @@ test( 'a tab that comes back after its token expired renews it', async ( {
 		window.document.dispatchEvent( new window.Event( 'visibilitychange' ) )
 	);
 
-	await expect
-		.poll( () => c.requestsTo( MINT_PATH ).length )
-		.toBe( mints + 1 );
+	await expect.poll( () => c.mints().length ).toBe( mints + 1 );
 	// A new session counted from the tab's clock (the token itself may be the same when both mints fall in one
 	// second of the server's clock).
 	await expect

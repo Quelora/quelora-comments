@@ -19,6 +19,7 @@ const BOOT = {
 	ver: '1.2.3',
 	ajaxUrl: '/wp-admin/admin-ajax.php',
 	action: 'quelora_refresh_token',
+	nonceUrl: '/wp-admin/admin-ajax.php?action=rest-nonce',
 	hint: 'quelora_li',
 	cookiePath: '/',
 	cookieDomain: '',
@@ -51,6 +52,20 @@ function answer( status, data ) {
 		ok: status >= 200 && status < 300,
 		json: async () =>
 			data ? { success: true, data } : { success: false },
+	};
+}
+
+/**
+ * WordPress's answer to the request for a nonce: text, not JSON.
+ *
+ * @param {string} text     The body: the nonce, or `0` when nobody is logged in.
+ * @param {number} [status] HTTP status.
+ */
+function nonceAnswer( text, status = 200 ) {
+	return {
+		status,
+		ok: status >= 200 && status < 300,
+		text: async () => text,
 	};
 }
 
@@ -108,6 +123,7 @@ function browserStorage() {
  * @param {string}   [options.hash]       The location hash.
  * @param {number}   [options.anchors]    How many anchors the page holds.
  * @param {Object[]} [options.answers]    Mint answers, in order; a function answers when the test calls it.
+ * @param {Object[]} [options.nonces]     Answers to the requests for a nonce, in order; then `nonce1`, `nonce2`...
  * @param {string}   [options.stylesheet] What the stylesheet does: 'load', 'error' or 'wait' (the test fires it).
  * @param {Object}   [options.storage]    The browser's localStorage (shared between page views).
  * @param {Object}   [options.clock]      `{ now }`, shared between page views.
@@ -119,6 +135,7 @@ function run( {
 	hash = '',
 	anchors = 1,
 	answers = [],
+	nonces = [],
 	stylesheet = 'load',
 	storage = browserStorage(),
 	clock = { now: START },
@@ -134,6 +151,7 @@ function run( {
 	);
 	const page = {
 		requests: [],
+		nonceRequests: [],
 		widget: [],
 		appended: [],
 		cookieWrites: [],
@@ -238,6 +256,13 @@ function run( {
 		},
 		console: { warn: ( message ) => page.warnings.push( message ) },
 		fetch: ( url, init ) => {
+			if ( url === BOOT.nonceUrl ) {
+				page.nonceRequests.push( { url, init } );
+				return Promise.resolve(
+					nonces.shift() ||
+						nonceAnswer( 'nonce' + page.nonceRequests.length )
+				);
+			}
 			page.requests.push( { url, init } );
 			const next = answers.shift();
 			if ( typeof next === 'function' ) {
@@ -422,7 +447,11 @@ test( 'a logged-in user gets a token by same-origin POST, stored before the widg
 	assert.equal( url, '/wp-admin/admin-ajax.php' );
 	assert.equal( init.method, 'POST' );
 	assert.equal( init.credentials, 'same-origin' );
-	assert.equal( init.body, 'action=quelora_refresh_token' );
+	assert.equal( init.body, 'action=quelora_refresh_token&nonce=nonce1' );
+	// The nonce is not in the page, which may be cached: WordPress gives it, by a POST no cache answers.
+	assert.equal( page.nonceRequests.length, 1 );
+	assert.equal( page.nonceRequests[ 0 ].init.method, 'POST' );
+	assert.equal( page.nonceRequests[ 0 ].init.credentials, 'same-origin' );
 	// No copy of an earlier session: whatever the widget stored may be another user's.
 	assert.deepEqual( page.widget, [
 		[ 'clearSession' ],
@@ -824,6 +853,69 @@ test( 'an ended session drops the hint and starts the widget without a session',
 	page.dispatch( 'quelora:token-invalid' );
 	await settle();
 	assert.equal( page.requests.length, 1 );
+} );
+
+test( 'a login WordPress does not know ends the session without a token request', async () => {
+	const page = run( { cookie: HINT, nonces: [ nonceAnswer( '0', 400 ) ] } );
+
+	page.approach();
+	await settle();
+
+	assert.equal( page.requests.length, 0 );
+	assert.deepEqual( page.widget, [ [ 'clearSession' ], [ 'init' ] ] );
+	assert.match( page.cookieWrites[ 0 ], /^quelora_li=; Max-Age=0; path=\/$/ );
+	assert.equal( page.pending().length, 0, 'nothing is retried' );
+} );
+
+test( 'without a nonce no token is asked for, and the next try asks for both', async () => {
+	const minted = session();
+	const page = run( {
+		cookie: HINT,
+		nonces: [
+			nonceAnswer( '<html>Bad gateway</html>', 502 ),
+			nonceAnswer( '' ),
+		],
+		answers: [ answer( 200, minted ) ],
+	} );
+	page.approach();
+	await settle();
+	assert.equal( page.requests.length, 0 );
+	assert.equal( page.cookieWrites.length, 0, 'the hint stays' );
+
+	page.fire( page.pending()[ 0 ] );
+	await settle();
+	assert.equal( page.requests.length, 0 );
+
+	page.fire( page.pending()[ 0 ] );
+	await settle();
+	assert.equal( page.requests.length, 1 );
+	assert.match( page.requests[ 0 ].init.body, /&nonce=nonce3$/ );
+	assert.deepEqual( page.widget[ page.widget.length - 1 ], [
+		'setSession',
+		detail( minted ),
+	] );
+} );
+
+test( 'a refused nonce is not sent again: each try asks for a new one', async () => {
+	const minted = session();
+	const page = run( {
+		cookie: HINT,
+		answers: [ answer( 403 ), answer( 200, minted ) ],
+	} );
+	page.approach();
+	await settle();
+	assert.equal( page.cookieWrites.length, 0, 'the hint stays' );
+
+	page.fire( page.pending()[ 0 ] );
+	await settle();
+	assert.deepEqual(
+		page.requests.map( ( { init } ) => init.body.split( '&nonce=' )[ 1 ] ),
+		[ 'nonce1', 'nonce2' ]
+	);
+	assert.deepEqual( page.widget[ page.widget.length - 1 ], [
+		'setSession',
+		detail( minted ),
+	] );
 } );
 
 test( 'a failed mint keeps the hint and retries with a growing delay that never stops', async () => {

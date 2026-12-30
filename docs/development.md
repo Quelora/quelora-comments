@@ -22,7 +22,7 @@ Run both before every push. Without Docker, the individual checks also run on th
 | `npm run lint:js` | ESLint with the `@wordpress/scripts` configuration |
 | `npm run build:check` | Rebuilds the admin app and fails when `build/` differs from the committed build |
 | `npm run build:budget` | Fails when the admin app's initial script or a post editor script outgrows its gzip budget |
-| `npm run notices:check` | Fails when `THIRD-PARTY-NOTICES` does not match the packages of the last build (`npm run notices` rewrites it) |
+| `npm run notices:check` | Fails when `THIRD-PARTY-NOTICES.txt` does not match the packages of the last build (`npm run notices` rewrites it) |
 | `npm run licenses:check` | Fails when a shipped file is missing from the license inventory (`docs/licenses.md`), a bundled component's license is not one a release may bundle, a source file lacks its `SPDX-License-Identifier: MIT` header, or a license field is not MIT |
 | `npm run i18n:check` | Fails when a translation set lacks a key of its English file in one of the 12 languages, or the admin app's English keys and the keys its code names differ ([Translations](#translations)) |
 | `npm run test:js:admin` | Unit tests of the admin app's API client, hooks, settings, post form, checklist rules, post list helpers, setup wizard rules and the post editors' summary and save (`tests/js/admin/`, Node's test runner; hooks run on a minimal React stand-in, `tests/js/admin/support/`) |

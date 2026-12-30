@@ -49,8 +49,10 @@ final class AdminAccess
         if (!is_user_logged_in()) {
             return $this->forbidden(401);
         }
-        $nonce = $request->get_header('X-WP-Nonce') ?? $request->get_param('_wpnonce');
-        if (!is_string($nonce) || false === wp_verify_nonce($nonce, self::NONCE_ACTION)) {
+        // Anything but a text counts as no nonce, which never verifies.
+        $sent = $request->get_header('X-WP-Nonce') ?? $request->get_param('_wpnonce');
+        $nonce = is_string($sent) ? sanitize_text_field($sent) : '';
+        if (false === wp_verify_nonce($nonce, self::NONCE_ACTION)) {
             return $this->forbidden(403);
         }
 

@@ -4,7 +4,7 @@ Tags: comments, moderation, discussion, notifications, reactions
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -323,7 +323,7 @@ The plugin ships minified JavaScript. Its human-readable source:
   in `package.json`. `npm install && npm run build`
   (Node.js 22 or newer) builds them into `build/`. Repository: https://github.com/Quelora/quelora-comments.
 * The comment widget in `widget/`: https://github.com/Quelora/quelora-comments-widget, tag v1.0.0 (the tag and
-  commit are recorded in `widget/BUILD-INFO`), built with `npm ci && npm run build:community`; the same build is
+  commit are recorded in `widget/BUILD-INFO.txt`), built with `npm ci && npm run build:community`; the same build is
   attached to the tag's release as quelora-comments-widget-1.0.0-dist.zip. Its WebAssembly modules
   (`widget/worker/pkg/`) are built from https://github.com/Quelora/quelora-comments-wasm, tag v0.1.0, with its
   `build.sh` (`wasm-pack build --release --target web` in `markdown-parser/` and `image-processor/`, then
@@ -331,7 +331,7 @@ The plugin ships minified JavaScript. Its human-readable source:
 * The emoji picker in `widget/vendor/emoji-mart/`: Emoji Mart 5.6.0, https://github.com/missive/emoji-mart, unchanged
   except that the release drops its `sourceMappingURL` comment (the map is not shipped).
 
-The versions and licenses of the bundled third-party packages are listed in `THIRD-PARTY-NOTICES`.
+The versions and licenses of the bundled third-party packages are listed in `THIRD-PARTY-NOTICES.txt`.
 
 = How do I report a bug, contribute or report a security issue? =
 
@@ -588,6 +588,11 @@ for confirmation and applies at once), or set the option:
 
 == Changelog ==
 
+= 1.0.4 =
+* A member's session request always carries a WordPress nonce, which the page's script asks WordPress for right before;
+  a request without a valid one is refused.
+* The third-party notices and the widget's build record are `.txt` files.
+
 = 1.0.3 =
 * Quelora → Cloud contacts Quelora only when an administrator asks: whether Quelora Cloud takes new sites is read with
   the "Check availability" button, or when the site is connected after accepting the service's terms. The request
@@ -610,6 +615,10 @@ for confirmation and applies at once), or set the option:
   comments; personal data export and erasure; 12 languages.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Clear the page cache and the CDN after updating, so that visitors load the new script: with the old one members read
+as guests.
 
 = 1.0.3 =
 AI moderation now uses the provider set up in Settings → Connectors (WordPress 7.0 or later). A site that moderated

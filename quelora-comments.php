@@ -4,7 +4,7 @@
  * Plugin Name:       Quelora Comments
  * Plugin URI:        https://github.com/Quelora/quelora-comments
  * Description:       Self-hosted community comments: member follows, activity feed, moderation, optional gamification.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.6
  * Requires PHP:      8.0
  * Author:            Quelora
@@ -22,7 +22,7 @@ declare(strict_types=1);
 
 defined('ABSPATH') || exit;
 
-define('QUELORA_COMMENTS_VERSION', '1.0.3');
+define('QUELORA_COMMENTS_VERSION', '1.0.4');
 define('QUELORA_COMMENTS_FILE', __FILE__);
 define('QUELORA_COMMENTS_DIR', plugin_dir_path(__FILE__));
 define('QUELORA_COMMENTS_URL', plugin_dir_url(__FILE__));
