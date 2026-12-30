@@ -10,7 +10,12 @@
  */
 import { createHash } from 'node:crypto';
 import { test, expect } from '@playwright/test';
-import { API_PATH, MINT_PATH, Visitor } from './lib/browser.mjs';
+import {
+	API_PATH,
+	MINT_PATH,
+	Visitor,
+	withoutNonceUrl,
+} from './lib/browser.mjs';
 import { GLOBAL_STATE, site } from './lib/site.mjs';
 
 /**
@@ -50,7 +55,7 @@ function entityOf( postId ) {
 function pluginParts( html ) {
 	return [
 		...html.matchAll(
-			/<div data-entity-anchor=[^>]*>[\s\S]*?<\/span><\/div>|<script[^>]* id="quelora-(?:config|loader)"[^>]*>[\s\S]*?<\/script>/g
+			/<div data-entity-anchor=[^>]*>[\s\S]*?<\/span><\/div>|<script[^>]* id=["']quelora-comments-loader-js(?:-before)?["'][^>]*>[\s\S]*?<\/script>/g
 		),
 	].map( ( match ) => match[ 0 ] );
 }
@@ -134,7 +139,7 @@ test(
 		expect( forMember ).toEqual( forAnonymous );
 		const parts = forMember.join( '\n' );
 		expect( parts ).not.toMatch( /eyJ[\w-]+\.[\w-]+\.[\w-]+/ );
-		expect( parts ).not.toMatch( /nonce/i );
+		expect( withoutNonceUrl( parts ) ).not.toMatch( /nonce/i );
 		// The whole login: `quelora-e2e-a` is also how the slug of another test's post (`quelora-e2e-analytics-…`) starts.
 		expect( parts ).not.toMatch(
 			new RegExp( `${ users.a.login }(?![\\w-])` )

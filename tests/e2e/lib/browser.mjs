@@ -24,6 +24,25 @@ export const API_PATH = '/wp-json/quelora/v1/';
 export const MINT_PATH = '/wp-admin/admin-ajax.php';
 
 /**
+ * Core's own action that gives a logged-in user the nonce of the token request. Its address is in every page.
+ */
+export const NONCE_URL = MINT_PATH + '?action=rest-nonce';
+
+/**
+ * What the plugin adds to a page, without the one mention of a nonce it may hold: the fixed address the loader asks
+ * for one. The address must be there exactly, so any other text about a nonce stays for the caller to find.
+ *
+ * @param {string} parts The plugin's parts of the page.
+ * @return {string} The parts without the address.
+ */
+export function withoutNonceUrl( parts ) {
+	const entry =
+		'"nonceUrl":' + JSON.stringify( NONCE_URL ).replaceAll( '/', '\\/' );
+	expect( parts ).toContain( entry );
+	return parts.replace( entry, '' );
+}
+
+/**
  * One visitor: a browser context of their own, its requests and the page they look at.
  */
 export class Visitor {

@@ -10,7 +10,12 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
-import { API_PATH, MINT_PATH, Visitor } from './lib/browser.mjs';
+import {
+	API_PATH,
+	MINT_PATH,
+	Visitor,
+	withoutNonceUrl,
+} from './lib/browser.mjs';
 import { newPost } from './lib/moderation.mjs';
 import { GLOBAL_STATE, site, wp } from './lib/site.mjs';
 
@@ -73,7 +78,7 @@ test(
 		expect( forMember ).toEqual( forAnonymous );
 		const parts = forMember.join( '\n' );
 		expect( parts ).not.toMatch( /eyJ[\w-]+\.[\w-]+\.[\w-]+/ );
-		expect( parts ).not.toMatch( /nonce/i );
+		expect( withoutNonceUrl( parts ) ).not.toMatch( /nonce/i );
 		expect( parts ).not.toContain( users.a.login );
 		expect( parts ).not.toContain(
 			createHash( 'sha256' )

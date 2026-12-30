@@ -19,7 +19,7 @@
  */
 import { createHmac } from 'node:crypto';
 import { test, expect } from '@playwright/test';
-import { MINT_PATH, Visitor } from './lib/browser.mjs';
+import { MINT_PATH, Visitor, withoutNonceUrl } from './lib/browser.mjs';
 import { GLOBAL_STATE, site, wp } from './lib/site.mjs';
 
 /** The mock cloud's public API (tests/unit/Doubles/MockCloud.php). */
@@ -314,7 +314,7 @@ test(
 			const scripts = forMember.join( '\n' );
 			expect( scripts ).toContain( 'cloud-api.example.test' );
 			expect( scripts ).not.toMatch( /eyJ[\w-]+\.[\w-]+\.[\w-]+/ );
-			expect( scripts ).not.toMatch( /nonce/i );
+			expect( withoutNonceUrl( scripts ) ).not.toMatch( /nonce/i );
 			expect( scripts ).not.toContain( WIDGET_SECRET );
 			expect( scripts ).not.toContain( users.a.login );
 
