@@ -104,7 +104,7 @@ Quelora Cloud is an optional hosted service of the Quelora project for sites tha
 community data themselves. An administrator can connect a site with a connection string the cloud issues and move
 the data there (and back); in cloud mode the widget talks to the cloud's API and the wp-admin screens work through
 the site's server. The cloud client lives in `src/Cloud/`, and all its tests run against a mock
-cloud. `readme.txt` ("Quelora Cloud") lists exactly what is sent and when.
+cloud. [`docs/external-services.md`](docs/external-services.md) lists exactly what is sent and when.
 
 ## Release zip
 

@@ -8,212 +8,124 @@ Stable tag: 1.0.4
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
-Self-hosted community comments: threads, mentions, member follows with an activity feed, moderation and optional gamification.
+Turn your readers into a community: replies, likes, followers, notifications and easy moderation. Free, and on your own site.
 
 == Description ==
 
-Quelora Comments makes a community of a site's commenters: members follow one another, see the activity of those they
-follow and, optionally, earn XP, levels and quest rewards. It replaces the theme's comment area and keeps every
-comment, reaction, follow and notification in the WordPress database, with no Quelora server. Nothing goes to another
-service unless an administrator turns one on (see "External services"); visitors' browsers load members' avatars, GIF
-images and, after a click on a placeholder, a video or audio player.
+**Give your comment section a life of its own.** Quelora Comments turns the plain WordPress comment form into a lively
+conversation: your readers reply, like, mention each other, follow the people they enjoy reading and come back for the
+answers.
 
-* Following between members, with optional approval and an activity feed.
-* Optional gamification: XP, coins, levels, streaks, quests and a shop.
-* Member profiles; optional audio comments and social accounts, off by default.
-* Threaded comments with likes, mentions, quotes, emoji, edits and deletion, in a panel or in the page.
-* Video and audio links as click-to-load placeholders; highlighted code blocks.
-* Moderation, reports and blocks in wp-admin and, for moderators, in the thread.
-* In-app, email and optional Web Push notifications.
-* Per-post settings in the block and classic editors.
-* The latest comments in the page's HTML, for search engines and readers without JavaScript.
-* Three blocks: Recent comments, Most commented posts and Top commenters.
-* A one-time import of the site's WordPress comments (WP-CLI too).
-* Personal data export and erasure; a suggested privacy policy text.
-* Twelve interface languages, including right-to-left ones.
-* A usage screen and Site Health checks.
-* Optional: Quelora Cloud can host the community data, with the way back.
+No code, no extra account, no monthly fee. Install it, follow a short setup wizard, and everything stays in your own
+WordPress.
 
-Commenters sign in with their WordPress account; anyone else can read.
+= 💬 Conversations people enjoy =
+* **Replies in threads**: every answer sits next to its comment.
+* **Likes, mentions, quotes and emoji**, plus GIFs and voice comments if you want them.
+* **Videos and music**: a YouTube, Vimeo, Spotify or SoundCloud link becomes a player that loads only when clicked.
+* **Great on phones**: the comments slide up from the bottom of the screen.
 
-Requirements: PHP 8.0+, WordPress 6.6+, MySQL 5.7+ or MariaDB 10.3+.
+= 👥 Readers who come back =
+* **Profiles and followers**: members follow each other and see what the people they follow are saying.
+* **Notifications** on your site, by e-mail and, if you turn them on, as push notifications.
+* **Points, levels and quests** (optional): reward the people who take part, with a leaderboard and a shop.
+
+= 🛡️ You stay in control =
+* **Moderate** from WordPress or right in the conversation, and review what readers report.
+* **Help against spam and insults** (optional): Akismet, captcha, a toxicity filter and AI moderation.
+* **Your data is yours**: comments live in your own database, not on someone else's server.
+
+= 🚀 Ready in minutes =
+1. Install and activate the plugin.
+2. Follow the wizard: choose a name and where the comments appear.
+3. Bring in the WordPress comments you already have, if you like.
+
+Anyone can read. To take part, readers sign in with an account on your site, so turn on registration if you want new
+members to join. The comments and the settings speak 12 languages.
+
+= ☁️ Coming soon: Quelora Cloud =
+An optional service for communities that outgrow their hosting. **It is not open yet**: we expect to launch it around
+mid-2027. You do not need it to use the plugin.
 
 == External services ==
 
-The plugin works without any outside service. Each service below is contacted only in the case described, from the
-site's server unless the text says the visitor's browser. Keys are the site's own, entered in Quelora → Settings, and
-go only to their service. The provider tests in Quelora → Settings send the text an administrator
-types to the chosen toxicity or moderation service. While the site is in cloud mode (see "Quelora Cloud"), Quelora
-Cloud calls the captcha, toxicity, AI moderation, translation and GIF search services instead of the site, with the
-settings and keys saved in Quelora → Settings (the AI key is entered in Quelora Cloud), and Akismet is not used.
-Addresses in the code that nothing contacts: see the FAQ.
+The plugin works without any of these services. Each one is used only in the case described, and most need you to turn
+them on with your own key in Quelora → Settings. [Full detail of what each one receives](https://github.com/Quelora/quelora-comments/blob/main/docs/external-services.md).
+
+= Quelora Cloud (coming soon) =
+Not open yet; expected around mid-2027. It will be able to host your community data instead of your site. Nothing is sent
+until an administrator accepts its terms and connects the site. While connected, it receives the site's identifier and
+addresses; if you move the community to it, it stores the comments, posts' titles and excerpts, and accounts' names,
+e-mail addresses and avatars, and visitors' browsers contact it directly, with their IP address.
+[Terms](https://quelora.org/comments/terms), [privacy](https://quelora.org/comments/privacy).
 
 = Quelora Cloud availability =
-Only when an administrator presses "Check availability" in Quelora → Cloud, or connects, the site reads
-https://comments.quelora.org/cloud.json (whether the cloud takes new sites), kept 12 hours; the request carries no
-site data (see the FAQ).
+When an administrator presses "Check availability" or connects, the site reads https://comments.quelora.org/cloud.json and
+sends no site data. [Terms](https://quelora.org/comments/terms), [privacy](https://quelora.org/comments/privacy).
 
-= Quelora Cloud (optional hosting of the community data) =
-Quelora Cloud, an optional Quelora service, can host a site's community data instead of its database. Nothing is
-sent to it until an administrator pastes the connection string the cloud issued in Quelora → Cloud (or WP-CLI) and
-connects; disconnecting stops every call. The site calls the dashboard and public APIs that string names (listed in
-Quelora → Status), signing requests with the site's key, which never reaches a browser.
+= Gravatar (profile pictures) =
+Visitors' browsers load members' pictures as WordPress does, usually from secure.gravatar.com, with a hash of the member's
+e-mail address. Turn it off in Settings → Discussion. [Terms](https://automattic.com/tos/), [privacy](https://automattic.com/privacy/).
 
-* Connected, while the comments stay on the site (local mode): connecting and "Test connection" send the site's client
-  identifier and check the key; connecting also saves the site's origin and its WordPress login, logout,
-  registration and profile addresses in the cloud's settings for the site. Nothing else is sent. The move to the
-  cloud makes a package of the site's community data (posts' metadata, profiles with names, e-mail addresses and
-  avatars, comments, reactions, follows, reports, notifications and the settings with the providers' keys) that
-  the site uploads to the cloud's dashboard API when an administrator starts the upload.
-* In cloud mode, visitors' browsers send the comment traffic to the cloud's public API instead of the site (over a
-  WebSocket while a post is live, and a notification stream): they read the threads and, for signed-in members, send comments, replies, edits, likes, bookmarks, shares, reports,
-  follows, blocks and profile changes, with a token the site signs. The cloud receives the browser's IP address and
-  user agent with each request, stores the community data and moderates new comments and edits (captcha, toxicity
-  scoring and AI moderation as set in Quelora → Settings), and sends the notification e-mails. Plan modules add
-  gamification actions, survey votes (a guest's vote carries a random browser-stored id) and sponsored comments
-  (the browser reports their views and clicks).
-* In cloud mode, the site's server sends, from its job queue: each public post's identifier, title, excerpt, address,
-  tags, categories and language, and when it is trashed or restored; the account identifier, names, e-mail address,
-  avatar address and language of every user account of the site, whether or not it ever comments (a value removed
-  from the account is removed from the cloud too), when the site switches to cloud mode and whenever an account is
-  created, updated or deleted; and the personal data export and erasure requests of Tools → Export and Erase Personal
-  Data. The Quelora screens in wp-admin read and change the cloud's data (lists,
-  statistics, moderation, settings and providers' keys) through the site's server, and the site reads each post's
-  latest comments at most once an hour for the page's HTML.
-* Back to local mode, the site downloads the cloud's export of its data when an administrator asks (or uploads it).
-
-Terms of service: https://quelora.org/comments/terms. Privacy policy: https://quelora.org/comments/privacy.
-Nothing is sent before an administrator accepts them in Quelora → Cloud.
-
-= Gravatar (member pictures) =
-A member's picture is the avatar WordPress gives their account (`get_avatar_url()`), as in WordPress's own comments:
-on most sites Gravatar's, unless another plugin changes it, and none when Settings → Discussion → "Show Avatars" is
-off. Browsers load the pictures from that address (secure.gravatar.com for Gravatar) wherever Quelora shows a
-member; a Gravatar address holds a hash of the member's e-mail address. The site itself sends nothing to Gravatar. Service: https://gravatar.com.
-Terms: https://automattic.com/tos/. Privacy policy: https://automattic.com/privacy/.
-
-= Akismet (spam check) =
-Used when the Akismet plugin is active with an API key. For each new comment and reply the site sends Akismet the text,
-the author's display name, the visitor's IP address, user agent and referrer, the post's address, and the site's
-address, language and charset, as Akismet does for WordPress comments. Service: https://akismet.com. Terms:
-https://akismet.com/tos/. Privacy policy: https://automattic.com/privacy/.
+= Akismet (spam) =
+Only if the Akismet plugin is active with a key. For each comment it receives the text, the author's name, and the visitor's
+IP address and browser. [Terms](https://akismet.com/tos/), [privacy](https://automattic.com/privacy/).
 
 = Cloudflare Turnstile (captcha) =
-Used when the captcha is on with Turnstile. Visitors' browsers load Turnstile's script from challenges.cloudflare.com
-with the comment widget; for each new comment and reply the site sends the captcha token, the site's secret key and
-the visitor's IP address to Cloudflare's verification endpoint (challenges.cloudflare.com). Service:
-https://www.cloudflare.com/products/turnstile/. Terms: https://www.cloudflare.com/terms/. Privacy policy:
-https://www.cloudflare.com/privacypolicy/.
+If you choose it. Browsers load its script and the site checks each comment's captcha, with the visitor's IP address, at
+challenges.cloudflare.com. [Terms](https://www.cloudflare.com/terms/), [privacy](https://www.cloudflare.com/privacypolicy/).
 
 = Google reCAPTCHA (captcha) =
-Used when the captcha is on with reCAPTCHA (classic v3). Visitors' browsers load reCAPTCHA's script from
-www.google.com with the comment widget; for each new comment and reply the site sends the captcha token, the site's
-secret key and the visitor's IP address to Google's verification endpoint (www.google.com). In cloud mode Quelora
-Cloud verifies the token, and the browsers load reCAPTCHA Enterprise from www.google.com. Service:
-https://www.google.com/recaptcha/. Terms: https://policies.google.com/terms. Privacy policy:
-https://policies.google.com/privacy.
+If you choose it. Browsers load its script and the site checks each comment's captcha, with the visitor's IP address, at
+www.google.com. [Terms](https://policies.google.com/terms), [privacy](https://policies.google.com/privacy).
 
-= Google Perspective API (toxicity scoring) =
-Used when toxicity scoring is on with Perspective and a post's toxicity filter is on (the default). The text of each
-new comment, reply and edit on that post, with its language and the site's key, is sent to
-commentanalyzer.googleapis.com (or the endpoint the administrator entered), by default asking Google not to store
-it. Terms: https://developers.google.com/terms. Privacy policy: https://policies.google.com/privacy.
+= Google Perspective API (toxicity filter) =
+If you turn it on. The text and language of each comment go to commentanalyzer.googleapis.com.
+[Terms](https://developers.google.com/terms), [privacy](https://policies.google.com/privacy).
 
-= Detoxifi (toxicity scoring) =
-Used when toxicity scoring is on with Detoxifi. Detoxifi is a scoring service the site runs or chooses itself: the
-text and language of each new comment, reply and edit, with the key when one is set, go to the address the
-administrator entered, and to no other service. Its terms and privacy policy are those of whoever runs that address.
+= Detoxifi (toxicity filter) =
+If you turn it on. The text and language of each comment go to the address you enter, a service you run or choose, under
+its own terms.
 
 = WordPress AI Client (AI moderation) =
-Used when AI moderation is on for the site and the post, on WordPress 7.0 or later with an AI provider set up in
-Settings → Connectors: the text of each new comment, reply and edit on that post, inside the site's moderation
-prompt and the post's own rules, goes through WordPress's AI Client to that provider, whose terms and privacy
-policy apply. The plugin holds no AI key and contacts no AI service of its own.
+If you turn it on, on WordPress 7.0 or later. The text of each comment goes, through WordPress, to the AI provider you set
+up in Settings → Connectors, under that provider's terms.
 
-= Google Cloud Translation (translation and language detection) =
-Used when translation is on: the text of a comment a member asks to translate, and the member's language, are sent
-with the site's key to translation.googleapis.com once per comment and language. Also used for language detection when
-it is on with Google and a post's auto-translation is on: the text of each new comment, reply and edit on that post.
-And when an administrator presses "Translate automatically" in Quelora → Gamification: the names and descriptions of
-that level, quest, shop item or currency, once per language they lack.
-Service: https://cloud.google.com/translate. Terms: https://cloud.google.com/terms. Privacy policy:
-https://policies.google.com/privacy.
+= Google Cloud Translation =
+If you turn it on. The text to translate, or whose language to detect, goes to translation.googleapis.com.
+[Terms](https://cloud.google.com/terms), [privacy](https://policies.google.com/privacy).
 
-= Detect Language (language detection) =
-Used when language detection is on with Detect Language and a post's auto-translation is on: the text of each new
-comment, reply and edit on that post is sent with the site's key to ws.detectlanguage.com. Service:
-https://detectlanguage.com. Terms: https://detectlanguage.com/terms. Privacy policy:
-https://detectlanguage.com/privacy_policy.
+= Detect Language =
+If you turn it on. The text of each comment goes to ws.detectlanguage.com.
+[Terms](https://detectlanguage.com/terms), [privacy](https://detectlanguage.com/privacy_policy).
 
-= Giphy (GIF search) =
-Used when the GIF switch is on and the site's Giphy key is set. Each search text typed in the GIF picker, or a request
-for trending GIFs, is sent from the site's server with the site's key to api.giphy.com (or the endpoints the
-administrator entered). While the switch is on and a key is set, visitors' browsers load the images of the search
-results, and of every GIF a comment holds, from Giphy's servers (media.giphy.com). Otherwise a GIF in a comment shows
-as a "[GIF]" label and browsers load nothing from Giphy. The GIF picker credits GIPHY ("Powered by GIPHY"), as GIPHY's API terms ask.
-Service: https://giphy.com. Terms: https://giphy.com/terms. Privacy policy:
-https://giphy.com/privacy.
+= Giphy (GIFs) =
+If you turn it on. The site sends GIF searches to api.giphy.com, and browsers load the images from media.giphy.com.
+[Terms](https://giphy.com/terms), [privacy](https://giphy.com/privacy).
 
-= Gamification packs (download from an address) =
-Used only when an administrator imports a gamification pack from an address in Quelora → Gamification → Packs
-(or WP-CLI). The site's server downloads that one `https` address, and the redirects it gives, with
-WordPress's HTTP request (its user agent names the WordPress version and the site's address); nothing else is sent.
-The address is the one the administrator entered, so the terms and privacy policy are those of the site that hosts
-the pack. Uploading a pack file instead contacts nothing.
+= Gamification packs =
+If an administrator imports a pack from an address, the site downloads that address, under the terms of whoever hosts it.
 
-= Embedded players: YouTube, Vimeo, Spotify, SoundCloud, TikTok =
-Used when the service is on in Quelora → Settings → Embeds and code (YouTube, Vimeo, Spotify and SoundCloud are on by
-default, TikTok off). A link to one of these services in a comment shows as a placeholder with the service's name and
-the link; the site never fetches it, and the browser contacts nothing until the visitor clicks the placeholder. The browser then loads that service's player in a frame: the service receives the visitor's IP
-address, browser data and the site's address, and may set cookies and record the playback under its own terms. In
-cloud mode Quelora Cloud's
-settings decide; it shows no players yet.
+= Embedded players =
+Nothing loads until a visitor clicks. The browser then contacts that service, which receives the visitor's IP address and may
+set cookies. Each one can be turned off; TikTok is off by default.
 
-* YouTube: the player loads in privacy-enhanced mode from www.youtube-nocookie.com, which loads images, fonts and video
-  from other Google hosts (i.ytimg.com, yt3.ggpht.com, www.gstatic.com, fonts.gstatic.com, www.google.com,
-  jnn-pa.googleapis.com, googlevideo.com). Terms: https://www.youtube.com/t/terms. Privacy policy:
-  https://policies.google.com/privacy.
-* Vimeo: the player loads from player.vimeo.com with Do Not Track on, and the video and images from vimeocdn.com.
-  Terms: https://vimeo.com/terms. Privacy policy: https://vimeo.com/privacy.
-* Spotify: the player loads from open.spotify.com, with files from spotifycdn.com and scdn.co, and reports errors to
-  sentry.io. Terms: https://www.spotify.com/legal/end-user-agreement/. Privacy policy:
-  https://www.spotify.com/legal/privacy-policy/.
-* SoundCloud: the player loads from w.soundcloud.com, with api-widget.soundcloud.com and sndcdn.com. Terms:
-  https://soundcloud.com/terms-of-use. Privacy policy: https://soundcloud.com/pages/privacy.
-* TikTok: the player loads from www.tiktok.com, with tiktokcdn.com, tiktokv.com, ttwstatic.com and byteoversea.com,
-  including TikTok's monitoring and security services. Terms:
-  https://www.tiktok.com/legal/page/global/terms-of-service/en. Privacy policy:
-  https://www.tiktok.com/legal/page/row/privacy-policy/en (European Economic Area:
-  https://www.tiktok.com/legal/page/eea/privacy-policy/en).
+* YouTube (www.youtube-nocookie.com): [Terms](https://www.youtube.com/t/terms), [privacy](https://policies.google.com/privacy).
+* Vimeo (player.vimeo.com): [Terms](https://vimeo.com/terms), [privacy](https://vimeo.com/privacy).
+* Spotify (open.spotify.com): [Terms](https://www.spotify.com/legal/end-user-agreement/), [privacy](https://www.spotify.com/legal/privacy-policy/).
+* SoundCloud (w.soundcloud.com): [Terms](https://soundcloud.com/terms-of-use), [privacy](https://soundcloud.com/pages/privacy).
+* TikTok (www.tiktok.com): [Terms](https://www.tiktok.com/legal/page/global/terms-of-service/en), [privacy](https://www.tiktok.com/legal/page/row/privacy-policy/en).
 
 = Browser push services (Web Push notifications) =
-Used only when an administrator turns on push notifications in Quelora → Settings → Push notifications, and only for
-the members who then turn push on in the comment area and allow notifications in their browser. The browser then
-subscribes with its vendor's push service (for example Google's fcm.googleapis.com for Chrome, Mozilla's
-updates.push.services.mozilla.com for Firefox, Apple's web.push.apple.com for Safari, or Microsoft's
-notify.windows.com for Edge) and gives the site the address of that subscription, which the site stores. For each
-notification the member would get by email (replies, mentions, comments on their posts, new followers and follow
-requests, as their notification settings allow), the site's server sends one request to that address: the
-notification's text, encrypted end to end for that browser (RFC 8291), which the push service cannot read, signed
-with the site's own VAPID key (RFC 8292). The push service learns the site's address, the time of each notification
-and its size. The site sends to these push services only, over HTTPS (a filter adds others). Turning push off in the
-comment area, logging out, or erasing the member's personal data ends the subscription. In cloud mode Quelora Cloud
-sends push notifications instead.
-Terms: https://policies.google.com/terms, https://www.mozilla.org/about/legal/terms/services/,
-https://www.apple.com/legal/internet-services/terms/site.html, https://www.microsoft.com/servicesagreement.
-Privacy policies: https://policies.google.com/privacy, https://www.mozilla.org/privacy/firefox/,
-https://www.apple.com/legal/privacy/, https://privacy.microsoft.com/privacystatement.
+If you turn push on, and only for members who accept it. Each notification goes, encrypted, through the push service of the
+member's browser: Google ([Terms](https://policies.google.com/terms), [privacy](https://policies.google.com/privacy)), Mozilla
+([Terms](https://www.mozilla.org/about/legal/terms/services/), [privacy](https://www.mozilla.org/privacy/firefox/)), Apple
+([Terms](https://www.apple.com/legal/internet-services/terms/site.html), [privacy](https://www.apple.com/legal/privacy/)) or Microsoft
+([Terms](https://www.microsoft.com/servicesagreement), [privacy](https://privacy.microsoft.com/privacystatement)).
 
-= Browser speech recognition (audio comments) =
-Used only when an administrator allows audio comments and turns on transcription in Quelora → Settings → Audio, and
-only when a member records a voice comment. The member's browser then turns the recording into the comment's text with
-its own speech recognition service (the Web Speech API), which sends the voice to the browser's vendor (for example
-Google for Chrome, Microsoft for Edge, Apple for Safari). The site's server sends nothing to these services. Without transcription the browser
-records the voice only, with no outside service. Recordings are stored on the site, and every audio comment waits for
-a moderator's approval before it is published.
-Terms: https://policies.google.com/terms, https://www.microsoft.com/servicesagreement,
-https://www.apple.com/legal/internet-services/terms/site.html. Privacy policies: https://policies.google.com/privacy,
-https://privacy.microsoft.com/privacystatement, https://www.apple.com/legal/privacy/.
+= Browser speech recognition (voice comments) =
+If you allow voice comments with transcription. The member's browser sends the recording to its maker (Google, Microsoft or
+Apple, linked above) to turn it into text.
 
 == Installation ==
 
@@ -232,14 +144,87 @@ the post's own settings.
 
 == Frequently Asked Questions ==
 
+= Who can comment? =
+
+Members: visitors sign in with their WordPress account, and can register when the site allows it (Settings → General
+→ Membership). Moderators (users who can moderate comments) hide comments and ban members from the Quelora screens;
+administrators also manage the settings.
+
+= Can I import my existing WordPress comments? =
+
+Yes, once, from the setup wizard's last step, from Quelora → Status or with WP-CLI (`wp quelora-comments import run`).
+Approved comments of published posts are copied with their threads and dates; pending, spam and trashed comments,
+pingbacks and trackbacks are not. Registered users' comments belong to their profile; guests' comments become
+read-only history under a "Guest" profile, without their names, e-mail addresses or IP addresses. The native comments
+are only read, never changed, and running the import again copies only comments added since.
+
+= Can the comments show in the page instead of a panel? =
+
+Yes. Comments open in a panel (drawer) by default; Quelora → Settings → General → "Show comments" can show them in the
+page instead, below the post, on desktop screens. Mobile screens and post listings always use the panel. Each video
+and audio service and the code highlighting can be turned off in Quelora → Settings → Embeds and code.
+
+= Is it translated? =
+
+The comment widget and the Quelora admin screens are in 12 languages (Arabic, Chinese, English, French, German,
+Hebrew, Hindi, Italian, Japanese, Portuguese, Russian and Spanish), right-to-left languages included, and follow the
+reader's or the site's language. The strings WordPress itself renders (menu, post editor panel, notices and the fixed
+text of notification e-mails) are translated through WordPress.org language packs: the plugin ships no .po or .mo
+file, and these strings stay in English until a language pack exists. Translations can be contributed on
+translate.wordpress.org.
+
 = Do I need Quelora Cloud? =
 
-No. Everything runs on the site's own hosting and database: comments, reactions, reports and notifications, with no
-Quelora account or server. The widget's files are served by the site itself, never from a CDN. Quelora Cloud is
+No, and it is not open yet: we expect to launch it around mid-2027. Everything runs on the site's own hosting and
+database: comments, reactions, reports and notifications, with no Quelora account or server. The widget's files are served by the site itself, never from a CDN. Quelora Cloud is
 optional: it can host the community data while moderation stays in wp-admin, and a site that moves to it can come
 back with its data (Quelora → Cloud). Nothing is sent to it unless an administrator connects the site. No feature is
 kept for the cloud: it is there for when a community has grown past what its hosting can serve (see "How do I know
 the comments are too much for my hosting?").
+
+= Can members follow each other? =
+
+Yes. A member follows another from their profile in the widget, and sees the activity of the members they follow
+under notifications. A member who approves followers (the default, in the widget's privacy settings) gets a request
+to accept or reject first, and can show their activity to followers only. New followers, follow requests and
+approved requests are notified in the widget and by e-mail, according to each member's notification settings.
+Blocking a member ends the follows between both members and their pending requests. To turn following off for the
+whole site, turn off "Members can follow each other" in Quelora → Settings → General: the widget hides it and follow
+requests are refused; the follows are kept and come back if it is turned on again.
+
+= What is gamification? =
+
+An optional part of the plugin that rewards members for taking part: they earn XP and coins when they comment,
+reply, share and receive likes, XP moves them up levels, daily streaks and quests give extra rewards, a leaderboard
+shows the most active members, and coins buy items in a shop (avatar frames, name colors, longer comments, the GIF
+picker when the site requires it, streak freezes). It is off until an administrator turns it on in Quelora →
+Gamification, which creates its tables with default rules and levels; everything is then managed on that screen.
+Turning it off keeps its data. Its data stays on the site; the only outside requests it makes are the download of a
+pack from an address an administrator enters and, when the administrator asks for it, the translation of its texts.
+
+= Does it send data to other services? =
+
+Not by default. A service is contacted only when an administrator turns it on and enters the site's own key (for AI
+moderation, sets up a provider in WordPress's Settings → Connectors), connects the site to Quelora Cloud or imports a
+gamification pack from an address, or when the Akismet plugin is active with a key. Whether Quelora Cloud takes new
+sites is read only when an administrator presses "Check availability" in Quelora → Cloud or connects, a request that
+carries no site data (see "Quelora Cloud availability"). Visitors' browsers load members' avatars as WordPress shows
+them (usually from Gravatar) and the images of GIFs in comments from Giphy, and, after a visitor clicks a video or
+audio placeholder, the player of that service. Push notifications, once an administrator turns them on, go through the
+push services of the browsers of the members who turn them on. If an administrator allows audio comments with
+transcription, members' browsers transcribe their recordings with the browser vendor's speech service. Each service,
+what it receives and when, is listed under "External services".
+
+= What happens to my data when I delete the plugin? =
+
+Deleting the plugin keeps its tables and options, so installing it again restores the comments. Its keys always go:
+the Quelora Cloud connection's site key and widget secret, the secret that signs members' sign-in tokens, and the
+service keys of the settings (translation, language detection, toxicity, Turnstile, Giphy), and the push
+notification keys with the browsers' subscriptions made with them. After installing it again, connect to Quelora Cloud
+again with the connection string, enter the keys again and turn push notifications on again. To remove
+everything on deletion, turn on "Delete all data when the plugin is deleted" in Quelora → Settings → General (it asks
+for confirmation and applies at once), or set the option:
+`wp option update quelora_comments_delete_data_on_uninstall 1`.
 
 = What does the site verification publish? =
 
@@ -278,7 +263,7 @@ counts its rate limits in the database (the read limits in APCu when the server 
 
 = Why does Quelora → Cloud say Quelora Cloud is not available? =
 
-Quelora Cloud is not open to new sites yet. Whether it takes them is a switch the Quelora team publishes as a small
+Quelora Cloud is not open to new sites yet; we expect to launch it around mid-2027. Whether it takes them is a switch the Quelora team publishes as a small
 static file, so the cloud opens without a plugin update. Opening Quelora → Cloud contacts nothing: on a site that is
 not connected, the tab says what the check contacts and waits for the "Check availability" button. Only then, or when
 an administrator connects the site after accepting the cloud's terms, the site's server reads
@@ -289,19 +274,6 @@ address. Quelora's server sees the address of the site's server, as any server d
 open, or cannot be read, the tab says so and offers no connection; nothing else changes. The file is never read on
 activation, on the public site, by a scheduled job or by a site that is already connected, which keeps working
 whatever the file says. The Dashboard tab mentions Quelora Cloud only once the kept answer says it is open.
-
-= Does it send data to other services? =
-
-Not by default. A service is contacted only when an administrator turns it on and enters the site's own key (for AI
-moderation, sets up a provider in WordPress's Settings → Connectors), connects the site to Quelora Cloud or imports a
-gamification pack from an address, or when the Akismet plugin is active with a key. Whether Quelora Cloud takes new
-sites is read only when an administrator presses "Check availability" in Quelora → Cloud or connects, a request that
-carries no site data (see "Quelora Cloud availability"). Visitors' browsers load members' avatars as WordPress shows
-them (usually from Gravatar) and the images of GIFs in comments from Giphy, and, after a visitor clicks a video or
-audio placeholder, the player of that service. Push notifications, once an administrator turns them on, go through the
-push services of the browsers of the members who turn them on. If an administrator allows audio comments with
-transcription, members' browsers transcribe their recordings with the browser vendor's speech service. Each service,
-what it receives and when, is listed under "External services".
 
 = Which addresses in the code are never contacted? =
 
@@ -352,23 +324,6 @@ WordPress's own comment table, where its privacy tools handle them.
 The comment pages each IP address reads are counted to apply the read limits; these counts are tied to no member, are
 not part of the export or erasure, and are deleted after 24 hours.
 
-= Can I import my existing WordPress comments? =
-
-Yes, once, from the setup wizard's last step, from Quelora → Status or with WP-CLI (`wp quelora-comments import run`).
-Approved comments of published posts are copied with their threads and dates; pending, spam and trashed comments,
-pingbacks and trackbacks are not. Registered users' comments belong to their profile; guests' comments become
-read-only history under a "Guest" profile, without their names, e-mail addresses or IP addresses. The native comments
-are only read, never changed, and running the import again copies only comments added since.
-
-= Is it translated? =
-
-The comment widget and the Quelora admin screens are in 12 languages (Arabic, Chinese, English, French, German,
-Hebrew, Hindi, Italian, Japanese, Portuguese, Russian and Spanish), right-to-left languages included, and follow the
-reader's or the site's language. The strings WordPress itself renders (menu, post editor panel, notices and the fixed
-text of notification e-mails) are translated through WordPress.org language packs: the plugin ships no .po or .mo
-file, and these strings stay in English until a language pack exists. Translations can be contributed on
-translate.wordpress.org.
-
 = Are requests rate limited? =
 
 Yes, as the Quelora server limited them: 600 requests per minute and 10 requests per 2 seconds, answered with HTTP
@@ -416,18 +371,6 @@ another domain can be allowed with a filter:
 The number of comment pages each address read is kept for 24 hours to apply the limits (the
 `quelora_comments_read_counts_retention` filter changes that, from 1 hour to 7 days), then deleted.
 
-= Who can comment? =
-
-Members: visitors sign in with their WordPress account, and can register when the site allows it (Settings → General
-→ Membership). Moderators (users who can moderate comments) hide comments and ban members from the Quelora screens;
-administrators also manage the settings.
-
-= Can the comments show in the page instead of a panel? =
-
-Yes. Comments open in a panel (drawer) by default; Quelora → Settings → General → "Show comments" can show them in the
-page instead, below the post, on desktop screens. Mobile screens and post listings always use the panel. Each video
-and audio service and the code highlighting can be turned off in Quelora → Settings → Embeds and code.
-
 = Can members show their social accounts? =
 
 Only when an administrator turns it on in Quelora → Settings → Profiles: Instagram, X, TikTok, YouTube, LinkedIn, a
@@ -439,26 +382,6 @@ settings and carry nofollow. An administrator can clear a member's accounts in Q
 On their WordPress profile screen. The password and the session belong to the WordPress account, so the widget's
 profile form shows a link to that screen instead of a password section, and no "Remember my session" setting. The
 widget also leaves out what this version does not offer: follow suggestions and new-post notifications.
-
-= Can members follow each other? =
-
-Yes. A member follows another from their profile in the widget, and sees the activity of the members they follow
-under notifications. A member who approves followers (the default, in the widget's privacy settings) gets a request
-to accept or reject first, and can show their activity to followers only. New followers, follow requests and
-approved requests are notified in the widget and by e-mail, according to each member's notification settings.
-Blocking a member ends the follows between both members and their pending requests. To turn following off for the
-whole site, turn off "Members can follow each other" in Quelora → Settings → General: the widget hides it and follow
-requests are refused; the follows are kept and come back if it is turned on again.
-
-= What is gamification? =
-
-An optional part of the plugin that rewards members for taking part: they earn XP and coins when they comment,
-reply, share and receive likes, XP moves them up levels, daily streaks and quests give extra rewards, a leaderboard
-shows the most active members, and coins buy items in a shop (avatar frames, name colors, longer comments, the GIF
-picker when the site requires it, streak freezes). It is off until an administrator turns it on in Quelora →
-Gamification, which creates its tables with default rules and levels; everything is then managed on that screen.
-Turning it off keeps its data. Its data stays on the site; the only outside requests it makes are the download of a
-pack from an address an administrator enters and, when the administrator asks for it, the translation of its texts.
 
 = Can members read the levels, quests and shop items in their language? =
 
@@ -558,33 +481,22 @@ A failed provider, a database error or an unexpected exception is written to the
 `WP_DEBUG` is on, as WordPress does, with no personal data. The filter `quelora_comments_log_errors` (true or false)
 turns these lines on or off whatever `WP_DEBUG` says. A failed database update also shows a notice in wp-admin.
 
-= What happens to my data when I delete the plugin? =
-
-Deleting the plugin keeps its tables and options, so installing it again restores the comments. Its keys always go:
-the Quelora Cloud connection's site key and widget secret, the secret that signs members' sign-in tokens, and the
-service keys of the settings (translation, language detection, toxicity, Turnstile, Giphy), and the push
-notification keys with the browsers' subscriptions made with them. After installing it again, connect to Quelora Cloud
-again with the connection string, enter the keys again and turn push notifications on again. To remove
-everything on deletion, turn on "Delete all data when the plugin is deleted" in Quelora → Settings → General (it asks
-for confirmation and applies at once), or set the option:
-`wp option update quelora_comments_delete_data_on_uninstall 1`.
-
 == Screenshots ==
 
-1. The comment widget beside a post: threads, replies and likes, with the member's composer.
-2. The thread in the page on desktop, in place of the theme's comment area (Settings → General → Show comments).
-3. The widget on a phone: the comments open as a drawer from the bottom of the screen.
-4. A video link shown as a click-to-load placeholder, and a highlighted code block, in a comment.
-5. A member's notifications: new followers, likes and replies.
-6. A member's profile: their comments, likes, level and followers.
-7. Optional gamification in the widget: level, points, streak, quests and the leaderboard.
-8. Reporting a comment from the widget: the reasons in a dialog.
-9. The Quelora dashboard in wp-admin: members, posts, comments, likes and shares, and the day's activity.
-10. The posts screen: each post's likes, shares and comments, and its settings.
-11. A post's comments in wp-admin, with the moderation actions.
-12. The settings: toxicity scoring, one of the optional moderation providers.
-13. Gamification in wp-admin: the overview of the XP and coins members earn.
-14. The usage screen: how much the site's hosting serves, and when Quelora Cloud would help.
+1. The conversation next to your post: replies, likes and the box to write a comment.
+2. Prefer it inside the page? The comments can take the place of your theme's.
+3. On a phone, the comments slide up from the bottom of the screen.
+4. Videos wait for a click before they load, and code is shown in color.
+5. Notifications: new followers, likes and replies.
+6. A member's profile, with their comments, likes, level and followers.
+7. Optional rewards: levels, points, streaks, quests and a leaderboard.
+8. Readers can report a comment and say why.
+9. The dashboard in WordPress: members, comments and likes, and how the day is going.
+10. All your posts, with the comments, likes and shares of each one.
+11. Moderate a post's comments from WordPress.
+12. Optional filters against insults, set up in one screen.
+13. Rewards at a glance: the points and coins your members earn.
+14. See how much your hosting is handling, with advice when it gets busy.
 
 == Changelog ==
 
