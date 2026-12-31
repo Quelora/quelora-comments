@@ -27,6 +27,8 @@ Readers take part with an account on your site. You can bring in the comments yo
 
 ☁️ **Coming soon: Quelora Cloud**, an optional service for very large communities, expected around mid-2027.
 
+https://www.youtube.com/watch?v=tII7KOkLYOA
+
 == Installation ==
 
 1. In your WordPress dashboard, go to Plugins → Add New Plugin and search for "Quelora Comments".
