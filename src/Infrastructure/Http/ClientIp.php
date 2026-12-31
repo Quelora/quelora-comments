@@ -13,7 +13,7 @@ namespace Quelora\Comments\Infrastructure\Http;
  *
  * Only `REMOTE_ADDR` is trusted: headers such as `X-Forwarded-For` or the widget's `X-IP` are set by the client and
  * would let anyone choose their own counter (specs/services.md §12, a change from the original's `trust proxy`). A
- * site behind a reverse proxy supplies the real address through the `quelora_comments_client_ip` filter (readme FAQ
+ * site behind a reverse proxy supplies the real address through the `quelora_comments_client_ip` filter (docs/faq.md
  * "Are requests rate limited?"); the status screen warns when a request arrives with a forwarding header and the
  * filter is not used (finding S-10).
  */

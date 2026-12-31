@@ -619,7 +619,7 @@ pending requests of `GET /profile/get`. Every profile shape the widget shows car
 
 The rate limits, the captcha's `remoteip` and the providers' address fields use the connection's address
 (`REMOTE_ADDR`). Behind a reverse proxy that address is the proxy's: a site names the visitor's address with the
-`quelora_comments_client_ip` filter (an example is in the `readme.txt` FAQ; anything but a valid IP counts as no
+`quelora_comments_client_ip` filter (an example is in `docs/faq.md`; anything but a valid IP counts as no
 address). Quelora → Status shows, under "Rate limits", where the address comes from, and warns when the request
 carries a forwarding header (`X-Forwarded-For`, `Forwarded`, `CF-Connecting-IP` and the like) while no filter is set
 (finding S-10; `ClientIp::forwardingHeaders()`).

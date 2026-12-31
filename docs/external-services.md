@@ -1,7 +1,6 @@
 # External services in detail
 
-What each outside service receives, when, and from where. `readme.txt` ("External services") holds the summary shown on
-WordPress.org; keep both in step when a service is added or changes.
+What each outside service receives, when, and from where. The FAQ of `readme.txt` holds the summary shown on WordPress.org; keep both in step when a service is added or changes.
 
 Quelora Cloud is not open to new sites yet (expected around mid-2027).
 
@@ -11,7 +10,7 @@ go only to their service. The provider tests in Quelora → Settings send the te
 types to the chosen toxicity or moderation service. While the site is in cloud mode (see "Quelora Cloud"), Quelora
 Cloud calls the captcha, toxicity, AI moderation, translation and GIF search services instead of the site, with the
 settings and keys saved in Quelora → Settings (the AI key is entered in Quelora Cloud), and Akismet is not used.
-Addresses in the code that nothing contacts: see the FAQ in `readme.txt`.
+Addresses in the code that nothing contacts: see [`faq.md`](faq.md).
 
 ## Quelora Cloud availability
 Only when an administrator presses "Check availability" in Quelora → Cloud, or connects, the site reads

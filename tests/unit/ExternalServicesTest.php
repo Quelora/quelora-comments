@@ -11,7 +11,7 @@ use SplFileInfo;
 
 /**
  * Every remote host written in the code that ships (the PHP, the admin app's source and build, the vendored widget
- * and its WebAssembly modules) is either a service the readme's `== External services ==` section describes, or
+ * and its WebAssembly modules) is either a service an answer of the readme's FAQ describes, or
  * listed here as never contacted, with the reason (WordPress.org guideline 6; task 5.10, decision D128).
  *
  * A new address in the code fails this test until it is documented or explained. Hosts that come from settings or
@@ -94,13 +94,13 @@ final class ExternalServicesTest extends TestCase
      * Services the readme describes whose hosts a scan cannot find: they come from settings or WordPress.
      */
     private const DOCUMENTED_WITHOUT_HOST = [
-        '= Quelora Cloud',
-        '= Gravatar',
-        '= Akismet',
-        '= Detoxifi',
-        '= WordPress AI Client',
-        '= Gamification packs',
-        '= Browser speech recognition',
+        '* **Quelora Cloud',
+        '* **Gravatar',
+        '* **Akismet',
+        '* **Detoxifi',
+        '* **WordPress AI Client',
+        '* **Gamification packs',
+        '* **Browser speech recognition',
     ];
 
     /**
@@ -109,8 +109,8 @@ final class ExternalServicesTest extends TestCase
      */
     private const TRANSPORTS = [
         'src/Infrastructure/Http/Remote/WordPressRemoteHttp.php' => 'the transport the services below are given',
-        'src/Extensions/Gamification/Packs/PackDownload.php' => '= Gamification packs',
-        'src/Domain/Moderation/Akismet/AkismetSpamFilter.php' => '= Akismet',
+        'src/Extensions/Gamification/Packs/PackDownload.php' => '* **Gamification packs',
+        'src/Domain/Moderation/Akismet/AkismetSpamFilter.php' => '* **Akismet',
     ];
 
     /**
@@ -118,15 +118,15 @@ final class ExternalServicesTest extends TestCase
      * describes its service.
      */
     private const SENDERS = [
-        'src/Cloud/Availability/CloudAvailability.php' => '= Quelora Cloud availability',
-        'src/Cloud/Http/CloudClient.php' => '= Quelora Cloud',
-        'src/Domain/Moderation/Toxicity/DetoxifiProvider.php' => '= Detoxifi',
-        'src/Domain/Moderation/Toxicity/PerspectiveProvider.php' => '= Google Perspective API',
-        'src/Integrations/Captcha/SiteVerify.php' => '= Cloudflare Turnstile',
-        'src/Integrations/Giphy/GifSearch.php' => '= Giphy',
-        'src/Integrations/Translation/DetectLanguage.php' => '= Detect Language',
-        'src/Integrations/Translation/GoogleTranslate.php' => '= Google Cloud Translation',
-        'src/Integrations/WebPush/PushTransport.php' => '= Browser push services (Web Push notifications)',
+        'src/Cloud/Availability/CloudAvailability.php' => '* **Quelora Cloud availability**',
+        'src/Cloud/Http/CloudClient.php' => '* **Quelora Cloud',
+        'src/Domain/Moderation/Toxicity/DetoxifiProvider.php' => '* **Detoxifi',
+        'src/Domain/Moderation/Toxicity/PerspectiveProvider.php' => '* **Google Perspective API',
+        'src/Integrations/Captcha/SiteVerify.php' => '* **Cloudflare Turnstile',
+        'src/Integrations/Giphy/GifSearch.php' => '* **Giphy',
+        'src/Integrations/Translation/DetectLanguage.php' => '* **Detect Language',
+        'src/Integrations/Translation/GoogleTranslate.php' => '* **Google Cloud Translation',
+        'src/Integrations/WebPush/PushTransport.php' => '* **Browser push services**',
     ];
 
     /**
@@ -162,8 +162,8 @@ final class ExternalServicesTest extends TestCase
         $this->assertSame(
             [],
             $unknown,
-            'New remote hosts: describe each in readme.txt "External services" and add it to CONTACTED, or add it to '
-            . 'NEVER_CONTACTED with the reason. Host => first file.'
+            'New remote hosts: describe each in the readme.txt FAQ and docs/external-services.md and add it to '
+            . 'CONTACTED, or add it to NEVER_CONTACTED with the reason. Host => first file.'
         );
     }
 
@@ -175,7 +175,7 @@ final class ExternalServicesTest extends TestCase
             $this->assertMatchesRegularExpression(
                 '/(?<![a-z0-9.-])' . preg_quote($host, '/') . '(?![a-z0-9-])/i',
                 $section,
-                $host . ' is contacted but not named in readme.txt "External services".'
+                $host . ' is contacted but not named in the readme.txt FAQ.'
             );
         }
         foreach (self::DOCUMENTED_WITHOUT_HOST as $heading) {
@@ -228,7 +228,7 @@ final class ExternalServicesTest extends TestCase
         $section = self::externalServices();
         $headings = array_merge(array_values(array_slice(self::TRANSPORTS, 1)), array_values(self::SENDERS));
         foreach ($headings as $heading) {
-            $this->assertStringContainsString("\n" . $heading, $section, $heading . ' is not in "External services".');
+            $this->assertStringContainsString("\n" . $heading, $section, $heading . ' is not in the readme.txt FAQ.');
         }
     }
 
@@ -252,7 +252,7 @@ final class ExternalServicesTest extends TestCase
 
         $this->assertSame([self::AI_CLIENT], $callers, 'Files that call WordPress\'s AI Client.');
         $this->assertSame([], array_intersect(self::AI_SERVICES, array_keys(self::hostsInCode())));
-        $this->assertStringContainsString("\n= WordPress AI Client", self::externalServices());
+        $this->assertStringContainsString("\n* **WordPress AI Client", self::externalServices());
     }
 
     /**
@@ -355,12 +355,9 @@ final class ExternalServicesTest extends TestCase
     }
 
     /**
-     * The readme's `== External services ==` section.
-     */
-    /**
-     * WordPress.org's readme parser appends every section it does not know ("External services" included) to the
+     * WordPress.org's readme parser appends every section it does not know to the
      * Description and cuts the result at 2,500 words (`Parser::$maximum_field_lengths['section']`, counted as
-     * 5,000 pieces of words and the spaces between them), so a longer text would cut the services' list short on the
+     * 5,000 pieces of words and the spaces between them), so a longer text would be cut short on the
      * plugin's page (Plugin Check's `readme_parser_warnings_trimmed_section_description`).
      */
     public function testTheDescriptionWithTheSectionsAppendedToItFitsTheDirectorysLimit(): void
@@ -386,10 +383,14 @@ final class ExternalServicesTest extends TestCase
         $this->assertLessThan(4800, count($pieces), 'Description and the sections appended to it: too many words.');
     }
 
+    /**
+     * The readme's list of outside services: one answer of its FAQ, with a bullet for each service.
+     */
     private static function externalServices(): string
     {
         $readme = (string) file_get_contents(dirname(__DIR__, 2) . '/readme.txt');
-        self::assertSame(1, preg_match('/^== External services ==$(.*?)^== /ms', $readme, $match));
+        $answer = '/^= Which outside services does it use, [^\n]+ =$(.*?)^= /ms';
+        self::assertSame(1, preg_match($answer, $readme, $match));
 
         return $match[1];
     }

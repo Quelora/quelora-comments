@@ -1,5 +1,5 @@
 /**
- * The WordPress.org screenshots (readme.txt, "Screenshots"), saved as .wordpress-org/screenshot-<n>.png at 1280×800.
+ * The captures behind the images of the WordPress.org page, saved as .wordpress-org/screenshot-<n>.png at 1280×800.
  * Run by tools/screenshots.sh on a clean site where the release zip was installed.
  *
  * The site is seeded here with synthetic content only: invented names on example.test addresses, posts and comments
