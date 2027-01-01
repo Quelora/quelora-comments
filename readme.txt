@@ -1,6 +1,6 @@
 === Quelora Comments ===
 Contributors: quelora
-Tags: comments, moderation, discussion, notifications, reactions
+Tags: comments, comment system, reactions, gamification, moderation
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.0
@@ -45,6 +45,20 @@ The comments now appear on every post that allows them.
 Anyone can read. To comment, readers sign in with their account on your site; turn on registration in Settings → General
 if you want new members to join.
 
+= Is it a full comment system? =
+
+Yes. It is a self-hosted comment system with social features: nested replies, reactions (likes), member profiles,
+followers and email notifications take the place of your theme's comment form.
+
+= Does it help against spam? =
+
+Yes. Readers need an account, and you can turn on anti-spam help: Akismet, Cloudflare Turnstile or Google reCAPTCHA.
+
+= Is it an alternative to Disqus or Facebook comments? =
+
+Yes. Readers use their account on your site, there are no ads, and the comments stay in your own database. There is no
+importer for Disqus or Facebook: the wizard copies the comments that are already in WordPress.
+
 = Can I keep the comments I already have? =
 
 Yes. The wizard copies your approved WordPress comments, with their threads and dates. The originals are never changed.
@@ -87,7 +101,7 @@ them on with your own key in Quelora → Settings. [Full detail](https://github.
 * **Akismet** (spam): Only if the Akismet plugin is active with a key. For each comment it receives the text, the author's name, and the visitor's IP address and browser. [Terms](https://akismet.com/tos/), [privacy](https://automattic.com/privacy/).
 * **Cloudflare Turnstile** (captcha): If you choose it. Browsers load its script and the site checks each comment's captcha, with the visitor's IP address, at challenges.cloudflare.com. [Terms](https://www.cloudflare.com/terms/), [privacy](https://www.cloudflare.com/privacypolicy/).
 * **Google reCAPTCHA** (captcha): If you choose it. Browsers load its script and the site checks each comment's captcha, with the visitor's IP address, at www.google.com. [Terms](https://policies.google.com/terms), [privacy](https://policies.google.com/privacy).
-* **Google Perspective API** (toxicity filter): If you turn it on. The text and language of each comment go to commentanalyzer.googleapis.com. [Terms](https://developers.google.com/terms), [privacy](https://policies.google.com/privacy).
+* **Google Perspective API** (toxicity filter): Google ended this service on December 31, 2026, so leave it off. While it is on, the text and language of each comment go to commentanalyzer.googleapis.com. [Terms](https://developers.google.com/terms), [privacy](https://policies.google.com/privacy).
 * **Detoxifi** (toxicity filter): If you turn it on. The text and language of each comment go to the address you enter, a service you run or choose, under its own terms.
 * **WordPress AI Client** (AI moderation): If you turn it on, on WordPress 7.0 or later. The text of each comment goes, through WordPress, to the AI provider you set up in Settings → Connectors, under that provider's terms.
 * **Google Cloud Translation**: If you turn it on. The text to translate, or whose language to detect, goes to translation.googleapis.com. [Terms](https://cloud.google.com/terms), [privacy](https://policies.google.com/privacy).
@@ -111,8 +125,9 @@ Licenses are in `THIRD-PARTY-NOTICES.txt`.
 
 = Where can I read more, or report a problem? =
 
-More questions, for developers too: [detailed answers](https://github.com/Quelora/quelora-comments/blob/main/docs/faq.md). Problems and ideas:
-https://github.com/Quelora/quelora-comments/issues. Security issues, in private: security@quelora.org.
+Questions and problems: the [support forum](https://wordpress.org/support/plugin/quelora-comments/). More answers, for
+developers too: [detailed answers](https://github.com/Quelora/quelora-comments/blob/main/docs/faq.md). The code is on
+[GitHub](https://github.com/Quelora/quelora-comments). Security issues, in private: security@quelora.org.
 
 == Screenshots ==
 

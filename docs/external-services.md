@@ -78,6 +78,9 @@ https://www.google.com/recaptcha/. Terms: https://policies.google.com/terms. Pri
 https://policies.google.com/privacy.
 
 ## Google Perspective API (toxicity scoring)
+Google ended this service on December 31, 2026 (https://perspectiveapi.com/): leave the option off. With it on, comments are
+published without a toxicity score.
+
 Used when toxicity scoring is on with Perspective and a post's toxicity filter is on (the default). The text of each
 new comment, reply and edit on that post, with its language and the site's key, is sent to
 commentanalyzer.googleapis.com (or the endpoint the administrator entered), by default asking Google not to store
