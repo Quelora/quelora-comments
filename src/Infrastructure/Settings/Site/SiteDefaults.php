@@ -109,7 +109,7 @@ final class SiteDefaults
         ],
         'toxicity' => [
             'enabled' => false,
-            'provider' => 'Perspective',
+            'provider' => 'Detoxifi',
             'thresholds' => [
                 'toxicity' => 0.8,
                 'severe_toxicity' => 0.8,
@@ -119,7 +119,6 @@ final class SiteDefaults
                 'identity_attack' => 0.8,
             ],
             'providerDetails' => [
-                'Perspective' => ['apiKey' => '', 'url' => ''],
                 'Detoxifi' => ['apiKey' => '', 'url' => ''],
             ],
         ],

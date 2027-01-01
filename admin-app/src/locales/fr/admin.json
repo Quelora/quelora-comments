@@ -234,7 +234,9 @@
     "cloud_suspended": "Votre compte Quelora Cloud est suspendu. Réglez le solde dû dans le portail, ou exportez vos données et revenez au mode local.",
     "cloud_suspended_action": "Ouvrir l’onglet Cloud",
     "cloud_read_only": "Votre compte Quelora Cloud n’a pas d’offre : il est en lecture seule. Les visiteurs peuvent lire et réagir, mais aucun nouveau commentaire ni aucune réponse n’est accepté tant qu’une offre n’est pas souscrite.",
-    "cloud_read_only_action": "Ouvrir l’onglet Cloud"
+    "cloud_read_only_action": "Ouvrir l’onglet Cloud",
+    "review": "Si Quelora Comments est utile sur ce site, un avis dans le répertoire WordPress.org aide d'autres sites à le trouver.",
+    "review_action": "Écrire un avis"
   },
   "whats_new": {
     "button": "Nouveautés",

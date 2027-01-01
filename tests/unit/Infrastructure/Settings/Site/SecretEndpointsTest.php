@@ -16,11 +16,11 @@ final class SecretEndpointsTest extends TestCase
 {
     private const STORED = [
         'toxicity' => [
-            'provider' => 'Perspective',
+            'provider' => 'Another',
             'apiKeyCipher' => 'aa:bb',
             'url' => 'https://legacy.example.test/analyze',
             'providerDetails' => [
-                'Perspective' => ['apiKeyCipher' => 'cc:dd', 'url' => ''],
+                'Another' => ['apiKeyCipher' => 'cc:dd', 'url' => ''],
                 'Detoxifi' => ['apiKeyCipher' => 'ee:ff', 'url' => 'http://detoxify.internal.test/moderate'],
             ],
         ],
@@ -34,7 +34,7 @@ final class SecretEndpointsTest extends TestCase
     public static function moves(): iterable
     {
         yield 'a provider URL' => [['toxicity', 'providerDetails', 'Detoxifi', 'url'], 'http://elsewhere.test/'];
-        yield 'a URL where there was none' => [['toxicity', 'providerDetails', 'Perspective', 'url'], 'https://x.test'];
+        yield 'a URL where there was none' => [['toxicity', 'providerDetails', 'Another', 'url'], 'https://x.test'];
         yield 'the legacy URL' => [['toxicity', 'url'], 'https://elsewhere.test/analyze'];
         yield 'the Giphy search URL' => [['giphy', 'searchUrl'], 'https://gifs.elsewhere.test/search'];
         yield 'the Giphy trending URL' => [['giphy', 'trendingUrl'], 'https://gifs.elsewhere.test/trending'];
@@ -86,11 +86,11 @@ final class SecretEndpointsTest extends TestCase
     {
         return [
             'toxicity' => [
-                'provider' => 'Perspective',
+                'provider' => 'Another',
                 'apiKey' => Secret::MASK,
                 'url' => 'https://legacy.example.test/analyze',
                 'providerDetails' => [
-                    'Perspective' => ['apiKey' => Secret::MASK, 'url' => ''],
+                    'Another' => ['apiKey' => Secret::MASK, 'url' => ''],
                     'Detoxifi' => ['apiKey' => Secret::MASK, 'url' => 'http://detoxify.internal.test/moderate'],
                 ],
             ],

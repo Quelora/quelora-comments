@@ -139,7 +139,6 @@
   "test_verdict_polite": "消息已通过 — 未超出任何阈值。",
   "test_verdict_polite_chip": "已通过",
   "test_verdict_unavailable": "提供商无法返回最终判定。请检查凭据后重试。",
-  "toxicity_perspective_api_key_instructions": "要获取 Perspective API 密钥，请在 Google Cloud Console 中启用 Comment Analyzer API，并在以下位置创建凭据",
   "toxicity_detoxifi_url_instructions": "Detoxifi 在本地运行，不需要 API 密钥。请确保端点 URL 指向您的本地 ML 服务。",
   "prompt_max_length": "The prompt cannot exceed {{max}} characters.",
   "test_approved_default": "No reason given",

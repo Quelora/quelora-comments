@@ -19,11 +19,11 @@ use Quelora\Comments\Infrastructure\Settings\Site\Rules\ToxicityRules;
 final class ToxicitySettings extends ModuleSection
 {
     /**
-     * `Perspective` or `Detoxifi`, as stored (the original matches it case-insensitively).
+     * `Detoxifi`, as stored (the original matches it case-insensitively).
      */
     public function provider(): string
     {
-        return $this->string(['provider'], 'Perspective');
+        return $this->string(['provider'], 'Detoxifi');
     }
 
     /**

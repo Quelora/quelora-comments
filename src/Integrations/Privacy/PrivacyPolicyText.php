@@ -196,11 +196,8 @@ final class PrivacyPolicyText
             ], ['https://www.cloudflare.com/privacypolicy/', 'https://policies.google.com/privacy'])
             . self::service([
                 __('Toxicity scoring: when it is on, new and edited comments are scored.', 'quelora-comments'),
-                __(
-                    'Their text goes to Google\'s Perspective API or to this site\'s Detoxifi service.',
-                    'quelora-comments'
-                ),
-            ], ['https://policies.google.com/privacy'])
+                __('Their text goes to this site\'s Detoxifi service.', 'quelora-comments'),
+            ], [])
             . self::service([
                 __('AI moderation: when it is on, new and edited comments are checked.', 'quelora-comments'),
                 __(

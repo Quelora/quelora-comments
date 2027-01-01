@@ -139,7 +139,6 @@
   "test_verdict_polite": "Mensagem aprovada — nenhum limite foi ultrapassado.",
   "test_verdict_polite_chip": "Aprovado",
   "test_verdict_unavailable": "O provedor não pôde retornar um veredicto final. Verifique as credenciais e tente novamente.",
-  "toxicity_perspective_api_key_instructions": "Para obter uma chave de API do Perspective, ative a Comment Analyzer API no Google Cloud Console e crie credenciais em",
   "toxicity_detoxifi_url_instructions": "O Detoxifi é executado localmente e não requer uma chave de API. Certifique-se de que a URL do endpoint aponte para o seu serviço ML local.",
   "prompt_max_length": "The prompt cannot exceed {{max}} characters.",
   "test_approved_default": "No reason given",

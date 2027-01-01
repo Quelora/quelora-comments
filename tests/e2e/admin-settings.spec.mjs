@@ -363,11 +363,13 @@ test.describe( 'admin settings', GLOBAL_STATE, () => {
 	test( 'runs the provider tests on the unsaved settings', async ( {
 		page,
 	} ) => {
-		// The toxicity form has no key, so Perspective is not called and the test reports a failure; the language
+		// The toxicity form has no address, so no service answers and the test reports a failure; the language
 		// model is asked through WordPress's AI Client, whose provider on the end-to-end site lives in the tests and
 		// approves (tests/e2e/site/mu-plugin.php), so nothing leaves the test site. What matters here is that each
 		// test reaches its route with the form's settings and shows the answer.
 		await page.goto( `${ SETTINGS }&section=toxicity` );
+		// No provider to choose: Google's Perspective API ended, and Detoxifi is the one left.
+		await expect( page.getByLabel( 'Provider' ) ).toHaveCount( 0 );
 		await page.getByLabel( 'Toxicity enabled' ).check();
 		await page.getByRole( 'tab', { name: /thresholds/i } ).click();
 		// No raw `configJson` editor: nothing reads it (docs/settings-wiring.md).
@@ -383,7 +385,7 @@ test.describe( 'admin settings', GLOBAL_STATE, () => {
 		expect( scored.status() ).toBe( 200 );
 		expect( scored.request().postDataJSON() ).toMatchObject( {
 			language: 'en',
-			toxicityConfig: { enabled: true, provider: 'Perspective' },
+			toxicityConfig: { enabled: true, provider: 'Detoxifi' },
 		} );
 		await expect( page.getByText( 'Test Failed' ) ).toBeVisible();
 

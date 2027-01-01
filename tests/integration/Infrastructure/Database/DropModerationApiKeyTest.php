@@ -33,14 +33,11 @@ final class DropModerationApiKeyTest extends WP_UnitTestCase
         $this->settings = new JsonOption($this->options, OptionNames::SETTINGS);
     }
 
-    public function test_the_step_is_the_last_migration(): void
+    public function test_the_step_is_migration_14(): void
     {
         global $wpdb;
-        $migrations = Migrations::all($wpdb);
-        $last = end($migrations);
 
-        $this->assertInstanceOf(DropModerationApiKey::class, $last);
-        $this->assertSame(14, $last->version());
+        $this->assertInstanceOf(DropModerationApiKey::class, Migrations::all($wpdb)[13]);
     }
 
     public function test_updating_the_plugin_deletes_the_key_and_keeps_the_rest(): void
@@ -51,7 +48,10 @@ final class DropModerationApiKeyTest extends WP_UnitTestCase
 
         Plugin::create(QUELORA_COMMENTS_FILE, $wpdb)->migrateIfNeeded();
 
-        $this->assertSame(14, (int) $this->options->get(OptionNames::SCHEMA_VERSION));
+        $this->assertSame(
+            count(Migrations::all($wpdb)),
+            (int) $this->options->get(OptionNames::SCHEMA_VERSION)
+        );
         $this->assertFalse($this->options->has(OptionNames::MIGRATION_ERROR));
         $stored = $this->settings->read();
         $this->assertSame(

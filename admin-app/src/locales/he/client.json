@@ -139,7 +139,6 @@
   "test_verdict_polite": "ההודעה אושרה — לא חולל אף סף.",
   "test_verdict_polite_chip": "מאושר",
   "test_verdict_unavailable": "הספק לא הצליח להחזיר פסיקה סופית. בדוק את האישורים ונסה שוב.",
-  "toxicity_perspective_api_key_instructions": "כדי להשיג מפתח API של Perspective, הפעל את Comment Analyzer API במסוף Google Cloud וצור אישורים בכתובת",
   "toxicity_detoxifi_url_instructions": "Detoxifi פועל באופן מקומי ואינו דורש מפתח API. ודא שכתובת ה-URL של נקודת הקצה מצביעה על שירות ה-ML המקומי שלך.",
   "prompt_max_length": "The prompt cannot exceed {{max}} characters.",
   "test_approved_default": "No reason given",

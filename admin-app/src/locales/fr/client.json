@@ -139,7 +139,6 @@
   "test_verdict_polite": "Message approuvé — aucun seuil n'a été dépassé.",
   "test_verdict_polite_chip": "Approuvé",
   "test_verdict_unavailable": "Le fournisseur n'a pas pu retourner un verdict final. Vérifiez vos identifiants et réessayez.",
-  "toxicity_perspective_api_key_instructions": "Pour obtenir une clé API Perspective, activez la Comment Analyzer API dans la console Google Cloud et créez des identifiants sur",
   "toxicity_detoxifi_url_instructions": "Detoxifi fonctionne localement et ne nécessite pas de clé API. Assurez-vous que l'URL du point de terminaison pointe vers votre service ML local.",
   "prompt_max_length": "The prompt cannot exceed {{max}} characters.",
   "test_approved_default": "No reason given",

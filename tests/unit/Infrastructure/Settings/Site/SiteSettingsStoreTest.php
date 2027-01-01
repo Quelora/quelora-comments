@@ -49,12 +49,12 @@ final class SiteSettingsStoreTest extends TestCase
     {
         $settings = $this->store->save([
             'translation' => ['enabled' => true, 'provider' => 'Google Translate', 'apiKey' => self::KEY],
-            'toxicity' => ['providerDetails' => ['Perspective' => ['apiKey' => 'perspective-key', 'url' => '']]],
+            'toxicity' => ['providerDetails' => ['Detoxifi' => ['apiKey' => 'detoxifi-key', 'url' => '']]],
         ]);
 
         $raw = (string) $this->options->values[OptionNames::SETTINGS];
         self::assertStringNotContainsString(self::KEY, $raw);
-        self::assertStringNotContainsString('perspective-key', $raw);
+        self::assertStringNotContainsString('detoxifi-key', $raw);
         $stored = json_decode($raw, true);
         self::assertIsArray($stored);
         self::assertArrayNotHasKey('apiKey', $stored['translation']);
@@ -64,12 +64,11 @@ final class SiteSettingsStoreTest extends TestCase
         $browser = $settings->forBrowser();
         self::assertSame('********', $browser['translation']['apiKey']);
         self::assertArrayNotHasKey('apiKeyCipher', $browser['translation']);
-        self::assertSame('********', $browser['toxicity']['providerDetails']['Perspective']['apiKey']);
-        self::assertSame('', $browser['toxicity']['providerDetails']['Detoxifi']['apiKey']);
+        self::assertSame('********', $browser['toxicity']['providerDetails']['Detoxifi']['apiKey']);
         self::assertSame('', $browser['giphy']['apiKey']);
 
         self::assertSame(self::KEY, $this->store->load()->secret('translation', 'apiKey')->reveal());
-        self::assertSame('perspective-key', $this->store->load()->toxicity()->providerApiKey('Perspective')->reveal());
+        self::assertSame('detoxifi-key', $this->store->load()->toxicity()->providerApiKey('Detoxifi')->reveal());
     }
 
     /**
@@ -296,7 +295,7 @@ final class SiteSettingsStoreTest extends TestCase
         $flags = $settings->secretFlags();
         self::assertTrue($flags['captcha.secretKey']);
         self::assertTrue($flags['toxicity.providerDetails.Custom.apiKey']);
-        self::assertFalse($flags['toxicity.providerDetails.Perspective.apiKey']);
+        self::assertFalse($flags['toxicity.providerDetails.Detoxifi.apiKey']);
         self::assertFalse($flags['moderation.apiKey']);
         self::assertSame([], $settings->unreadableSecrets());
     }
@@ -341,7 +340,6 @@ final class SiteSettingsStoreTest extends TestCase
         self::assertSame(0.8, $toxicity->thresholds()['toxicity'], 'Defaults fill the other metrics.');
         self::assertSame(0.7, $toxicity->legacyThreshold());
         self::assertSame('http://detox.local/moderate', $toxicity->providerUrl('Detoxifi'));
-        self::assertSame('', $toxicity->providerUrl('Perspective'));
         self::assertFalse($toxicity->legacyApiKey()->hasValue());
 
         self::assertSame('recaptcha', $settings->captcha()->provider());

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Quelora\Comments\Infrastructure\Database;
 
 use Quelora\Comments\Infrastructure\Database\Data\DropModerationApiKey;
+use Quelora\Comments\Infrastructure\Database\Data\DropPerspective;
 use Quelora\Comments\Infrastructure\Database\Schema\AddCommentHiddenBy;
 use Quelora\Comments\Infrastructure\Database\Schema\AddCommentToxicityScores;
 use Quelora\Comments\Infrastructure\Database\Schema\AddCounterIndexes;
@@ -61,6 +62,7 @@ final class Migrations
             new AddCounterIndexes($db, $tables),
             new CreateCommentAudios($installer),
             new DropModerationApiKey($options ?? new WordPressOptionStore()),
+            new DropPerspective($options ?? new WordPressOptionStore()),
         ];
     }
 }

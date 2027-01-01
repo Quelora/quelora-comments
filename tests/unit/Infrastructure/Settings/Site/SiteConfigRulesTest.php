@@ -113,8 +113,8 @@ final class SiteConfigRulesTest extends TestCase
             'apiKey for Detoxifi cannot exceed 255 characters',
         ];
         yield 'toxicity provider cipher' => [
-            ['toxicity' => ['providerDetails' => ['Perspective' => ['apiKeyCipher' => true]]]],
-            'apiKeyCipher for Perspective must be a string',
+            ['toxicity' => ['providerDetails' => ['Detoxifi' => ['apiKeyCipher' => true]]]],
+            'apiKeyCipher for Detoxifi must be a string',
         ];
 
         // Translation.

@@ -139,7 +139,6 @@
   "test_verdict_polite": "Message approved — no threshold was breached.",
   "test_verdict_polite_chip": "Approved",
   "test_verdict_unavailable": "The provider could not return a final verdict. Check your credentials and try again.",
-  "toxicity_perspective_api_key_instructions": "To obtain a Perspective API key, enable the Comment Analyzer API in the Google Cloud Console and create credentials at",
   "toxicity_detoxifi_url_instructions": "Detoxifi runs locally and does not require an API key. Make sure the endpoint URL points to your local ML service.",
   "prompt_max_length": "The prompt cannot exceed {{max}} characters.",
   "test_approved_default": "No reason given",

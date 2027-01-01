@@ -50,7 +50,7 @@ test( 'formOf fills missing modules and the toxicity provider fields', () => {
 			toxicity: {
 				enabled: true,
 				thresholds: { threat: 0.5 },
-				providerDetails: { Perspective: { apiKey: '********' } },
+				providerDetails: { Detoxifi: { apiKey: '********' } },
 			},
 		},
 		postConfig: { limits: { comment_text: 300, reply_text: 300 } },
@@ -86,12 +86,11 @@ test( 'formOf fills missing modules and the toxicity provider fields', () => {
 	);
 	assert.equal( state.config.profiles.socialLinks.eligibility, 'everyone' );
 	assert.equal( state.config.toxicity.enabled, true );
-	assert.equal( state.config.toxicity.provider, 'Perspective' );
+	assert.equal( state.config.toxicity.provider, 'Detoxifi' );
 	assert.equal( state.config.toxicity.thresholds.threat, 0.5 );
 	assert.equal( state.config.toxicity.thresholds.insult, 0.8 );
 	assert.deepEqual( state.config.toxicity.providerDetails, {
-		Perspective: { apiKey: '********', url: '' },
-		Detoxifi: { apiKey: '', url: '' },
+		Detoxifi: { apiKey: '********', url: '' },
 	} );
 	assert.deepEqual( state.postConfig.limits, {
 		comment_text: 300,

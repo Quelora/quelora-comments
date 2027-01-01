@@ -9,7 +9,9 @@
  *   comment, everything else works): buy a plan or export and return to local mode, with a link to the Cloud tab;
  * - after a plugin update, "What's new" (decision D102), dismissed per user up to the running version;
  * - on the Dashboard tab only, one line about Quelora Cloud (decision D101: local mode, a set-up site,
- *   administrators), dismissed for good per user. No tracking: the link opens the plugin's own Cloud tab.
+ *   administrators), dismissed for good per user. No tracking: the link opens the plugin's own Cloud tab;
+ * - on the same tab, one line that asks an administrator for a review in the WordPress.org directory, two weeks after
+ *   they first opened the app and once the site has comments (UserNotices), dismissed for good per user.
  *
  * Nothing of this reaches wp-admin's own notices: the plugin registers no promotional `admin_notices`.
  *
@@ -22,6 +24,10 @@ import { Close as CloseIcon } from '@mui/icons-material';
 import { dismissNotice } from '../api/notices';
 import { shellNotice } from '../components/Cloud/cloud';
 import AdminLink from '../platform/router/AdminLink';
+
+/** Where WordPress.org takes reviews of the plugin. */
+const REVIEW_URL =
+	'https://wordpress.org/support/plugin/quelora-comments/reviews/#new-post';
 
 const WhatsNewDialog = lazy(
 	() => import( /* webpackChunkName: "whats-new" */ './WhatsNewDialog' )
@@ -196,6 +202,40 @@ export default function NoticeSlot( { bootstrap, tab, whatsNew, onWhatsNew } ) {
 				}
 			>
 				{ t( 'admin.notices.promotion' ) }
+			</Alert>
+		);
+	} else if ( notice?.id === 'review' ) {
+		alert = (
+			<Alert
+				severity="info"
+				data-testid="qlc-notice-review"
+				action={
+					<Box
+						sx={ {
+							display: 'flex',
+							alignItems: 'center',
+							gap: 0.5,
+						} }
+					>
+						<Button
+							color="inherit"
+							size="small"
+							href={ REVIEW_URL }
+							target="_blank"
+							rel="noopener noreferrer"
+							onClick={ () => dismiss( 'review' ) }
+							data-testid="qlc-notice-review-open"
+						>
+							{ t( 'admin.notices.review_action' ) }
+						</Button>
+						<Dismiss
+							onClick={ () => dismiss( 'review' ) }
+							testId="qlc-notice-review-dismiss"
+						/>
+					</Box>
+				}
+			>
+				{ t( 'admin.notices.review' ) }
 			</Alert>
 		);
 	}

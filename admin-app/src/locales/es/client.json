@@ -139,7 +139,6 @@
   "test_verdict_polite": "Mensaje aprobado — ningún umbral fue superado.",
   "test_verdict_polite_chip": "Aprobado",
   "test_verdict_unavailable": "El proveedor no pudo devolver un veredicto final. Verifique las credenciales e intente nuevamente.",
-  "toxicity_perspective_api_key_instructions": "Para obtener una API key de Perspective, habilite la Comment Analyzer API en Google Cloud Console y cree credenciales en",
   "toxicity_detoxifi_url_instructions": "Detoxifi se ejecuta localmente y no requiere API key. Asegúrese de que la URL del endpoint apunte a su servicio ML local.",
   "prompt_max_length": "El prompt no puede superar los {{max}} caracteres.",
   "test_approved_default": "Sin motivo",

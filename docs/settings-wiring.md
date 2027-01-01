@@ -27,9 +27,9 @@ plaintext only where it calls the provider.
 | `config.entityConfig.*` | Settings → Content sources; setup wizard (S3) | `GET /config` `entityConfig` (widget placement) | wired |
 | `config.authWidget.*` | Settings → Identity widget | `GET /config` `authWidget` | wired |
 | `config.toxicity.enabled` | Settings → Toxicity | Comment pipeline, toxicity step (`SiteToxicityScorer`), when the post's `moderation.enable_toxicity_filter` is on | wired |
-| `config.toxicity.provider` | Settings → Toxicity | Toxicity step: `Perspective` or `Detoxifi` (`ToxicityProviders`) | wired |
+| `config.toxicity.provider` | none (`Detoxifi`, the one provider left) | Toxicity step: the provider (`ToxicityProviders`); `Perspective`, ended on 2026-12-31, scores nothing | wired |
 | `config.toxicity.thresholds.*` | Settings → Toxicity → Thresholds | Toxicity step: a score at or above its threshold refuses the comment | wired |
-| `config.toxicity.providerDetails.*` | Settings → Toxicity (key and endpoint of the selected provider) | Toxicity step: the provider's key and URL; also the toxicity test (S5) | wired |
+| `config.toxicity.providerDetails.*` | Settings → Toxicity (key and endpoint) | Toxicity step: the provider's key and URL; also the toxicity test (S5) | wired |
 | `config.toxicity.configJson` | none (was Settings → Toxicity → Advanced) | Only the legacy flat configuration (top-level `apiKey`/`url`, services.md §5.2) reads `languages` and `doNotStore` from it; with `providerDetails`, which the screen always writes, nothing reads it, and `requestedAttributes` was never read | **hidden** |
 | `config.toxicity.apiKey`, `config.toxicity.threshold`, `config.toxicity.url` | none | Legacy flat configuration of migrated sites: read by the toxicity step when `providerDetails` has no key or URL for the provider. Returned only when stored | not shown (legacy) |
 | `config.moderation.enabled` | Settings → Moderation | Comment pipeline, language-model step (`SiteContentModerator`), when the post's `moderation.enable_content_moderation` is on | wired |

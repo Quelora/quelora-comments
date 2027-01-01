@@ -155,7 +155,11 @@ final class AdminPageTest extends WP_UnitTestCase
         $local = $bootstrap->data();
         $this->assertNull($local['cloudProblem'], 'A pause matters in cloud mode only.');
         $this->assertSame(
-            ['promotionDismissed' => false, 'whatsNew' => ['version' => '1.2.3', 'seen' => '1.2.3', 'unseen' => false]],
+            [
+                'promotionDismissed' => false,
+                'reviewDue' => false,
+                'whatsNew' => ['version' => '1.2.3', 'seen' => '1.2.3', 'unseen' => false],
+            ],
             $local['notices'],
             'The first visit records the version: no "What\'s new" for a new user.'
         );

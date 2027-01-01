@@ -530,12 +530,13 @@ export const tenantReadOnly = ( status ) =>
  * cloud mode, a read-only account in cloud mode (decision D154, every user of the app: readers cannot comment), then
  * "What's new" after an update, then, on the Dashboard tab only, the line about Quelora Cloud
  * (decision D101: local mode, a set-up site, administrators, until dismissed; decision D165: once the Cloud tab
- * learned that Quelora Cloud takes new sites, `cloudOpen`).
+ * learned that Quelora Cloud takes new sites, `cloudOpen`), then, on the same tab, the line about a review in the
+ * WordPress.org directory (administrators, once `reviewDue`, until dismissed).
  *
  * @param {Object}                  options
  * @param {Object}                  options.bootstrap The bootstrap object.
  * @param {string}                  options.tab       The open section's slug.
- * @param {Object<string, boolean>} options.dismissed Notices dismissed in this page (`cloud-promotion`, `whats-new`).
+ * @param {Object<string, boolean>} options.dismissed Notices dismissed in this page (`cloud-promotion`, `whats-new`, `review`).
  * @return {?{id: string, kind: string}} The notice, or null.
  */
 export function shellNotice( { bootstrap, tab, dismissed = {} } ) {
@@ -564,6 +565,15 @@ export function shellNotice( { bootstrap, tab, dismissed = {} } ) {
 		! dismissed[ 'cloud-promotion' ]
 	) {
 		return { id: 'cloud-promotion', kind: 'info' };
+	}
+	if (
+		tab === 'dashboard' &&
+		admin &&
+		bootstrap?.configured !== false &&
+		notices.reviewDue === true &&
+		! dismissed.review
+	) {
+		return { id: 'review', kind: 'info' };
 	}
 	return null;
 }

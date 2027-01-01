@@ -413,6 +413,21 @@ test( 'the shell shows one notice: the cloud refusal, then what is new, then the
 	assert.equal( id( { ...admin, mode: 'cloud' } ), null );
 	assert.equal( id( { ...admin, notices: undefined } ), null );
 
+	const due = {
+		...admin,
+		cloudOpen: false,
+		notices: { ...admin.notices, reviewDue: true },
+	};
+	assert.equal( id( due ), 'review' );
+	assert.equal( id( due, 'posts' ), null, 'The Dashboard tab only.' );
+	assert.equal( id( due, 'dashboard', { review: true } ), null );
+	assert.equal( id( { ...due, caps: { manage_options: false } } ), null );
+	assert.equal(
+		id( { ...due, cloudOpen: true } ),
+		'cloud-promotion',
+		'One notice at a time.'
+	);
+
 	const updated = {
 		...admin,
 		notices: { ...admin.notices, whatsNew: { unseen: true } },

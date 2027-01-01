@@ -234,7 +234,9 @@
     "cloud_suspended": "حسابك في Quelora Cloud موقوف. ادفع الرصيد المستحق في البوابة، أو صدّر بياناتك وارجع إلى الوضع المحلي.",
     "cloud_suspended_action": "افتح علامة تبويب Cloud",
     "cloud_read_only": "لا توجد خطة لحسابك في Quelora Cloud: إنه للقراءة فقط. يمكن للزوار القراءة والتفاعل، لكن لا تُقبل تعليقات أو ردود جديدة حتى تُشترى خطة.",
-    "cloud_read_only_action": "افتح علامة تبويب Cloud"
+    "cloud_read_only_action": "افتح علامة تبويب Cloud",
+    "review": "إذا كانت إضافة Quelora Comments مفيدة لهذا الموقع، فإن مراجعة في دليل WordPress.org تساعد مواقع أخرى على العثور عليها.",
+    "review_action": "كتابة مراجعة"
   },
   "whats_new": {
     "button": "ما الجديد",

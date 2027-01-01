@@ -139,7 +139,6 @@
   "test_verdict_polite": "メッセージが承認されました — しきい値は超えていません。",
   "test_verdict_polite_chip": "承認済み",
   "test_verdict_unavailable": "プロバイダーが最終的な判定を返せませんでした。認証情報を確認して再試行してください。",
-  "toxicity_perspective_api_key_instructions": "Perspective APIキーを取得するには、Google Cloud ConsoleでComment Analyzer APIを有効にし、以下で認証情報を作成してください",
   "toxicity_detoxifi_url_instructions": "DetoxifiはローカルでAPIキーを必要としません。エンドポイントURLがローカルMLサービスを指していることを確認してください。",
   "prompt_max_length": "The prompt cannot exceed {{max}} characters.",
   "test_approved_default": "No reason given",

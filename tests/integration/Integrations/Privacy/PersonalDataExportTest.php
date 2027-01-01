@@ -245,7 +245,7 @@ final class PersonalDataExportTest extends PrivacyTestCase
                 'Akismet',
                 'Cloudflare Turnstile',
                 'Google reCAPTCHA',
-                'Perspective',
+                'Detoxifi',
                 'Detoxifi',
                 'the AI provider this site set up in Settings → Connectors',
                 'Google Cloud Translation',

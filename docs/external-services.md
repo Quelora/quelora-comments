@@ -77,17 +77,8 @@ Cloud verifies the token, and the browsers load reCAPTCHA Enterprise from www.go
 https://www.google.com/recaptcha/. Terms: https://policies.google.com/terms. Privacy policy:
 https://policies.google.com/privacy.
 
-## Google Perspective API (toxicity scoring)
-Google ended this service on December 31, 2026 (https://perspectiveapi.com/): leave the option off. With it on, comments are
-published without a toxicity score.
-
-Used when toxicity scoring is on with Perspective and a post's toxicity filter is on (the default). The text of each
-new comment, reply and edit on that post, with its language and the site's key, is sent to
-commentanalyzer.googleapis.com (or the endpoint the administrator entered), by default asking Google not to store
-it. Terms: https://developers.google.com/terms. Privacy policy: https://policies.google.com/privacy.
-
 ## Detoxifi (toxicity scoring)
-Used when toxicity scoring is on with Detoxifi. Detoxifi is a scoring service the site runs or chooses itself: the
+Used when toxicity scoring is on and a post's toxicity filter is on (the default). Detoxifi is a scoring service the site runs or chooses itself: the
 text and language of each new comment, reply and edit, with the key when one is set, go to the address the
 administrator entered, and to no other service. Its terms and privacy policy are those of whoever runs that address.
 

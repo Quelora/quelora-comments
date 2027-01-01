@@ -139,7 +139,6 @@
   "test_verdict_polite": "संदेश स्वीकृत — कोई सीमा पार नहीं हुई।",
   "test_verdict_polite_chip": "स्वीकृत",
   "test_verdict_unavailable": "प्रदाता अंतिम निर्णय नहीं दे सका। क्रेडेंशियल जाँचें और पुनः प्रयास करें।",
-  "toxicity_perspective_api_key_instructions": "Perspective API key प्राप्त करने के लिए, Google Cloud Console में Comment Analyzer API सक्षम करें और यहाँ क्रेडेंशियल बनाएं",
   "toxicity_detoxifi_url_instructions": "Detoxifi स्थानीय रूप से चलता है और API key की आवश्यकता नहीं है। सुनिश्चित करें कि endpoint URL आपकी स्थानीय ML सेवा की ओर इंगित करता है।",
   "prompt_max_length": "The prompt cannot exceed {{max}} characters.",
   "test_approved_default": "No reason given",

@@ -41,7 +41,6 @@ final class ExternalServicesTest extends TestCase
         'media.giphy.com' => 'GIF images, from the browsers',
         'challenges.cloudflare.com' => 'Turnstile script (browsers) and verification (server)',
         'www.google.com' => 'reCAPTCHA script (browsers) and verification (server)',
-        'commentanalyzer.googleapis.com' => 'Perspective toxicity scoring',
         'translation.googleapis.com' => 'Translation and language detection',
         'ws.detectlanguage.com' => 'Language detection',
         // Embedded players (decision D133): the browsers load them only after a click on a placeholder.
@@ -61,7 +60,6 @@ final class ExternalServicesTest extends TestCase
         'cdn.jsdelivr.net' => 'Emoji Mart\'s CDN, replaced by the vendored Emoji Mart (PageConfig emoji)',
         // Links an administrator may open, privacy policy and license links, and identifiers.
         'developers.giphy.com' => 'link: where to get a Giphy key (Settings)',
-        'developers.perspectiveapi.com' => 'link: where to get a Perspective key (Settings)',
         'giphy.com' => 'privacy policy link; GIF page addresses recognized in comment text',
         'policies.google.com' => 'privacy policy link',
         'quelora.org' => 'links: Quelora Cloud\'s terms and privacy policy (CloudLegal, opened by an administrator);'
@@ -121,7 +119,6 @@ final class ExternalServicesTest extends TestCase
         'src/Cloud/Availability/CloudAvailability.php' => '* **Quelora Cloud availability**',
         'src/Cloud/Http/CloudClient.php' => '* **Quelora Cloud',
         'src/Domain/Moderation/Toxicity/DetoxifiProvider.php' => '* **Detoxifi',
-        'src/Domain/Moderation/Toxicity/PerspectiveProvider.php' => '* **Google Perspective API',
         'src/Integrations/Captcha/SiteVerify.php' => '* **Cloudflare Turnstile',
         'src/Integrations/Giphy/GifSearch.php' => '* **Giphy',
         'src/Integrations/Translation/DetectLanguage.php' => '* **Detect Language',

@@ -17,7 +17,7 @@
  * Every outside service the plugin can call is answered here, never reached: the suite has no keys and must not use
  * the network. The answers are the recorded ones of the PHPUnit suites (tests/fixtures/), picked by the request:
  *
- * - Perspective scores a text holding `e2e-toxic` as toxic, any other text as polite.
+ * - Detoxifi scores a text holding `e2e-toxic` as toxic, any other text as polite.
  * - The language model is asked through WordPress's AI Client, on a WordPress that has it (7.0 or later): its
  *   provider is the one that lives in the PHPUnit suites (tests/integration/Integrations/AiClient/FakeAiProvider.php),
  *   set up in every request, which rejects a text holding `e2e-insult` and approves the rest. On an older WordPress
@@ -217,12 +217,12 @@ add_filter(
         $json = json_decode($body, true);
         $json = is_array($json) ? $json : [];
 
-        if ('commentanalyzer.googleapis.com' === $host) {
-            $text = (string) ($json['comment']['text'] ?? '');
-            $quelora_e2e_log('quelora_e2e_outbound', ['service' => 'perspective', 'text' => $text]);
+        if ('detoxifi.example.test' === $host) {
+            $text = (string) ($json['text'] ?? '');
+            $quelora_e2e_log('quelora_e2e_outbound', ['service' => 'detoxifi', 'text' => $text]);
 
             return $quelora_e2e_answer(
-                'toxicity/perspective-' . (str_contains($text, $quelora_e2e_toxic) ? 'toxic' : 'polite') . '.json'
+                'toxicity/detoxifi-' . (str_contains($text, $quelora_e2e_toxic) ? 'toxic' : 'polite') . '.json'
             );
         }
         if ('translation.googleapis.com' === $host && '/language/translate/v2' === $path) {

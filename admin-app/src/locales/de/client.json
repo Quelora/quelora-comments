@@ -139,7 +139,6 @@
   "test_verdict_polite": "Die Nachricht wurde zugelassen. Kein Schwellenwert wurde überschritten.",
   "test_verdict_polite_chip": "Zugelassen",
   "test_verdict_unavailable": "Der Anbieter konnte keine endgültige Entscheidung zurückgeben. Überprüfen Sie die Anmeldedaten und versuchen Sie es erneut.",
-  "toxicity_perspective_api_key_instructions": "Um einen Perspective API-Schlüssel zu erhalten, aktivieren Sie die Comment Analyzer API in der Google Cloud Console und erstellen Sie Anmeldedaten unter",
   "toxicity_detoxifi_url_instructions": "Detoxifi läuft lokal und benötigt keinen API-Schlüssel. Stellen Sie sicher, dass die Endpunkt-URL auf Ihren lokalen ML-Dienst zeigt.",
   "prompt_max_length": "The prompt cannot exceed {{max}} characters.",
   "test_approved_default": "No reason given",

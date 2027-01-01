@@ -19,9 +19,10 @@ use Quelora\Comments\Infrastructure\Http\Remote\RemoteHttp;
  * "Detoxifi"): `POST {url}` with `{text, language}` and, when a key is set, `Authorization: Bearer {apiKey}`. The
  * answer is already the normalized flat object.
  *
- * Where the original answered all zeros (an HTTP or network error), this provider throws ModerationFailure, as
- * PerspectiveProvider does; an answer that is not a JSON object fails too. Missing or non-numeric metrics are 0, as
- * in the original. Failure messages never contain the key, the URL or the text.
+ * Where the original answered all zeros (an HTTP or network error), this provider throws ModerationFailure, so that
+ * its callers can tell a failure from a clean text: the comment pipeline still accepts the comment (fail open), the
+ * settings test reports the failure. An answer that is not a JSON object fails too. Missing or non-numeric metrics
+ * are 0, as in the original. Failure messages never contain the key, the URL or the text.
  */
 final class DetoxifiProvider implements ToxicityProvider
 {

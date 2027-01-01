@@ -17,7 +17,7 @@ export const getWhatsNew = async () => ( await http.get( '/whats-new' ) ).data;
 /**
  * Dismisses a notice for the current user.
  *
- * @param {'cloud-promotion'|'whats-new'} notice The notice.
+ * @param {'cloud-promotion'|'whats-new'|'review'} notice The notice.
  * @return {Promise<Object>} What the user has dismissed and seen.
  */
 export const dismissNotice = async ( notice ) =>

@@ -44,9 +44,9 @@ final class SettingsWiringTest extends CommentsTestCase
 
     private const DETECTION_KEY = 'synthetic-wiring-detection-key';
 
-    private const PERSPECTIVE_KEY = 'synthetic-wiring-perspective-key';
+    private const DETOXIFI_KEY = 'synthetic-wiring-detoxifi-key';
 
-    private const PERSPECTIVE_URL = 'https://toxicity.example.test/v1/analyze';
+    private const DETOXIFI_URL = 'https://toxicity.example.test/v1/analyze';
 
     private const EARLIER_AI_KEY = 'synthetic-wiring-ai-key-of-an-earlier-form';
 
@@ -243,16 +243,16 @@ final class SettingsWiringTest extends CommentsTestCase
 
     public function test_toxicity_reaches_the_pipeline(): void
     {
-        $this->answer('toxicity.example.test', 'toxicity/perspective-toxic.json');
+        $this->answer('toxicity.example.test', 'toxicity/detoxifi-toxic.json');
         $this->assertSame(201, $this->create('Scored by nobody')->get_status());
         $this->assertSame([], $this->requests);
 
         $this->saveSettings(static function (array $client): array {
             $client['config']['toxicity']['enabled'] = true;
-            $client['config']['toxicity']['provider'] = 'Perspective';
-            $client['config']['toxicity']['providerDetails']['Perspective'] = [
-                'apiKey' => self::PERSPECTIVE_KEY,
-                'url' => self::PERSPECTIVE_URL,
+            $client['config']['toxicity']['provider'] = 'Detoxifi';
+            $client['config']['toxicity']['providerDetails']['Detoxifi'] = [
+                'apiKey' => self::DETOXIFI_KEY,
+                'url' => self::DETOXIFI_URL,
             ];
 
             return $client;
@@ -262,13 +262,13 @@ final class SettingsWiringTest extends CommentsTestCase
         $this->assertSame(500, $refused->get_status());
         $this->assertSame(self::BLOCKED, $this->body($refused));
         $this->assertCount(1, $this->requests);
-        $this->assertSame(self::PERSPECTIVE_URL, $this->requests[0]['url']);
-        $this->assertSame(self::PERSPECTIVE_KEY, $this->requests[0]['args']['headers']['x-goog-api-key']);
+        $this->assertSame(self::DETOXIFI_URL, $this->requests[0]['url']);
+        $this->assertSame('Bearer ' . self::DETOXIFI_KEY, $this->requests[0]['args']['headers']['Authorization']);
 
-        // The thresholds: the same scores (toxicity 0.92, insult 0.88) pass under higher ones.
+        // The thresholds: the same scores (toxicity 0.97, insult 0.86) pass under higher ones.
         $this->saveSettings(static function (array $client): array {
             foreach (array_keys($client['config']['toxicity']['thresholds']) as $metric) {
-                $client['config']['toxicity']['thresholds'][$metric] = 0.95;
+                $client['config']['toxicity']['thresholds'][$metric] = 0.99;
             }
 
             return $client;

@@ -16,35 +16,35 @@ use Quelora\Comments\Tests\Unit\Doubles\RecordedRemoteHttp;
  */
 final class SiteToxicityScorerTest extends TestCase
 {
-    private const KEY = 'test-perspective-key';
+    private const KEY = 'test-detoxifi-key';
 
     /** @var list<string> */
     private array $log = [];
 
     public function testAScoreBelowEveryThresholdPassesWithItsScores(): void
     {
-        $verdict = $this->scorer(RecordedRemoteHttp::fixture('perspective-polite.json'), $this->perspective())
+        $verdict = $this->scorer(RecordedRemoteHttp::fixture('detoxifi-polite.json'), $this->detoxifi())
             ->score('A perfectly friendly text', 'en');
 
         $this->assertTrue($verdict->polite);
-        $this->assertSame(0.021186478, $verdict->scores['toxicity'] ?? null);
+        $this->assertSame(0.000734, $verdict->scores['toxicity'] ?? null);
         $this->assertCount(6, (array) $verdict->scores);
     }
 
     public function testAScoreAtOrAboveItsThresholdIsRefusedWithItsScores(): void
     {
-        $http = RecordedRemoteHttp::fixture('perspective-toxic.json');
+        $http = RecordedRemoteHttp::fixture('detoxifi-toxic.json');
 
-        $default = $this->scorer($http, $this->perspective())->score('Synthetic toxic text', 'en');
-        $lenient = $this->scorer($http, $this->perspective(['thresholds' => ['toxicity' => 0.95, 'insult' => 0.9]]))
+        $default = $this->scorer($http, $this->detoxifi())->score('Synthetic toxic text', 'en');
+        $lenient = $this->scorer($http, $this->detoxifi(['thresholds' => ['toxicity' => 0.99, 'insult' => 0.9]]))
             ->score('Synthetic toxic text', 'en');
         $exact = $this->scorer(
             $http,
-            $this->perspective(['thresholds' => ['toxicity' => 0.95, 'insult' => 0.88116777]])
+            $this->detoxifi(['thresholds' => ['toxicity' => 0.99, 'insult' => 0.861344]])
         )->score('Synthetic toxic text', 'en');
 
-        $this->assertFalse($default->polite, 'toxicity 0.92 reaches the default 0.8.');
-        $this->assertSame(0.9208099, $default->scores['toxicity'] ?? null);
+        $this->assertFalse($default->polite, 'toxicity 0.97 reaches the default 0.8.');
+        $this->assertSame(0.974512, $default->scores['toxicity'] ?? null);
         $this->assertTrue($lenient->polite, 'No score reaches its own threshold.');
         $this->assertFalse($exact->polite, 'The comparison is inclusive.');
     }
@@ -71,14 +71,19 @@ final class SiteToxicityScorerTest extends TestCase
      */
     public static function unscoredConfigurations(): iterable
     {
-        yield 'off' => [['enabled' => false, 'providerDetails' => ['Perspective' => ['apiKey' => self::KEY]]]];
+        yield 'off' => [['enabled' => false, 'providerDetails' => ['Detoxifi' => ['apiKey' => self::KEY]]]];
         yield 'on without key or URL' => [[
             'enabled' => true,
-            'provider' => 'Perspective',
+            'provider' => 'Detoxifi',
             'providerDetails' => [
-                'Perspective' => ['apiKey' => '', 'url' => ''],
-                'Detoxifi' => ['url' => 'http://x.test'],
+                'Detoxifi' => ['apiKey' => '', 'url' => ''],
+                'Another' => ['url' => 'http://x.test'],
             ],
+        ]];
+        yield 'Perspective, whose service ended' => [[
+            'enabled' => true,
+            'provider' => 'Perspective',
+            'providerDetails' => ['Perspective' => ['apiKey' => self::KEY, 'url' => '']],
         ]];
         yield 'no configuration' => [[]];
     }
@@ -89,7 +94,7 @@ final class SiteToxicityScorerTest extends TestCase
      */
     public function testWithoutAProviderToAskTheTextPassesUnscored(array $config): void
     {
-        $http = RecordedRemoteHttp::fixture('perspective-toxic.json');
+        $http = RecordedRemoteHttp::fixture('detoxifi-toxic.json');
 
         $verdict = $this->scorer($http, $config)->score('Synthetic toxic text', 'en');
 
@@ -100,19 +105,19 @@ final class SiteToxicityScorerTest extends TestCase
 
     public function testTheLegacyFlatKeyStillScores(): void
     {
-        $http = RecordedRemoteHttp::fixture('perspective-toxic.json');
+        $http = RecordedRemoteHttp::fixture('detoxifi-toxic.json');
         $config = [
             'enabled' => true,
-            'provider' => 'Perspective',
+            'provider' => 'Detoxifi',
             'apiKey' => 'legacy-key',
-            'threshold' => 0.95,
-            'providerDetails' => ['Perspective' => ['apiKey' => '', 'url' => '']],
+            'threshold' => 0.99,
+            'providerDetails' => ['Detoxifi' => ['apiKey' => '', 'url' => '']],
         ];
 
         $verdict = $this->scorer($http, $config)->score('Synthetic toxic text', 'en');
 
         $this->assertTrue($verdict->polite, 'The legacy threshold applies to every metric.');
-        $this->assertSame(['x-goog-api-key' => 'legacy-key'], $http->requests[0]['headers']);
+        $this->assertSame(['Authorization' => 'Bearer legacy-key'], $http->requests[0]['headers']);
     }
 
     /**
@@ -121,8 +126,8 @@ final class SiteToxicityScorerTest extends TestCase
     public static function providerFailures(): iterable
     {
         yield 'timeout' => [RecordedRemoteHttp::failing('http_request_failed: cURL error 28: Operation timed out')];
-        yield 'HTTP error' => [RecordedRemoteHttp::fixture('perspective-error-403.json', 403)];
-        yield 'malformed answer' => [RecordedRemoteHttp::fixture('perspective-malformed.json')];
+        yield 'HTTP error' => [RecordedRemoteHttp::fixture('detoxifi-error-503.json', 503)];
+        yield 'malformed answer' => [RecordedRemoteHttp::fixture('detoxifi-list.json')];
     }
 
     /**
@@ -130,13 +135,13 @@ final class SiteToxicityScorerTest extends TestCase
      */
     public function testAProviderFailureAcceptsTheTextUnscoredAndIsLogged(RecordedRemoteHttp $http): void
     {
-        $verdict = $this->scorer($http, $this->perspective())->score('Private words of an author', 'en');
+        $verdict = $this->scorer($http, $this->detoxifi())->score('Private words of an author', 'en');
 
         $this->assertTrue($verdict->polite, 'Fail open, as the original.');
         $this->assertNull($verdict->scores);
         $this->assertCount(1, $this->log);
         $this->assertStringStartsWith(
-            'Quelora Comments: toxicity scoring failed, comment accepted unscored. Perspective: ',
+            'Quelora Comments: toxicity scoring failed, comment accepted unscored. Detoxifi: ',
             $this->log[0]
         );
         $this->assertStringNotContainsString(self::KEY, $this->log[0]);
@@ -145,7 +150,7 @@ final class SiteToxicityScorerTest extends TestCase
 
     public function testAnUnknownProviderRefusesTheText(): void
     {
-        $http = RecordedRemoteHttp::fixture('perspective-polite.json');
+        $http = RecordedRemoteHttp::fixture('detoxifi-polite.json');
 
         $this->expectException(ModerationFailure::class);
 
@@ -153,23 +158,22 @@ final class SiteToxicityScorerTest extends TestCase
     }
 
     /**
-     * An enabled Perspective configuration with a key, as the settings screen saves it.
+     * An enabled Detoxifi configuration with a key, as the settings screen saves it.
      *
      * @param array<mixed> $overrides
      * @return array<mixed>
      */
-    private function perspective(array $overrides = []): array
+    private function detoxifi(array $overrides = []): array
     {
         return $overrides + [
             'enabled' => true,
-            'provider' => 'Perspective',
+            'provider' => 'Detoxifi',
             'thresholds' => array_fill_keys(
                 ['toxicity', 'severe_toxicity', 'obscene', 'threat', 'insult', 'identity_attack'],
                 0.8
             ),
             'providerDetails' => [
-                'Perspective' => ['apiKey' => self::KEY, 'url' => ''],
-                'Detoxifi' => ['apiKey' => '', 'url' => ''],
+                'Detoxifi' => ['apiKey' => self::KEY, 'url' => ''],
             ],
         ];
     }

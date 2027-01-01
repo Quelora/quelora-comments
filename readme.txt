@@ -1,10 +1,10 @@
-=== Quelora Comments ===
+=== Quelora Comments – Community Comment System ===
 Contributors: quelora
 Tags: comments, comment system, reactions, gamification, moderation
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -101,7 +101,6 @@ them on with your own key in Quelora → Settings. [Full detail](https://github.
 * **Akismet** (spam): Only if the Akismet plugin is active with a key. For each comment it receives the text, the author's name, and the visitor's IP address and browser. [Terms](https://akismet.com/tos/), [privacy](https://automattic.com/privacy/).
 * **Cloudflare Turnstile** (captcha): If you choose it. Browsers load its script and the site checks each comment's captcha, with the visitor's IP address, at challenges.cloudflare.com. [Terms](https://www.cloudflare.com/terms/), [privacy](https://www.cloudflare.com/privacypolicy/).
 * **Google reCAPTCHA** (captcha): If you choose it. Browsers load its script and the site checks each comment's captcha, with the visitor's IP address, at www.google.com. [Terms](https://policies.google.com/terms), [privacy](https://policies.google.com/privacy).
-* **Google Perspective API** (toxicity filter): Google ended this service on December 31, 2026, so leave it off. While it is on, the text and language of each comment go to commentanalyzer.googleapis.com. [Terms](https://developers.google.com/terms), [privacy](https://policies.google.com/privacy).
 * **Detoxifi** (toxicity filter): If you turn it on. The text and language of each comment go to the address you enter, a service you run or choose, under its own terms.
 * **WordPress AI Client** (AI moderation): If you turn it on, on WordPress 7.0 or later. The text of each comment goes, through WordPress, to the AI provider you set up in Settings → Connectors, under that provider's terms.
 * **Google Cloud Translation**: If you turn it on. The text to translate, or whose language to detect, goes to translation.googleapis.com. [Terms](https://cloud.google.com/terms), [privacy](https://policies.google.com/privacy).
@@ -141,6 +140,13 @@ developers too: [detailed answers](https://github.com/Quelora/quelora-comments/b
 8. See your community grow, day by day.
 
 == Changelog ==
+
+= 1.0.5 =
+* The toxicity filter no longer uses Google Perspective: Google ended that service on December 31, 2026. On a site that
+  used it the filter is now off and the stored key is deleted. Detoxifi, a service you run or choose, is still there.
+* New line on the Dashboard tab, for administrators of a site with an active community: a link to review the plugin in
+  the WordPress directory. Once closed, it does not come back.
+* The plugin's name now says what it is: Quelora Comments – Community Comment System.
 
 = 1.0.4 =
 * A member's session request always carries a WordPress nonce, which the page's script asks WordPress for right before;

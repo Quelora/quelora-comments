@@ -234,7 +234,9 @@
     "cloud_suspended": "Your Quelora Cloud account is suspended. Pay the outstanding balance in the portal, or export your data and return to local mode.",
     "cloud_suspended_action": "Open the Cloud tab",
     "cloud_read_only": "Your Quelora Cloud account has no plan: it is read-only. Visitors can read and react, but no new comments or replies are accepted until a plan is bought.",
-    "cloud_read_only_action": "Open the Cloud tab"
+    "cloud_read_only_action": "Open the Cloud tab",
+    "review": "If Quelora Comments is useful here, a review in the WordPress.org directory helps other sites find it.",
+    "review_action": "Write a review"
   },
   "whats_new": {
     "button": "What's new",

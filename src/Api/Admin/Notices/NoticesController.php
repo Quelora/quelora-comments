@@ -25,8 +25,8 @@ use WP_REST_Response;
  *
  * - `GET /whats-new`: `{"success": true, "version", "releases": [{"version", "items": [text, …]}, …]}`, the newest
  *   releases of the bundled changelog (WhatsNew, decision D102). Reads the plugin's own `readme.txt`; calls nothing.
- * - `POST /notices/dismiss` `{"notice": "cloud-promotion"|"whats-new"}`: dismisses it for the current user
- *   (UserNotices), and answers what the user has dismissed and seen; 400 `invalid_notice`.
+ * - `POST /notices/dismiss` `{"notice": "cloud-promotion"|"whats-new"|"review"}`: dismisses it for the current
+ *   user (UserNotices), and answers what the user has dismissed and seen; 400 `invalid_notice`.
  */
 final class NoticesController extends AdminController
 {
@@ -88,7 +88,7 @@ final class NoticesController extends AdminController
                 [
                     'success' => false,
                     'code' => 'invalid_notice',
-                    'error' => 'The notice is cloud-promotion or whats-new.',
+                    'error' => 'The notice is cloud-promotion, whats-new or review.',
                 ],
                 400
             );

@@ -27,13 +27,22 @@ final class ToxicityAnalysis
     /** Threshold of a metric without one, and of every metric when neither `thresholds` nor `threshold` is set. */
     public const DEFAULT_THRESHOLD = 0.8;
 
-    /** Providers the original knows, lowercase. */
-    private const KNOWN = ['perspective', 'detoxifi'];
+    /** The provider of a configuration that names none, lowercase. */
+    private const DEFAULT_PROVIDER = 'detoxifi';
+
+    /** Providers the plugin knows, lowercase. */
+    private const KNOWN = ['detoxifi'];
 
     /**
-     * @param array<string, ToxicityProvider> $providers The available providers, by lowercase name (`perspective`,
-     *                                                   `detoxifi`). A known provider without an implementation
-     *                                                   answers as a failing one.
+     * Providers whose service ended, lowercase: a configuration that still names one (an import, the settings API)
+     * scores nothing, as if the scoring were off. DropPerspective removes them from the stored settings.
+     */
+    private const ENDED = ['perspective'];
+
+    /**
+     * @param array<string, ToxicityProvider> $providers The available providers, by lowercase name (`detoxifi`).
+     *                                                   A known provider without an implementation answers as a
+     *                                                   failing one.
      */
     public function __construct(private array $providers = [])
     {
@@ -54,7 +63,7 @@ final class ToxicityAnalysis
         if (false === ($config['enabled'] ?? null)) {
             return new ToxicityResult(true, []);
         }
-        $name = strtolower(is_string($config['provider'] ?? null) ? $config['provider'] : 'perspective');
+        $name = self::provider($config);
         if (!in_array($name, self::KNOWN, true)) {
             return ToxicityResult::unscored();
         }
@@ -80,9 +89,10 @@ final class ToxicityAnalysis
     }
 
     /**
-     * Whether the comment pipeline scores with a configuration (the gate of specs/services.md §5.1): it is enabled
-     * and the selected provider has a key or a URL. The original also required the legacy flat `apiKey` (Defect
-     * D11), so a configuration made by the settings screen never ran; the intent is the screen's own rule.
+     * Whether the comment pipeline scores with a configuration (the gate of specs/services.md §5.1): it is enabled,
+     * its provider's service still exists and it has a key or a URL. The original also required the legacy flat
+     * `apiKey` (Defect D11), so a configuration made by the settings screen never ran; the intent is the screen's own
+     * rule.
      *
      * @param array<mixed> $config The `toxicity` module, secrets in plaintext.
      */
@@ -91,10 +101,23 @@ final class ToxicityAnalysis
         if (true !== ($config['enabled'] ?? null)) {
             return false;
         }
-        $name = strtolower(is_string($config['provider'] ?? null) ? $config['provider'] : 'perspective');
+        $name = self::provider($config);
+        if (in_array($name, self::ENDED, true)) {
+            return false;
+        }
         $credentials = self::credentials($config, $name);
 
         return self::filled($credentials['apiKey'] ?? null) || self::filled($credentials['url'] ?? null);
+    }
+
+    /**
+     * The configuration's provider, lowercase.
+     *
+     * @param array<mixed> $config
+     */
+    private static function provider(array $config): string
+    {
+        return strtolower(is_string($config['provider'] ?? null) ? $config['provider'] : self::DEFAULT_PROVIDER);
     }
 
     /**

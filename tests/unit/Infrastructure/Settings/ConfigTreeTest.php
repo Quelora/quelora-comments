@@ -56,14 +56,14 @@ final class ConfigTreeTest extends TestCase
 
     public function testReadsWritesAndRemovesByPath(): void
     {
-        $tree = ['toxicity' => ['providerDetails' => ['Perspective' => ['apiKey' => 'k']]]];
-        $path = ['toxicity', 'providerDetails', 'Perspective', 'apiKey'];
+        $tree = ['toxicity' => ['providerDetails' => ['Detoxifi' => ['apiKey' => 'k']]]];
+        $path = ['toxicity', 'providerDetails', 'Detoxifi', 'apiKey'];
 
         self::assertSame('k', ConfigTree::get($tree, $path));
         self::assertNull(ConfigTree::get($tree, ['toxicity', 'missing', 'apiKey']));
         self::assertSame('v', ConfigTree::get(ConfigTree::with([], ['a', 'b'], 'v'), ['a', 'b']));
         self::assertSame(
-            ['toxicity' => ['providerDetails' => ['Perspective' => []]]],
+            ['toxicity' => ['providerDetails' => ['Detoxifi' => []]]],
             ConfigTree::without($tree, $path)
         );
         self::assertSame($tree, ConfigTree::without($tree, ['toxicity', 'missing', 'apiKey']));

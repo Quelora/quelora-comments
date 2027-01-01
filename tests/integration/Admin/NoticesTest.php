@@ -67,7 +67,11 @@ final class NoticesTest extends AdminRoutesTestCase
         $after = new UserNotices('1.1.0');
 
         $this->assertSame(
-            ['promotionDismissed' => false, 'whatsNew' => ['version' => '1.0.0', 'seen' => null, 'unseen' => false]],
+            [
+                'promotionDismissed' => false,
+                'reviewDue' => false,
+                'whatsNew' => ['version' => '1.0.0', 'seen' => null, 'unseen' => false],
+            ],
             $before->forUser($first),
             'Reading does not remember.'
         );
@@ -80,10 +84,53 @@ final class NoticesTest extends AdminRoutesTestCase
         $this->assertFalse($after->dismiss($first, 'unknown'));
 
         $this->assertSame(
-            ['promotionDismissed' => true, 'whatsNew' => ['version' => '1.1.0', 'seen' => '1.1.0', 'unseen' => false]],
+            [
+                'promotionDismissed' => true,
+                'reviewDue' => false,
+                'whatsNew' => ['version' => '1.1.0', 'seen' => '1.1.0', 'unseen' => false],
+            ],
             $after->forUser($first, true)
         );
         $this->assertFalse($after->forUser($second)['promotionDismissed'], 'Another user still sees it.');
+    }
+
+    public function test_a_review_is_asked_for_after_two_weeks_on_a_site_in_use_until_dismissed(): void
+    {
+        $user = self::factory()->user->create(['role' => 'administrator']);
+        $asked = 0;
+        $inUse = true;
+        $notices = new UserNotices('1.0.0', static function () use (&$asked, &$inUse): bool {
+            $asked++;
+
+            return $inUse;
+        });
+
+        $this->assertFalse($notices->forUser($user, true)['reviewDue'], 'Not on the first visit.');
+        $this->assertSame(0, $asked, 'The comments are counted only when the rest holds.');
+
+        $stored = get_user_option(UserNotices::OPTION, $user);
+        $stored['since'] = time() - UserNotices::REVIEW_AFTER;
+        update_user_option($user, UserNotices::OPTION, $stored);
+        $this->assertTrue($notices->forUser($user, true)['reviewDue']);
+        $inUse = false;
+        $this->assertFalse($notices->forUser($user, true)['reviewDue'], 'A site without comments is not asked.');
+        $this->assertFalse((new UserNotices('1.0.0'))->forUser($user)['reviewDue']);
+
+        $inUse = true;
+        $this->assertTrue($notices->dismiss($user, UserNotices::REVIEW));
+        $this->assertFalse($notices->forUser($user, true)['reviewDue'], 'Dismissed for good.');
+    }
+
+    public function test_a_user_of_an_earlier_version_starts_the_two_weeks_with_the_update(): void
+    {
+        $user = self::factory()->user->create(['role' => 'administrator']);
+        update_user_option($user, UserNotices::OPTION, ['version' => '1.0.0']);
+
+        $seen = (new UserNotices('1.1.0', static fn (): bool => true))->forUser($user, true);
+
+        $this->assertFalse($seen['reviewDue']);
+        $this->assertTrue($seen['whatsNew']['unseen'], 'The last seen version is kept.');
+        $this->assertEqualsWithDelta(time(), get_user_option(UserNotices::OPTION, $user)['since'], 5);
     }
 
     public function test_the_routes_serve_the_changelog_and_keep_dismissals(): void

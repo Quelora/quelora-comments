@@ -41,7 +41,7 @@ export const DEFAULT_CONFIG = Object.freeze( {
 		},
 		toxicity: {
 			enabled: false,
-			provider: 'Perspective',
+			provider: 'Detoxifi',
 			thresholds: {
 				toxicity: 0.8,
 				severe_toxicity: 0.8,
@@ -51,7 +51,6 @@ export const DEFAULT_CONFIG = Object.freeze( {
 				identity_attack: 0.8,
 			},
 			providerDetails: {
-				Perspective: { apiKey: '', url: '' },
 				Detoxifi: { apiKey: '', url: '' },
 			},
 		},
@@ -163,15 +162,13 @@ export function formOf( client ) {
 			toxicity: {
 				...defaults,
 				...toxicity,
+				// The one provider left: a configuration may still name another (Quelora Cloud's, an import).
+				provider: defaults.provider,
 				thresholds: {
 					...defaults.thresholds,
 					...( toxicity.thresholds || {} ),
 				},
 				providerDetails: {
-					Perspective: {
-						...defaults.providerDetails.Perspective,
-						...( toxicity.providerDetails?.Perspective || {} ),
-					},
 					Detoxifi: {
 						...defaults.providerDetails.Detoxifi,
 						...( toxicity.providerDetails?.Detoxifi || {} ),
@@ -363,8 +360,7 @@ export function validateConfig( form, t ) {
 
 	const toxConfig = form.config?.toxicity || {};
 	if ( isServiceEnabled( toxConfig.enabled ) ) {
-		const providerName = toxConfig.provider || 'Perspective';
-		const details = toxConfig.providerDetails?.[ providerName ] || {};
+		const details = toxConfig.providerDetails?.Detoxifi || {};
 		if ( ! details.apiKey?.trim() && ! details.url?.trim() ) {
 			return t( 'client.toxicity_credentials_required' );
 		}

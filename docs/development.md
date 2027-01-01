@@ -255,7 +255,7 @@ turns avatars back on; users and posts stay for inspection. The scenario: A logs
 mention, likes, reports and bookmarks, A reads the notifications, edits within the window and deletes, including a
 comment with a reply, which stays as a placeholder over the reply. The scenario runs a second time, on a post of its
 own, with the outside services turned on through the admin API (`tests/e2e/lib/services.mjs`): a Turnstile captcha
-with Cloudflare's test keys, Perspective scoring and AI moderation (through WordPress's AI Client, with a provider
+with Cloudflare's test keys, Detoxifi scoring and AI moderation (through WordPress's AI Client, with a provider
 that lives in the tests; on a WordPress older than 7.0 the model is not asked). Every comment then passes the
 captcha and is scored and moderated; a toxic text and one the model rejects are not published and the widget shows
 why; the reply
@@ -327,21 +327,22 @@ removes the containers and volumes. Pass database images to test only some of th
 
 ## Toxicity scoring
 
-With toxicity on in the settings and a key or a URL for the selected provider, every new comment, reply and edit
+With toxicity on in the settings and a key or a URL for Detoxifi, every new comment, reply and edit
 on a post whose toxicity filter is on (the default) is scored before it is stored (`src/Domain/Moderation/Toxicity/`:
-Perspective and Detoxifi, through `wp_remote_post`). A score at or above its threshold refuses the text with the
+Detoxifi, through `wp_remote_post`; Google's Perspective API, the original's default, ended on 2026-12-31, and a
+configuration that still names it scores nothing). A score at or above its threshold refuses the text with the
 original 500 `Your comment has been blocked due to inappropriate content.`; an accepted text keeps its `toxicity`
 score and the six scores in `quelora_comments.toxicity_score` and `toxicity_scores` (local columns, never in an API
 answer). When the provider fails (no key, timeout, HTTP error, unreadable answer) the comment is accepted unscored,
 as the original did, and one line naming the provider's failure (no text, author or key) goes to the PHP error log;
 a provider the plugin does not know refuses the comment with `Error analyzing toxicity`. Providers get 5 seconds,
 adjustable with the `quelora_comments_toxicity_timeout` filter (1 to 10 seconds). The settings test reports a
-provider failure as no scores ("Test Failed"). Perspective gets its key in the `x-goog-api-key` header, never in the
-URL (finding S-13), so no proxy or server log on the way records it. A stored key is never sent to a URL it was not
+provider failure as no scores ("Test Failed"). The key travels in the `Authorization` header,
+never in the URL (finding S-13), so no proxy or server log on the way records it. A stored key is never sent to a URL it was not
 saved with (finding S-12): saving the settings, the provider test, and in cloud mode the cloud's settings and test
 refuse a masked key (`********`) whose provider URL changed with 400 `Enter the API key again to use it with a new
 URL.`, and the settings screen empties the key field when its URL changes (`SecretEndpoints`; the Giphy key and its
-search and trending URLs alike). Tests replay the providers' answers from `tests/fixtures/toxicity/` and never reach
+search and trending URLs alike). Tests replay the provider's answers from `tests/fixtures/toxicity/` and never reach
 them.
 
 ## LLM moderation

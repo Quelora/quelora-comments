@@ -21,7 +21,7 @@ use WP_REST_Response;
  * limits the object cache applies; a stored comment is counted by its row only. With a persistent object cache the
  * object cache counts, as before, and the table is not touched.
  *
- * The toxicity provider (Perspective's recorded answers, served by `pre_http_request`) stands for every provider of
+ * The toxicity provider (Detoxifi's recorded answers, served by `pre_http_request`) stands for every provider of
  * the pipeline: the requests it receives are the calls the site pays for.
  */
 final class RateEventsTest extends CommentsTestCase
@@ -33,7 +33,7 @@ final class RateEventsTest extends CommentsTestCase
     /** @var list<string> URLs of the provider requests. */
     private array $requests = [];
 
-    private string $fixture = 'perspective-polite.json';
+    private string $fixture = 'detoxifi-polite.json';
 
     public function set_up(): void
     {
@@ -42,10 +42,9 @@ final class RateEventsTest extends CommentsTestCase
         (new SiteSettingsStore(new WordPressOptionStore(), new SecretCipher(new WordPressKeySource())))->save([
             'toxicity' => [
                 'enabled' => true,
-                'provider' => 'Perspective',
+                'provider' => 'Detoxifi',
                 'providerDetails' => [
-                    'Perspective' => ['apiKey' => 'test-perspective-key', 'url' => ''],
-                    'Detoxifi' => ['apiKey' => '', 'url' => ''],
+                    'Detoxifi' => ['apiKey' => 'test-detoxifi-key', 'url' => ''],
                 ],
             ],
         ]);
@@ -98,7 +97,7 @@ final class RateEventsTest extends CommentsTestCase
 
     public function test_without_a_persistent_cache_a_refused_comment_loop_is_refused_at_the_strict_limit(): void
     {
-        $this->fixture = 'perspective-toxic.json';
+        $this->fixture = 'detoxifi-toxic.json';
         $comments = $this->postComments();
         for ($i = 1; $i <= 10; ++$i) {
             $response = $this->create('Synthetic toxic text ' . $i);
@@ -120,7 +119,7 @@ final class RateEventsTest extends CommentsTestCase
             $this->assertSame(201, $this->create('A friendly text ' . $i)->get_status());
         }
         $this->assertSame(0, $this->tableRows(), 'A stored comment writes no event.');
-        $this->fixture = 'perspective-toxic.json';
+        $this->fixture = 'detoxifi-toxic.json';
         for ($i = 1; $i <= 5; ++$i) {
             $this->assertSame(500, $this->create('Synthetic toxic text ' . $i)->get_status());
         }
@@ -173,7 +172,7 @@ final class RateEventsTest extends CommentsTestCase
         for ($i = 1; $i <= 5; ++$i) {
             $this->assertSame(200, $this->edit('Edited text ' . $i)->get_status());
         }
-        $this->fixture = 'perspective-toxic.json';
+        $this->fixture = 'detoxifi-toxic.json';
         for ($i = 1; $i <= 5; ++$i) {
             $this->assertSame(500, $this->create('Synthetic toxic text ' . $i)->get_status());
         }

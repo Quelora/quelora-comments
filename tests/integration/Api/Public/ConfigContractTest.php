@@ -33,7 +33,7 @@ final class ConfigContractTest extends PublicRoutesTestCase
         'toxicity' => [
             'apiKey' => 'plain-toxicity-0004',
             'providerDetails' => [
-                'Perspective' => ['apiKey' => 'plain-perspective-0005'],
+                'Another' => ['apiKey' => 'plain-another-0005'],
                 'Detoxifi' => ['apiKey' => 'plain-detoxifi-0006'],
             ],
         ],

@@ -234,7 +234,9 @@
     "cloud_suspended": "Quelora Cloud のアカウントは停止されています。ポータルで未払い残高を支払うか、データをエクスポートしてローカルモードに戻してください。",
     "cloud_suspended_action": "Cloud タブを開く",
     "cloud_read_only": "Quelora Cloud アカウントにプランがないため、読み取り専用になっています。訪問者は閲覧やリアクションができますが、プランを購入するまで新しいコメントや返信は受け付けられません。",
-    "cloud_read_only_action": "Cloud タブを開く"
+    "cloud_read_only_action": "Cloud タブを開く",
+    "review": "Quelora Comments がこのサイトで役立っている場合、WordPress.org ディレクトリへのレビューは、ほかのサイトがこのプラグインを見つける助けになります。",
+    "review_action": "レビューを書く"
   },
   "whats_new": {
     "button": "新機能",

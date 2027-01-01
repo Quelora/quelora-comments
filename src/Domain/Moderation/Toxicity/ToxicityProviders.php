@@ -33,7 +33,7 @@ final class ToxicityProviders
     public const MAX_TIMEOUT = 10.0;
 
     /**
-     * The service with the Perspective and Detoxifi providers.
+     * The service with the Detoxifi provider. Google's Perspective API, the original's default, ended on 2026-12-31.
      *
      * @param RemoteHttp $http    The transport.
      * @param mixed      $timeout Seconds, as the filter returned them: a number is kept within the bounds, anything
@@ -44,7 +44,6 @@ final class ToxicityProviders
         $seconds = self::timeout($timeout);
 
         return new ToxicityAnalysis([
-            'perspective' => new PerspectiveProvider($http, $seconds),
             'detoxifi' => new DetoxifiProvider($http, $seconds),
         ]);
     }

@@ -234,7 +234,9 @@
     "cloud_suspended": "חשבון Quelora Cloud שלך מושעה. יש לשלם את היתרה הפתוחה בפורטל, או לייצא את הנתונים ולחזור למצב מקומי.",
     "cloud_suspended_action": "פתיחת הלשונית Cloud",
     "cloud_read_only": "לחשבון Quelora Cloud שלך אין תוכנית: הוא לקריאה בלבד. המבקרים יכולים לקרוא ולהגיב בתגובות רגש, אבל תגובות ותשובות חדשות לא יתקבלו עד שתירכש תוכנית.",
-    "cloud_read_only_action": "פתיחת הלשונית Cloud"
+    "cloud_read_only_action": "פתיחת הלשונית Cloud",
+    "review": "אם Quelora Comments מועיל באתר הזה, ביקורת בספריית WordPress.org עוזרת לאתרים אחרים למצוא אותו.",
+    "review_action": "כתיבת ביקורת"
   },
   "whats_new": {
     "button": "מה חדש",

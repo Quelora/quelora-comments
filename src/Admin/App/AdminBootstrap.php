@@ -37,8 +37,9 @@ use Quelora\Comments\Infrastructure\Settings\SetupState;
  * says the cloud takes new sites (decision D165; read from the kept answer, never asked here; true outside local
  * mode): the Dashboard tab's line about Quelora Cloud waits for it. `notices` (the admin page only, UserNotices):
  * whether the
- * user dismissed the Dashboard tab's line about Quelora Cloud (decision D101) and the plugin version whose "What's new"
- * they last saw (decision D102). Nothing secret: the page is shown only to users who may open it.
+ * user dismissed the Dashboard tab's line about Quelora Cloud (decision D101), whether it is time for its line about a
+ * review in the WordPress.org directory, and the plugin version whose "What's new" they last saw (decision D102).
+ * Nothing secret: the page is shown only to users who may open it.
  */
 final class AdminBootstrap
 {

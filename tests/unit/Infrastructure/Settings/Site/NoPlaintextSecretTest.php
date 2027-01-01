@@ -31,7 +31,7 @@ final class NoPlaintextSecretTest extends TestCase
         'toxicity' => [
             'apiKey' => 'plain-toxicity-0004',
             'providerDetails' => [
-                'Perspective' => ['apiKey' => 'plain-perspective-0005'],
+                'Another' => ['apiKey' => 'plain-another-0005'],
                 'Detoxifi' => ['apiKey' => 'plain-detoxifi-0006'],
             ],
         ],
@@ -126,13 +126,13 @@ final class NoPlaintextSecretTest extends TestCase
 
         if ($parameter->isVariadic()) {
             // secret(...$path) is the explicit server-side accessor: it returns a Secret, rendered masked.
-            return [['moderation', 'apiKey'], ['toxicity', 'providerDetails', 'Perspective', 'apiKey']];
+            return [['moderation', 'apiKey'], ['toxicity', 'providerDetails', 'Detoxifi', 'apiKey']];
         }
         if ('module' === $method->getName()) {
             return array_map(static fn (string $module): array => [$module], array_keys(self::SECRETS));
         }
 
-        return [['Perspective'], ['Detoxifi']];
+        return [['Detoxifi'], ['Another']];
     }
 
     /**

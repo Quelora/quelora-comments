@@ -138,7 +138,7 @@ whatever the file says. The Dashboard tab mentions Quelora Cloud only once the k
 The bundled comment widget is built without the default addresses of Quelora's other editions (API, IP
 geolocation, social sign-in, peer-to-peer). The bundled Emoji Mart holds its CDN's address, cdn.jsdelivr.net, which
 the plugin replaces with its own copy, so no browser contacts it. The other addresses in the code are
-documentation, license and privacy policy links, the pages where an administrator gets a Giphy or Perspective key,
+documentation, license and privacy policy links, the pages where an administrator gets a Giphy key,
 and the original addresses of embedded videos and tracks (www.youtube.com, vimeo.com, soundcloud.com), which open
 only when a visitor follows the link, the services' terms and privacy policy links, and the link prefixes of
 members' social accounts (instagram.com, x.com, www.tiktok.com, www.youtube.com, www.linkedin.com, wa.me), which

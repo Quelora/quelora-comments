@@ -24,14 +24,13 @@ final class ToxicityProvidersTest extends TestCase
         $this->assertSame(5.0, ToxicityProviders::timeout(NAN));
     }
 
-    public function testEveryProviderGetsTheTimeout(): void
+    public function testTheProviderGetsTheTimeout(): void
     {
         $http = RecordedRemoteHttp::fixture('detoxifi-polite.json');
         $analysis = ToxicityProviders::analysis($http, 3);
 
         $analysis->analyze('Hi', 'en', ['enabled' => true, 'provider' => 'Detoxifi', 'url' => 'http://x.test']);
-        $analysis->analyze('Hi', 'en', ['enabled' => true, 'provider' => 'Perspective', 'apiKey' => 'k']);
 
-        $this->assertSame([3.0, 3.0], array_column($http->requests, 'timeout'));
+        $this->assertSame([3.0], array_column($http->requests, 'timeout'));
     }
 }

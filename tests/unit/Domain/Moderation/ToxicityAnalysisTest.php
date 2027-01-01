@@ -27,7 +27,7 @@ final class ToxicityAnalysisTest extends TestCase
 
     public function testWithoutConfigurationThereAreNoScores(): void
     {
-        $analysis = new ToxicityAnalysis(['perspective' => new RecordingToxicityProvider(self::LOW)]);
+        $analysis = new ToxicityAnalysis(['detoxifi' => new RecordingToxicityProvider(self::LOW)]);
         $result = $analysis->analyze('Hi', 'en', []);
 
         $this->assertNull($result->isPolite);
@@ -44,10 +44,12 @@ final class ToxicityAnalysisTest extends TestCase
 
     public function testAnUnknownProviderOrOneWithoutImplementationGivesNoScores(): void
     {
-        $analysis = new ToxicityAnalysis(['perspective' => new RecordingToxicityProvider(self::LOW)]);
+        $analysis = new ToxicityAnalysis(['detoxifi' => new RecordingToxicityProvider(self::LOW)]);
+        $empty = new ToxicityAnalysis();
 
         $this->assertNull($analysis->analyze('Hi', 'en', ['enabled' => true, 'provider' => 'Other'])->scores);
-        $this->assertNull($analysis->analyze('Hi', 'en', ['enabled' => true, 'provider' => 'Detoxifi'])->scores);
+        $this->assertNull($analysis->analyze('Hi', 'en', ['enabled' => true, 'provider' => 'Perspective'])->scores);
+        $this->assertNull($empty->analyze('Hi', 'en', ['enabled' => true, 'provider' => 'Detoxifi'])->scores);
     }
 
     public function testAFailingProviderGivesNoScores(): void
@@ -59,7 +61,7 @@ final class ToxicityAnalysisTest extends TestCase
             }
         };
 
-        $result = (new ToxicityAnalysis(['perspective' => $failing]))->analyze('Hi', 'en', ['enabled' => true]);
+        $result = (new ToxicityAnalysis(['detoxifi' => $failing]))->analyze('Hi', 'en', ['enabled' => true]);
 
         $this->assertNull($result->isPolite);
         $this->assertNull($result->scores);
@@ -74,10 +76,10 @@ final class ToxicityAnalysisTest extends TestCase
         $config = [
             'enabled' => true,
             'apiKey' => 'legacy-key',
-            'providerDetails' => ['Perspective' => ['apiKey' => '', 'url' => '']],
+            'providerDetails' => ['Detoxifi' => ['apiKey' => '', 'url' => '']],
         ];
 
-        (new ToxicityAnalysis(['perspective' => $provider]))->analyze('Hi', 'en', $config);
+        (new ToxicityAnalysis(['detoxifi' => $provider]))->analyze('Hi', 'en', $config);
 
         $this->assertSame('legacy-key', $provider->calls[0][2]['apiKey']);
     }
@@ -99,17 +101,30 @@ final class ToxicityAnalysisTest extends TestCase
         $this->assertFalse(ToxicityAnalysis::runs([]));
     }
 
+    public function testAConfigurationThatStillNamesPerspectiveScoresNothing(): void
+    {
+        // Google ended the service on 2026-12-31: the comment passes as with the scoring off, and nothing is sent.
+        foreach (['Perspective', 'perspective'] as $name) {
+            $this->assertFalse(ToxicityAnalysis::runs([
+                'enabled' => true,
+                'provider' => $name,
+                'apiKey' => 'legacy-key',
+                'providerDetails' => ['Perspective' => ['apiKey' => 'own-key', 'url' => 'https://x.test']],
+            ]));
+        }
+    }
+
     public function testTheProviderGetsItsOwnDetailsMatchedWithoutCase(): void
     {
         $provider = new RecordingToxicityProvider(self::LOW);
         $config = [
             'enabled' => true,
-            'provider' => 'perspective',
+            'provider' => 'detoxifi',
             'apiKey' => 'legacy-key',
-            'providerDetails' => ['Perspective' => ['apiKey' => 'own-key', 'url' => '']],
+            'providerDetails' => ['Detoxifi' => ['apiKey' => 'own-key', 'url' => '']],
         ];
 
-        $result = (new ToxicityAnalysis(['perspective' => $provider]))->analyze('Hola', 'es', $config);
+        $result = (new ToxicityAnalysis(['detoxifi' => $provider]))->analyze('Hola', 'es', $config);
 
         $this->assertTrue($result->isPolite);
         $this->assertSame(self::LOW, $result->scores);
@@ -143,7 +158,7 @@ final class ToxicityAnalysisTest extends TestCase
     public function testAScoreAtItsThresholdIsNotPolite(): void
     {
         $provider = new RecordingToxicityProvider(['toxicity' => 0.5] + self::LOW);
-        $analysis = new ToxicityAnalysis(['perspective' => $provider]);
+        $analysis = new ToxicityAnalysis(['detoxifi' => $provider]);
 
         $strict = $analysis->analyze('x', 'en', ['enabled' => true, 'thresholds' => ['toxicity' => 0.5]]);
         $loose = $analysis->analyze('x', 'en', ['enabled' => true, 'thresholds' => ['toxicity' => 0.6]]);

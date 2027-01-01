@@ -11,8 +11,8 @@ namespace Quelora\Comments\Domain\Moderation\Toxicity;
 use Quelora\Comments\Domain\Moderation\ModerationFailure;
 
 /**
- * One toxicity scoring service, called by ToxicityAnalysis: PerspectiveProvider and DetoxifiProvider
- * (specs/services.md §5.4, §5.5), registered by ToxicityProviders.
+ * One toxicity scoring service, called by ToxicityAnalysis: DetoxifiProvider (specs/services.md §5.5), registered by
+ * ToxicityProviders.
  */
 interface ToxicityProvider
 {

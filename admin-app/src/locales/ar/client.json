@@ -139,7 +139,6 @@
   "test_verdict_polite": "الرسالة مقبولة ولم تتجاوز أي عتبة.",
   "test_verdict_polite_chip": "مقبول",
   "test_verdict_unavailable": "لم يتمكن المزود من إرجاع قرار نهائي. تحقق من بيانات الاعتماد وحاول مرة أخرى.",
-  "toxicity_perspective_api_key_instructions": "للحصول على مفتاح API لـ Perspective، قم بتفعيل Comment Analyzer API في Google Cloud Console وأنشئ بيانات اعتماد على",
   "toxicity_detoxifi_url_instructions": "يعمل Detoxifi محلياً ولا يتطلب مفتاح API. تأكد من أن عنوان URL لنقطة النهاية يشير إلى خدمة ML المحلية.",
   "prompt_max_length": "The prompt cannot exceed {{max}} characters.",
   "test_approved_default": "No reason given",

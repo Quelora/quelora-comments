@@ -234,7 +234,9 @@
     "cloud_suspended": "Il tuo account Quelora Cloud è sospeso. Salda l’importo dovuto nel portale, oppure esporta i tuoi dati e torna alla modalità locale.",
     "cloud_suspended_action": "Apri la scheda Cloud",
     "cloud_read_only": "Il tuo account Quelora Cloud non ha un piano: è in sola lettura. I visitatori possono leggere e reagire, ma non vengono accettati nuovi commenti né risposte finché non acquisti un piano.",
-    "cloud_read_only_action": "Apri la scheda Cloud"
+    "cloud_read_only_action": "Apri la scheda Cloud",
+    "review": "Se Quelora Comments è utile su questo sito, una recensione nella directory di WordPress.org aiuta altri siti a trovarlo.",
+    "review_action": "Scrivi una recensione"
   },
   "whats_new": {
     "button": "Novità",

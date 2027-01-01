@@ -37,14 +37,14 @@ final class ProviderTestsSecretsTest extends WP_UnitTestCase
         $store = new SiteSettingsStore(new WordPressOptionStore(), new SecretCipher(new WordPressKeySource()));
         $store->save([
             'moderation' => ['enabled' => false, 'prompt' => 'Saved: {text}'],
-            'toxicity' => ['providerDetails' => ['Perspective' => ['apiKey' => 'stored-perspective-key']]],
+            'toxicity' => ['providerDetails' => ['Detoxifi' => ['apiKey' => 'stored-detoxifi-key']]],
         ]);
         $this->llm = new RecordingLlmProvider('Comment Rejected');
         $this->toxicity = new RecordingToxicityProvider(['toxicity' => 0.9, 'insult' => 0.1]);
         $this->controller = new ProviderTestsController(
             $store,
             new ModerationAnalysis($this->llm),
-            new ToxicityAnalysis(['perspective' => $this->toxicity])
+            new ToxicityAnalysis(['detoxifi' => $this->toxicity])
         );
     }
 
@@ -68,9 +68,9 @@ final class ProviderTestsSecretsTest extends WP_UnitTestCase
     {
         $config = [
             'enabled' => true,
-            'provider' => 'Perspective',
+            'provider' => 'Detoxifi',
             'thresholds' => ['toxicity' => 0.95],
-            'providerDetails' => ['Perspective' => ['apiKey' => Secret::MASK, 'url' => '']],
+            'providerDetails' => ['Detoxifi' => ['apiKey' => Secret::MASK, 'url' => '']],
         ];
 
         $response = $this->handle(
@@ -84,7 +84,7 @@ final class ProviderTestsSecretsTest extends WP_UnitTestCase
             json_decode((string) wp_json_encode($response->get_data()), true)
         );
         $this->assertSame(
-            [['Hallo', 'de', ['apiKey' => 'stored-perspective-key', 'url' => '']]],
+            [['Hallo', 'de', ['apiKey' => 'stored-detoxifi-key', 'url' => '']]],
             $this->toxicity->calls
         );
     }

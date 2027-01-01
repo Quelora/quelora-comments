@@ -19,7 +19,9 @@ use WP_REST_Response;
  */
 final class ToxicityTest extends CommentsTestCase
 {
-    private const KEY = 'test-perspective-key';
+    private const KEY = 'test-detoxifi-key';
+
+    private const URL = 'https://detoxifi.example.test/moderate';
 
     /** @var list<array{url: string, args: array<string, mixed>}> */
     private array $requests = [];
@@ -37,7 +39,7 @@ final class ToxicityTest extends CommentsTestCase
         add_filter('pre_http_request', [$this, 'answerProvider'], 10, 3);
         $this->log = (string) tempnam(sys_get_temp_dir(), 'qlc-toxicity-log');
         $this->previousLog = (string) ini_set('error_log', $this->log);
-        $this->answerWith('perspective-polite.json');
+        $this->answerWith('detoxifi-polite.json');
     }
 
     public function tear_down(): void
@@ -65,8 +67,8 @@ final class ToxicityTest extends CommentsTestCase
 
     public function test_a_comment_at_or_above_a_threshold_is_refused(): void
     {
-        $this->savePerspective();
-        $this->answerWith('perspective-toxic.json');
+        $this->saveDetoxifi();
+        $this->answerWith('detoxifi-toxic.json');
         $posts = $this->postComments();
 
         $response = $this->create('Synthetic toxic text');
@@ -79,20 +81,19 @@ final class ToxicityTest extends CommentsTestCase
         $this->assertSame($posts, $this->postComments());
         $this->assertCount(1, $this->requests);
         $request = $this->requests[0];
-        $this->assertSame('https://commentanalyzer.googleapis.com/v1alpha1/comments:analyze', $request['url']);
-        $this->assertSame(self::KEY, $request['args']['headers']['x-goog-api-key']);
+        $this->assertSame(self::URL, $request['url']);
+        $this->assertSame('Bearer ' . self::KEY, $request['args']['headers']['Authorization']);
         $this->assertSame('POST', $request['args']['method']);
         $this->assertEquals(5.0, $request['args']['timeout']);
         $body = json_decode((string) $request['args']['body'], true);
-        $this->assertSame(['text' => 'Synthetic toxic text'], $body['comment']);
+        $this->assertSame('Synthetic toxic text', $body['text']);
         // The language is the site's (decision D13): the scenario's site speaks Spanish.
-        $this->assertSame(['es'], $body['languages']);
-        $this->assertTrue($body['doNotStore']);
+        $this->assertSame('es', $body['language']);
     }
 
     public function test_a_comment_below_every_threshold_is_stored_with_its_scores(): void
     {
-        $this->savePerspective();
+        $this->saveDetoxifi();
 
         $response = $this->create('A perfectly friendly text');
 
@@ -100,15 +101,15 @@ final class ToxicityTest extends CommentsTestCase
         $comment = $this->body($response)['comment'];
         $this->assertSame([], preg_grep('/toxic/i', array_keys($comment)), 'The answer keeps its shape.');
         $row = $this->rowById($comment['_id']);
-        $this->assertEqualsWithDelta(0.021186478, (float) $row['toxicity_score'], 1e-12);
+        $this->assertEqualsWithDelta(0.000734, (float) $row['toxicity_score'], 1e-12);
         $this->assertSame(
             [
-                'toxicity' => 0.021186478,
-                'severe_toxicity' => 0.001077652,
-                'obscene' => 0.014306456,
-                'threat' => 0.006813395,
-                'insult' => 0.009839714,
-                'identity_attack' => 0.0030121624,
+                'toxicity' => 0.000734,
+                'severe_toxicity' => 0.000112,
+                'obscene' => 0.000181,
+                'threat' => 0.000119,
+                'insult' => 0.000171,
+                'identity_attack' => 0.000137,
             ],
             json_decode((string) $row['toxicity_scores'], true)
         );
@@ -116,14 +117,14 @@ final class ToxicityTest extends CommentsTestCase
 
     public function test_the_thresholds_are_the_sites(): void
     {
-        $this->savePerspective(['toxicity' => 0.95, 'insult' => 0.9]);
-        $this->answerWith('perspective-toxic.json');
+        $this->saveDetoxifi(['toxicity' => 0.99, 'insult' => 0.9]);
+        $this->answerWith('detoxifi-toxic.json');
 
         $response = $this->create('Synthetic toxic text');
 
         $this->assertSame(201, $response->get_status());
         $this->assertEqualsWithDelta(
-            0.9208099,
+            0.974512,
             (float) $this->rowById($this->body($response)['comment']['_id'])['toxicity_score'],
             1e-12
         );
@@ -131,7 +132,7 @@ final class ToxicityTest extends CommentsTestCase
 
     public function test_replies_and_edits_are_scored_too(): void
     {
-        $this->savePerspective();
+        $this->saveDetoxifi();
         $this->fresh('COMMENT_ID');
 
         $reply = $this->send('comments/reply');
@@ -142,7 +143,7 @@ final class ToxicityTest extends CommentsTestCase
         $this->assertSame(200, $edit->status);
         $this->assertNotNull($this->rowById($this->vars['COMMENT_ID'])['toxicity_scores']);
 
-        $this->answerWith('perspective-toxic.json');
+        $this->answerWith('detoxifi-toxic.json');
         $refused = $this->send('comments/edit');
 
         $this->assertSame(500, $refused->status);
@@ -159,8 +160,8 @@ final class ToxicityTest extends CommentsTestCase
     public static function providerFailures(): iterable
     {
         yield 'timeout' => [null, 0];
-        yield 'HTTP error' => ['perspective-error-403.json', 403];
-        yield 'malformed answer' => ['perspective-malformed.json', 200];
+        yield 'HTTP error' => ['detoxifi-error-503.json', 503];
+        yield 'malformed answer' => ['detoxifi-list.json', 200];
     }
 
     /**
@@ -168,7 +169,7 @@ final class ToxicityTest extends CommentsTestCase
      */
     public function test_a_provider_failure_accepts_the_comment_unscored(?string $fixture, int $status): void
     {
-        $this->savePerspective();
+        $this->saveDetoxifi();
         if (null === $fixture) {
             $this->answer = new WP_Error(
                 'http_request_failed',
@@ -185,16 +186,16 @@ final class ToxicityTest extends CommentsTestCase
         $this->assertNull($row['toxicity_score']);
         $this->assertNull($row['toxicity_scores']);
         $log = (string) file_get_contents($this->log);
-        $this->assertStringContainsString('toxicity scoring failed, comment accepted unscored. Perspective: ', $log);
+        $this->assertStringContainsString('toxicity scoring failed, comment accepted unscored. Detoxifi: ', $log);
         $this->assertStringNotContainsString(self::KEY, $log);
         $this->assertStringNotContainsString('Private words', $log);
     }
 
     public function test_a_post_without_the_toxicity_filter_is_not_scored(): void
     {
-        $this->savePerspective();
+        $this->saveDetoxifi();
         $this->configurePost('{"moderation":{"enable_toxicity_filter":false}}');
-        $this->answerWith('perspective-toxic.json');
+        $this->answerWith('detoxifi-toxic.json');
 
         $response = $this->create('Synthetic toxic text');
 
@@ -205,7 +206,7 @@ final class ToxicityTest extends CommentsTestCase
 
     public function test_without_key_or_url_nothing_is_scored(): void
     {
-        $this->saveToxicity(['enabled' => true, 'provider' => 'Perspective']);
+        $this->saveToxicity(['enabled' => true, 'provider' => 'Detoxifi']);
 
         $response = $this->create('A perfectly friendly text');
 
@@ -237,7 +238,7 @@ final class ToxicityTest extends CommentsTestCase
 
     public function test_an_unknown_provider_refuses_the_comment(): void
     {
-        // Fail closed, as the original (specs/services.md §5.3): the settings screen offers only the two providers.
+        // Fail closed, as the original (specs/services.md §5.3): the settings screen offers no other provider.
         $this->saveToxicity(['enabled' => true, 'provider' => 'Confluence', 'apiKey' => 'test-legacy-key']);
 
         $response = $this->create('A perfectly friendly text');
@@ -248,22 +249,21 @@ final class ToxicityTest extends CommentsTestCase
     }
 
     /**
-     * Saves an enabled Perspective configuration with its key, as the settings screen does.
+     * Saves an enabled Detoxifi configuration with its key, as the settings screen does.
      *
      * @param array<string, float> $thresholds Over the default 0.8 of every metric.
      */
-    private function savePerspective(array $thresholds = []): void
+    private function saveDetoxifi(array $thresholds = []): void
     {
         $this->saveToxicity([
             'enabled' => true,
-            'provider' => 'Perspective',
+            'provider' => 'Detoxifi',
             'thresholds' => $thresholds + array_fill_keys(
                 ['toxicity', 'severe_toxicity', 'obscene', 'threat', 'insult', 'identity_attack'],
                 0.8
             ),
             'providerDetails' => [
-                'Perspective' => ['apiKey' => self::KEY, 'url' => ''],
-                'Detoxifi' => ['apiKey' => '', 'url' => ''],
+                'Detoxifi' => ['apiKey' => self::KEY, 'url' => self::URL],
             ],
         ]);
     }

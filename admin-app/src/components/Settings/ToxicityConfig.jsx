@@ -1,11 +1,12 @@
 /**
- * Settings → Toxicity: the scoring provider, its key and endpoint, the per-metric thresholds and a live test of the
+ * Settings → Toxicity: the address and key of the scoring service, the per-metric thresholds and a live test of the
  * unsaved settings (admin route S5). Ported from quelora-dashboard (src/components/Client/ToxicityConfig.jsx).
  *
  * Port changes: the thresholds' traffic-light colors are WordPress's notice green, yellow and red (decision D79),
  * not MUI's palette; the Advanced tab, a raw editor of `configJson`, is gone (decision D56): the scorer sends its own
  * attributes and reads `configJson` only in the legacy flat configuration, so the field changed nothing. A stored
- * `configJson` is kept as it is (docs/settings-wiring.md).
+ * `configJson` is kept as it is (docs/settings-wiring.md). There is no provider to choose: Google ended the Perspective
+ * API on 2026-12-31, and Detoxifi, a service the site runs or chooses itself, is the one left.
  *
  * SPDX-License-Identifier: MIT
  */
@@ -16,10 +17,6 @@ import {
 	Box,
 	FormControlLabel,
 	Checkbox,
-	FormControl,
-	InputLabel,
-	Select,
-	MenuItem,
 	TextField,
 	InputAdornment,
 	IconButton,
@@ -32,7 +29,6 @@ import {
 	Paper,
 	LinearProgress,
 	Alert,
-	Link,
 	Chip,
 	useTheme,
 } from '@mui/material';
@@ -57,38 +53,11 @@ import { siteLanguage } from '../../platform/site';
  * @property {Object}       scores   - Normalized per-metric scores from the provider.
  */
 
-/**
- * @typedef {Object} ProviderMeta
- * @property {string} apiKeyUrl   - URL where the user can obtain an API key.
- * @property {string} apiKeyHost  - Human-readable hostname for the link label.
- * @property {string} placeholder - Default endpoint URL shown as a copyable placeholder.
- * @property {string} i18nKey     - Translation key for the help alert body text.
- */
+/** The scoring service: the site runs or chooses a Detoxifi service and sets its address. */
+const PROVIDER = 'Detoxifi';
 
-/**
- * Per-provider metadata driving the API-key help UI in the General tab.
- *
- * Perspective: keys are issued at the Google Cloud Console after enabling the
- * Comment Analyzer API. Detoxifi runs locally, so no external key is needed
- * but an endpoint URL must still be configured.
- *
- * @type {Record<string, ProviderMeta>}
- */
-const PROVIDER_META = {
-	Perspective: {
-		apiKeyUrl: 'https://developers.perspectiveapi.com/s/docs-get-started',
-		apiKeyHost: 'perspectiveapi.com',
-		placeholder:
-			'https://commentanalyzer.googleapis.com/v1alpha1/comments:analyze',
-		i18nKey: 'client.toxicity_perspective_api_key_instructions',
-	},
-	Detoxifi: {
-		apiKeyUrl: null,
-		apiKeyHost: null,
-		placeholder: 'http://quelora-ml-detoxify:8000/moderate',
-		i18nKey: 'client.toxicity_detoxifi_url_instructions',
-	},
-};
+/** An example address, shown in the empty field. */
+const URL_PLACEHOLDER = 'http://quelora-ml-detoxify:8000/moderate';
 
 /**
  * ToxicityConfig component.
@@ -96,7 +65,7 @@ const PROVIDER_META = {
  * Manages the toxicity sub-system configuration surface inside the Advanced
  * tab of ConfigDialog.  The component is divided into two inner tabs:
  *
- * - **General**    — provider selection, API key, endpoint override.
+ * - **General**    — endpoint and API key.
  * - **Thresholds** — per-metric sliders + live test panel.
  *
  * ### Bug fix (isPolite verdict)
@@ -134,41 +103,6 @@ const ToxicityConfig = ( { config, setConfig, isFormSubmitted } ) => {
 
 	const MAX_API_KEY_LENGTH = 250;
 	const DEFAULT_TOXICITY_THRESHOLD = 0.8;
-
-	const DEFAULT_CONFIGS = {
-		Perspective: {
-			enabled: false,
-			provider: 'Perspective',
-			thresholds: {
-				toxicity: DEFAULT_TOXICITY_THRESHOLD,
-				severe_toxicity: DEFAULT_TOXICITY_THRESHOLD,
-				obscene: DEFAULT_TOXICITY_THRESHOLD,
-				threat: DEFAULT_TOXICITY_THRESHOLD,
-				insult: DEFAULT_TOXICITY_THRESHOLD,
-				identity_attack: DEFAULT_TOXICITY_THRESHOLD,
-			},
-			providerDetails: {
-				Perspective: { apiKey: '', url: '' },
-				Detoxifi: { apiKey: '', url: '' },
-			},
-		},
-		Detoxifi: {
-			enabled: false,
-			provider: 'Detoxifi',
-			thresholds: {
-				toxicity: DEFAULT_TOXICITY_THRESHOLD,
-				severe_toxicity: DEFAULT_TOXICITY_THRESHOLD,
-				obscene: DEFAULT_TOXICITY_THRESHOLD,
-				threat: DEFAULT_TOXICITY_THRESHOLD,
-				insult: DEFAULT_TOXICITY_THRESHOLD,
-				identity_attack: DEFAULT_TOXICITY_THRESHOLD,
-			},
-			providerDetails: {
-				Perspective: { apiKey: '', url: '' },
-				Detoxifi: { apiKey: '', url: '' },
-			},
-		},
-	};
 
 	/** @type {Array<{key: string, labelKey: string, helpKey: string}>} */
 	const toxicityMetrics = [
@@ -224,39 +158,7 @@ const ToxicityConfig = ( { config, setConfig, isFormSubmitted } ) => {
 	};
 
 	/**
-	 * Re-initializes config state when the active provider is switched.
-	 * Preserves user-entered credentials already stored under each provider key.
-	 *
-	 * @param {string} provider - The provider name ('Perspective' | 'Detoxifi').
-	 */
-	const handleProviderChange = ( provider ) => {
-		const defaultConfig = DEFAULT_CONFIGS[ provider ] || {};
-		setConfig( ( prev ) => {
-			const currentSectionData = prev.config.toxicity || {};
-			return {
-				...prev,
-				config: {
-					...prev.config,
-					toxicity: {
-						...defaultConfig,
-						...currentSectionData,
-						provider,
-						thresholds: {
-							...defaultConfig.thresholds,
-							...( currentSectionData.thresholds || {} ),
-						},
-						providerDetails: {
-							...defaultConfig.providerDetails,
-							...( currentSectionData.providerDetails || {} ),
-						},
-					},
-				},
-			};
-		} );
-	};
-
-	/**
-	 * Toggles visibility of the API key field for the current provider.
+	 * Toggles visibility of the API key field of the service.
 	 */
 	const toggleShowApiKey = () => {
 		setShowApiKeys( ( prev ) => ( {
@@ -275,8 +177,6 @@ const ToxicityConfig = ( { config, setConfig, isFormSubmitted } ) => {
 			return;
 		}
 		setConfig( ( prev ) => {
-			const currentProvider =
-				prev.config.toxicity?.provider || 'Perspective';
 			return {
 				...prev,
 				config: {
@@ -285,9 +185,9 @@ const ToxicityConfig = ( { config, setConfig, isFormSubmitted } ) => {
 						...prev.config.toxicity,
 						providerDetails: {
 							...prev.config.toxicity?.providerDetails,
-							[ currentProvider ]: {
+							[ PROVIDER ]: {
 								...prev.config.toxicity?.providerDetails?.[
-									currentProvider
+									PROVIDER
 								],
 								apiKey: value,
 							},
@@ -305,18 +205,16 @@ const ToxicityConfig = ( { config, setConfig, isFormSubmitted } ) => {
 	 */
 	const handleToxicityUrlChange = ( value ) => {
 		setConfig( ( prev ) => {
-			const currentProvider =
-				prev.config.toxicity?.provider || 'Perspective';
 			// Plugin change (finding S-12): a stored key is not sent to a new URL, so a masked key is cleared and
 			// its field asks for the key again.
 			const { entry, cleared } = afterUrlChange( {
-				...prev.config.toxicity?.providerDetails?.[ currentProvider ],
+				...prev.config.toxicity?.providerDetails?.[ PROVIDER ],
 				url: value,
 			} );
 			if ( cleared ) {
 				setRetypeKey( ( previous ) => ( {
 					...previous,
-					[ currentProvider ]: true,
+					[ PROVIDER ]: true,
 				} ) );
 			}
 			return {
@@ -327,7 +225,7 @@ const ToxicityConfig = ( { config, setConfig, isFormSubmitted } ) => {
 						...prev.config.toxicity,
 						providerDetails: {
 							...prev.config.toxicity?.providerDetails,
-							[ currentProvider ]: entry,
+							[ PROVIDER ]: entry,
 						},
 					},
 				},
@@ -406,13 +304,10 @@ const ToxicityConfig = ( { config, setConfig, isFormSubmitted } ) => {
 	};
 
 	const toxicityConfig = config.config.toxicity || {};
-	const toxicityProvider = toxicityConfig.provider || 'Perspective';
 	const currentProviderDetails = toxicityConfig.providerDetails?.[
-		toxicityProvider
+		PROVIDER
 	] || { apiKey: '', url: '' };
 	const toxicityThresholds = toxicityConfig.thresholds || {};
-	const providerMeta =
-		PROVIDER_META[ toxicityProvider ] || PROVIDER_META.Perspective;
 
 	const isToxicityInvalid =
 		! currentProviderDetails.apiKey?.trim() &&
@@ -434,54 +329,13 @@ const ToxicityConfig = ( { config, setConfig, isFormSubmitted } ) => {
 			{ /* ── Tab 0: General ──────────────────────────────────────────── */ }
 			{ toxicityTab === 0 && (
 				<Box>
-					{ /* API-key acquisition help — provider-aware */ }
 					<Alert severity="info" sx={ { mb: 2 } }>
-						{ t( providerMeta.i18nKey ) }{ ' ' }
-						{ providerMeta.apiKeyUrl && (
-							<Link
-								href={ providerMeta.apiKeyUrl }
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{ providerMeta.apiKeyHost }
-							</Link>
-						) }
+						{ t( 'client.toxicity_detoxifi_url_instructions' ) }
 					</Alert>
 
 					{ /* Port change: `size={12}`, the full-width rows the dashboard showed, in place of the legacy
                         `item xs md` props, which MUI 7's grid ignores (C5). */ }
 					<Grid container spacing={ 2 }>
-						<Grid size={ 12 }>
-							<FormControl
-								fullWidth
-								className="client-form-control"
-							>
-								<InputLabel
-									id="qlc-toxicity-provider-label"
-									className="client-input-label"
-								>
-									{ t( 'client.provider' ) }
-								</InputLabel>
-								<Select
-									value={ toxicityProvider }
-									labelId="qlc-toxicity-provider-label"
-									label={ t( 'client.provider' ) }
-									onChange={ ( e ) =>
-										handleProviderChange( e.target.value )
-									}
-									size="small"
-									className="client-select"
-								>
-									<MenuItem value="Perspective">
-										Perspective (Google)
-									</MenuItem>
-									<MenuItem value="Detoxifi">
-										Detoxifi (Local)
-									</MenuItem>
-								</Select>
-							</FormControl>
-						</Grid>
-
 						<Grid size={ 12 }>
 							{ /*
 							 * The placeholder doubles as a copyable default URL.
@@ -496,7 +350,7 @@ const ToxicityConfig = ( { config, setConfig, isFormSubmitted } ) => {
 								onChange={ ( e ) =>
 									handleToxicityUrlChange( e.target.value )
 								}
-								placeholder={ providerMeta.placeholder }
+								placeholder={ URL_PLACEHOLDER }
 								helperText={ t(
 									'client.api_url_override_help'
 								) }
@@ -519,7 +373,7 @@ const ToxicityConfig = ( { config, setConfig, isFormSubmitted } ) => {
 										t(
 											'client.toxicity_credentials_required'
 										) ) ||
-									( retypeKey[ toxicityProvider ] &&
+									( retypeKey[ PROVIDER ] &&
 										! currentProviderDetails.apiKey &&
 										t( 'admin.settings.secret_retype' ) ) ||
 									t( 'client.toxicity_api_key_help' )

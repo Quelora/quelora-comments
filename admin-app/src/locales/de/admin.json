@@ -234,7 +234,9 @@
     "cloud_suspended": "Ihr Quelora-Cloud-Konto ist gesperrt. Begleichen Sie den offenen Betrag im Portal, oder exportieren Sie Ihre Daten und kehren Sie zum lokalen Modus zurück.",
     "cloud_suspended_action": "Cloud-Tab öffnen",
     "cloud_read_only": "Ihr Quelora-Cloud-Konto hat keinen Tarif: Es ist schreibgeschützt. Besucher können lesen und reagieren, aber neue Kommentare und Antworten werden erst angenommen, wenn ein Tarif gebucht ist.",
-    "cloud_read_only_action": "Cloud-Tab öffnen"
+    "cloud_read_only_action": "Cloud-Tab öffnen",
+    "review": "Wenn Quelora Comments auf dieser Website nützlich ist, hilft eine Rezension im WordPress.org-Verzeichnis anderen Websites, es zu finden.",
+    "review_action": "Rezension schreiben"
   },
   "whats_new": {
     "button": "Neuigkeiten",

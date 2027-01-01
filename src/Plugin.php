@@ -633,7 +633,10 @@ final class Plugin
                     $cloud->mode(),
                     $cloud->status(),
                     $cloud->syncPause(),
-                    new UserNotices(self::version())
+                    new UserNotices(
+                        self::version(),
+                        static fn (): bool => $localCounts->atLeast(UserNotices::REVIEW_COMMENTS)
+                    )
                 ),
                 $points
             )),

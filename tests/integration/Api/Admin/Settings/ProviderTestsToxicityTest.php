@@ -19,7 +19,7 @@ use WP_Error;
  */
 final class ProviderTestsToxicityTest extends AdminRoutesTestCase
 {
-    private const KEY = 'stored-perspective-key';
+    private const KEY = 'stored-detoxifi-key';
 
     /** @var list<array{url: string, args: array<string, mixed>}> */
     private array $requests = [];
@@ -32,7 +32,7 @@ final class ProviderTestsToxicityTest extends AdminRoutesTestCase
         parent::set_up();
         add_filter('pre_http_request', [$this, 'answerProvider'], 10, 3);
         (new SiteSettingsStore(new WordPressOptionStore(), new SecretCipher(new WordPressKeySource())))->save([
-            'toxicity' => ['providerDetails' => ['Perspective' => ['apiKey' => self::KEY, 'url' => '']]],
+            'toxicity' => ['providerDetails' => ['Detoxifi' => ['apiKey' => self::KEY, 'url' => '']]],
         ]);
         $this->logIn('administrator');
     }
@@ -53,12 +53,12 @@ final class ProviderTestsToxicityTest extends AdminRoutesTestCase
 
     public function test_the_test_answers_the_providers_scores_with_the_stored_key(): void
     {
-        $this->answerWith('perspective-toxic.json');
+        $this->answerWith('detoxifi-toxic.json');
 
         $response = $this->call('POST', '/client/local/test-toxicity', [
             'text' => 'Synthetic toxic text',
             'language' => 'en',
-            'toxicityConfig' => $this->perspective(Secret::MASK),
+            'toxicityConfig' => $this->detoxifi(Secret::MASK),
         ]);
 
         $this->assertSame(200, $response->get_status());
@@ -67,34 +67,34 @@ final class ProviderTestsToxicityTest extends AdminRoutesTestCase
                 'success' => true,
                 'isPolite' => false,
                 'scores' => [
-                    'toxicity' => 0.9208099,
-                    'severe_toxicity' => 0.33762714,
-                    'obscene' => 0.12452364,
-                    'threat' => 0.051617846,
-                    'insult' => 0.88116777,
-                    'identity_attack' => 0.07152426,
+                    'toxicity' => 0.974512,
+                    'severe_toxicity' => 0.112954,
+                    'obscene' => 0.583201,
+                    'threat' => 0.006127,
+                    'insult' => 0.861344,
+                    'identity_attack' => 0.009821,
                 ],
             ],
             $this->body($response)
         );
         $this->assertCount(1, $this->requests);
-        $this->assertSame(self::KEY, $this->requests[0]['args']['headers']['x-goog-api-key']);
+        $this->assertSame('Bearer ' . self::KEY, $this->requests[0]['args']['headers']['Authorization']);
         $this->assertStringNotContainsString(self::KEY, $this->requests[0]['url']);
-        $this->assertSame(['en'], json_decode((string) $this->requests[0]['args']['body'], true)['languages']);
+        $this->assertSame('en', json_decode((string) $this->requests[0]['args']['body'], true)['language']);
         $this->assertStringNotContainsString(self::KEY, (string) wp_json_encode($response->get_data()));
     }
 
     public function test_the_forms_thresholds_decide(): void
     {
-        $this->answerWith('perspective-toxic.json');
-        $config = ['thresholds' => ['toxicity' => 0.95, 'insult' => 0.95]] + $this->perspective('typed-key');
+        $this->answerWith('detoxifi-toxic.json');
+        $config = ['thresholds' => ['toxicity' => 0.99, 'insult' => 0.99]] + $this->detoxifi('typed-key');
 
         $response = $this->call('POST', '/client/local/test-toxicity', ['text' => 'Text', 'toxicityConfig' => $config]);
 
         $this->assertTrue($this->body($response)['isPolite']);
-        $this->assertSame('typed-key', $this->requests[0]['args']['headers']['x-goog-api-key']);
+        $this->assertSame('Bearer typed-key', $this->requests[0]['args']['headers']['Authorization']);
         // The original's default language when the form sends none.
-        $this->assertSame(['es'], json_decode((string) $this->requests[0]['args']['body'], true)['languages']);
+        $this->assertSame('es', json_decode((string) $this->requests[0]['args']['body'], true)['language']);
     }
 
     public function test_detoxifi_answers_through_its_url(): void
@@ -123,33 +123,29 @@ final class ProviderTestsToxicityTest extends AdminRoutesTestCase
 
         $timedOut = $this->call('POST', '/client/local/test-toxicity', [
             'text' => 'Text',
-            'toxicityConfig' => $this->perspective(Secret::MASK),
+            'toxicityConfig' => $this->detoxifi(Secret::MASK),
         ]);
-        $this->answerWith('perspective-error-400.json', 400);
+        $this->answerWith('detoxifi-error-503.json', 503);
         $refused = $this->call('POST', '/client/local/test-toxicity', [
             'text' => 'Text',
-            'toxicityConfig' => $this->perspective(Secret::MASK),
-        ]);
-        $withoutKey = $this->call('POST', '/client/local/test-toxicity', [
-            'text' => 'Text',
-            'toxicityConfig' => $this->perspective(''),
+            'toxicityConfig' => $this->detoxifi(Secret::MASK),
         ]);
 
-        foreach ([$timedOut, $refused, $withoutKey] as $response) {
+        foreach ([$timedOut, $refused] as $response) {
             $this->assertSame(200, $response->get_status());
             $this->assertSame(['success' => true, 'isPolite' => null, 'scores' => null], $this->body($response));
         }
-        $this->assertCount(2, $this->requests, 'Without a key nothing is sent.');
+        $this->assertCount(2, $this->requests);
     }
 
     public function test_the_stored_key_is_not_tested_with_a_new_url(): void
     {
         // Finding S-12: the mask stands for the stored key only with the URL it was saved with.
-        $this->answerWith('perspective-polite.json');
-        $moved = $this->perspective(Secret::MASK);
-        $moved['providerDetails']['Perspective']['url'] = 'https://elsewhere.example.test/analyze';
-        $typed = $this->perspective('typed-key');
-        $typed['providerDetails']['Perspective']['url'] = 'https://elsewhere.example.test/analyze';
+        $this->answerWith('detoxifi-polite.json');
+        $moved = $this->detoxifi(Secret::MASK);
+        $moved['providerDetails']['Detoxifi']['url'] = 'https://elsewhere.example.test/analyze';
+        $typed = $this->detoxifi('typed-key');
+        $typed['providerDetails']['Detoxifi']['url'] = 'https://elsewhere.example.test/analyze';
 
         $refused = $this->call('POST', '/client/local/test-toxicity', ['text' => 'Text', 'toxicityConfig' => $moved]);
         $this->assertSame(
@@ -161,26 +157,25 @@ final class ProviderTestsToxicityTest extends AdminRoutesTestCase
         $accepted = $this->call('POST', '/client/local/test-toxicity', ['text' => 'Text', 'toxicityConfig' => $typed]);
         $this->assertSame(200, $accepted->get_status());
         $this->assertSame('https://elsewhere.example.test/analyze', $this->requests[0]['url']);
-        $this->assertSame('typed-key', $this->requests[0]['args']['headers']['x-goog-api-key']);
+        $this->assertSame('Bearer typed-key', $this->requests[0]['args']['headers']['Authorization']);
     }
 
     /**
-     * The form's Perspective configuration with a key (or the mask).
+     * The form's Detoxifi configuration with a key (or the mask).
      *
      * @return array<string, mixed>
      */
-    private function perspective(string $key): array
+    private function detoxifi(string $key): array
     {
         return [
             'enabled' => true,
-            'provider' => 'Perspective',
+            'provider' => 'Detoxifi',
             'thresholds' => array_fill_keys(
                 ['toxicity', 'severe_toxicity', 'obscene', 'threat', 'insult', 'identity_attack'],
                 0.8
             ),
             'providerDetails' => [
-                'Perspective' => ['apiKey' => $key, 'url' => ''],
-                'Detoxifi' => ['apiKey' => '', 'url' => ''],
+                'Detoxifi' => ['apiKey' => $key, 'url' => ''],
             ],
         ];
     }

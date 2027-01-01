@@ -70,6 +70,23 @@ final class PostCommentCounts extends Repository implements CommentCountSource
     }
 
     /**
+     * Whether the site has at least a number of comments and replies. Reads that many rows at most.
+     */
+    public function atLeast(int $number): bool
+    {
+        $wpdb = $this->db;
+        $found = $wpdb->get_var(
+            $wpdb->prepare(
+                'SELECT COUNT(*) FROM (SELECT _id FROM %i LIMIT %d) AS found',
+                $this->table(TableRegistry::COMMENTS),
+                $number
+            )
+        );
+
+        return (int) $found >= $number;
+    }
+
+    /**
      * The JOIN clause that brings each WordPress post's active Quelora post into a posts query, for sorting by its
      * count. The entity is derived in SQL as EntityLookup derives it, converted to the column's character set so the
      * unique `entity` index finds the row.

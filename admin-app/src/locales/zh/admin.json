@@ -234,7 +234,9 @@
     "cloud_suspended": "您的 Quelora Cloud 账户已被暂停。请在门户中支付未结余额，或导出数据并返回本地模式。",
     "cloud_suspended_action": "打开 Cloud 选项卡",
     "cloud_read_only": "您的 Quelora Cloud 账户没有套餐：它处于只读状态。访客可以阅读和互动，但在购买套餐之前不接受新的评论或回复。",
-    "cloud_read_only_action": "打开 Cloud 选项卡"
+    "cloud_read_only_action": "打开 Cloud 选项卡",
+    "review": "如果 Quelora Comments 对本站有帮助，在 WordPress.org 目录中留下评价可以让更多网站发现它。",
+    "review_action": "撰写评价"
   },
   "whats_new": {
     "button": "新功能",

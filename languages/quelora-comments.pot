@@ -1,26 +1,20 @@
 # This file is distributed under the same license as the Quelora Comments plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Quelora Comments 1.0.4\n"
+"Project-Id-Version: Quelora Comments – Community Comment System 1.0.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quelora-comments\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T00:29:10+00:00\n"
+"POT-Creation-Date: 2027-01-01T17:29:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 "X-Domain: quelora-comments\n"
 
 #. Plugin Name of the plugin
-#: src/Admin/AdminMenu.php:36
-#: src/Admin/AdminMenu.php:47
-#: src/Admin/App/AdminPage.php:62
-#: src/Api/Admin/Push/PushController.php:271
-#: src/Integrations/Privacy/PrivacyTools.php:63
-#: src/Integrations/Privacy/PrivacyTools.php:77
-msgid "Quelora Comments"
+msgid "Quelora Comments – Community Comment System"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -37,6 +31,15 @@ msgstr ""
 
 #: quelora-comments.php:38
 msgid "Quelora Comments is incomplete: vendor/autoload.php is missing."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:36
+#: src/Admin/AdminMenu.php:47
+#: src/Admin/App/AdminPage.php:62
+#: src/Api/Admin/Push/PushController.php:271
+#: src/Integrations/Privacy/PrivacyTools.php:63
+#: src/Integrations/Privacy/PrivacyTools.php:77
+msgid "Quelora Comments"
 msgstr ""
 
 #: src/Admin/AdminMenu.php:56
@@ -785,8 +788,8 @@ msgid "Push notifications work on this browser."
 msgstr ""
 
 #: src/Api/Public/PublicRoutes.php:211
-#: src/Plugin.php:1182
-#: src/Plugin.php:1788
+#: src/Plugin.php:1185
+#: src/Plugin.php:1791
 msgid "This comment was removed."
 msgstr ""
 
@@ -1802,71 +1805,71 @@ msgid "Toxicity scoring: when it is on, new and edited comments are scored."
 msgstr ""
 
 #: src/Integrations/Privacy/PrivacyPolicyText.php:199
-msgid "Their text goes to Google's Perspective API or to this site's Detoxifi service."
+msgid "Their text goes to this site's Detoxifi service."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:205
+#: src/Integrations/Privacy/PrivacyPolicyText.php:202
 msgid "AI moderation: when it is on, new and edited comments are checked."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:206
+#: src/Integrations/Privacy/PrivacyPolicyText.php:203
 msgid "Their text goes to the AI provider this site set up in Settings → Connectors."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:212
+#: src/Integrations/Privacy/PrivacyPolicyText.php:209
 msgid "Name the language model service this site uses and link its privacy policy."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:215
+#: src/Integrations/Privacy/PrivacyPolicyText.php:212
 msgid "Translation: a comment someone asks to translate goes to Google Cloud Translation."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:219
+#: src/Integrations/Privacy/PrivacyPolicyText.php:216
 msgid "Language detection: on posts with automatic translation, new comments are checked."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:223
+#: src/Integrations/Privacy/PrivacyPolicyText.php:220
 msgid "Their text goes to Detect Language or Google Cloud Translation."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:226
+#: src/Integrations/Privacy/PrivacyPolicyText.php:223
 msgid "GIFs: when they are on, what you type in the GIF search goes to Giphy."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:227
+#: src/Integrations/Privacy/PrivacyPolicyText.php:224
 msgid "Your browser loads the GIF images from Giphy's servers."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:230
+#: src/Integrations/Privacy/PrivacyPolicyText.php:227
 msgid "Keep only the services turned on in Quelora → Settings → Embeds and code."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:233
+#: src/Integrations/Privacy/PrivacyPolicyText.php:230
 msgid "Comments may embed videos and tracks from YouTube, Vimeo, Spotify, SoundCloud or TikTok."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:237
+#: src/Integrations/Privacy/PrivacyPolicyText.php:234
 msgid "Nothing is loaded from these services until you click to load it."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:238
+#: src/Integrations/Privacy/PrivacyPolicyText.php:235
 msgid "Your browser then loads the service's player, which receives your IP address and browser data."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:242
+#: src/Integrations/Privacy/PrivacyPolicyText.php:239
 msgid "The service may set cookies and record what you play under its own privacy policy."
 msgstr ""
 
-#: src/Integrations/Privacy/PrivacyPolicyText.php:246
+#: src/Integrations/Privacy/PrivacyPolicyText.php:243
 msgid "YouTube videos load in privacy-enhanced mode and Vimeo videos with Do Not Track."
 msgstr ""
 
 #. translators: %s: addresses of the services' privacy policies, separated by commas.
-#: src/Integrations/Privacy/PrivacyPolicyText.php:295
+#: src/Integrations/Privacy/PrivacyPolicyText.php:292
 msgid "Privacy policies: %s."
 msgstr ""
 
-#: src/Plugin.php:950
+#: src/Plugin.php:953
 msgid "Guest"
 msgstr ""
 

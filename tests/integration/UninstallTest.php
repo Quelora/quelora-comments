@@ -109,7 +109,7 @@ final class UninstallTest extends WP_UnitTestCase
         update_option(OptionNames::SETTINGS, (string) wp_json_encode([
             'language' => ['default' => 'en', 'apiKeyCipher' => '00:01'],
             'moderation' => ['enabled' => true, 'apiKeyCipher' => '00:02'],
-            'toxicity' => ['providerDetails' => ['Perspective' => ['apiKeyCipher' => '00:03', 'model' => 'm']]],
+            'toxicity' => ['providerDetails' => ['Detoxifi' => ['apiKeyCipher' => '00:03', 'model' => 'm']]],
             'captcha' => ['siteKey' => 'public-site-key', 'secretKeyCipher' => '00:04'],
         ]));
 
@@ -124,7 +124,7 @@ final class UninstallTest extends WP_UnitTestCase
         $this->assertSame([
             'language' => ['default' => 'en'],
             'moderation' => ['enabled' => true],
-            'toxicity' => ['providerDetails' => ['Perspective' => ['model' => 'm']]],
+            'toxicity' => ['providerDetails' => ['Detoxifi' => ['model' => 'm']]],
             'captcha' => ['siteKey' => 'public-site-key'],
         ], json_decode((string) get_option(OptionNames::SETTINGS), true), 'Only the ciphers leave the settings.');
         $this->assertSame('QU-TEST-0000', get_option(OptionNames::CLIENT_ID));

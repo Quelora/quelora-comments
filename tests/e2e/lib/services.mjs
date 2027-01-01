@@ -220,7 +220,7 @@ export function runJobs() {
 
 /**
  * Turns the services on as an administrator, through the admin API as the settings screens do (S1, changed, sent
- * back to S2): Turnstile with Cloudflare's test keys; Perspective scoring, with a synthetic key, and AI moderation,
+ * back to S2): Turnstile with Cloudflare's test keys; Detoxifi scoring, with a synthetic key, and AI moderation,
  * which has no key of its own, on every post through the comment defaults. E-mail notifications need no switch:
  * members receive them unless they turn them off.
  *
@@ -258,12 +258,12 @@ export async function enableServices( browser ) {
 			config.toxicity = {
 				...config.toxicity,
 				enabled: true,
-				provider: 'Perspective',
+				provider: 'Detoxifi',
 				providerDetails: {
 					...( config.toxicity.providerDetails || {} ),
-					Perspective: {
-						apiKey: 'e2e-perspective-key',
-						url: 'https://commentanalyzer.googleapis.com/v1alpha1/comments:analyze',
+					Detoxifi: {
+						apiKey: 'e2e-detoxifi-key',
+						url: 'https://detoxifi.example.test/moderate',
 					},
 				},
 			};

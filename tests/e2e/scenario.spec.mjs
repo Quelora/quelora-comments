@@ -5,7 +5,7 @@
  *
  * The scenario runs twice, each time on a new post. The second run turns the outside services on through the admin
  * API (stage 4 exit criteria; tests/e2e/lib/services.mjs): every new comment and reply passes a Turnstile captcha and
- * is scored by Perspective and moderated by the language model of WordPress's AI Client (on a WordPress that has
+ * is scored by Detoxifi and moderated by the language model of WordPress's AI Client (on a WordPress that has
  * it; an older one lets the text pass); A's comments the providers refuse are not published and the widget says
  * why; the reply and the mention reach A by e-mail, sent from the job queue. The providers are answered by the site
  * with recorded answers, the language model by a provider that lives in the tests and Turnstile's script by the
@@ -173,7 +173,7 @@ function journey( services ) {
 			).toEqual( [ TURNSTILE.token, TURNSTILE.token ] );
 			for ( const comment of [ state.first, state.second ] ) {
 				expect( answered ).toContainEqual( {
-					service: 'perspective',
+					service: 'detoxifi',
 					text: comment.text,
 				} );
 				// The language model is asked where WordPress has the AI Client.
@@ -194,7 +194,7 @@ function journey( services ) {
 						) } WHERE _id = '${ state.first._id }'`
 					)
 				)
-			).toBeCloseTo( 0.0212, 3 );
+			).toBeCloseTo( 0.000734, 5 );
 		}
 	} );
 
@@ -203,11 +203,11 @@ function journey( services ) {
 			const { run } = site();
 			const calls = modelCalls( AI_PROVIDER );
 			const refusals = [
-				// Perspective scores it as toxic: refused before the language model is asked.
+				// Detoxifi scores it as toxic: refused before the language model is asked.
 				[ `A rude text ${ TOXIC }, run ${ run }`, BLOCKED, 0 ],
 			];
 			if ( hasAiClient() ) {
-				// Perspective lets it pass and the language model rejects it, with its reason for the author.
+				// Detoxifi lets it pass and the language model rejects it, with its reason for the author.
 				refusals.push( [
 					`An unkind text ${ INSULT }, run ${ run }`,
 					INSULT_REASON,

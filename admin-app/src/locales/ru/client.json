@@ -139,7 +139,6 @@
   "test_verdict_polite": "Сообщение одобрено — ни один порог не был превышен.",
   "test_verdict_polite_chip": "Одобрено",
   "test_verdict_unavailable": "Провайдер не смог вернуть окончательный вердикт. Проверьте учётные данные и повторите попытку.",
-  "toxicity_perspective_api_key_instructions": "Чтобы получить ключ API Perspective, включите Comment Analyzer API в Google Cloud Console и создайте учётные данные на",
   "toxicity_detoxifi_url_instructions": "Detoxifi работает локально и не требует ключа API. Убедитесь, что URL конечной точки указывает на ваш локальный ML-сервис.",
   "prompt_max_length": "The prompt cannot exceed {{max}} characters.",
   "test_approved_default": "No reason given",

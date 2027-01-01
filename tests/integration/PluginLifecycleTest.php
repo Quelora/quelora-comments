@@ -37,7 +37,7 @@ final class PluginLifecycleTest extends WP_UnitTestCase
     public function test_plugin_is_loaded(): void
     {
         $this->assertTrue(defined('QUELORA_COMMENTS_FILE'));
-        $this->assertSame('1.0.4', QUELORA_COMMENTS_VERSION);
+        $this->assertSame('1.0.5', QUELORA_COMMENTS_VERSION);
         $this->assertTrue(class_exists(Plugin::class));
     }
 
@@ -49,7 +49,7 @@ final class PluginLifecycleTest extends WP_UnitTestCase
 
         $this->assertSame('', $output);
         $this->assertTrue($this->options->has(OptionNames::SCHEMA_VERSION));
-        $this->assertSame(14, (int) $this->options->get(OptionNames::SCHEMA_VERSION));
+        $this->assertSame(15, (int) $this->options->get(OptionNames::SCHEMA_VERSION));
         $this->assertFalse($this->options->has(OptionNames::MIGRATION_ERROR));
     }
 
@@ -92,7 +92,7 @@ final class PluginLifecycleTest extends WP_UnitTestCase
 
         Plugin::create(QUELORA_COMMENTS_FILE, $wpdb)->migrateIfNeeded();
 
-        $this->assertSame(14, (int) $this->options->get(OptionNames::SCHEMA_VERSION));
+        $this->assertSame(15, (int) $this->options->get(OptionNames::SCHEMA_VERSION));
     }
 
     public function test_failed_migration_is_reported_to_administrators_until_a_run_succeeds(): void

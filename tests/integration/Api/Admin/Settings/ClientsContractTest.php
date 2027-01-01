@@ -141,7 +141,7 @@ final class ClientsContractTest extends AdminRoutesTestCase
             ],
             'toxicity' => [
                 'enabled' => false,
-                'provider' => 'Perspective',
+                'provider' => 'Detoxifi',
                 'thresholds' => [
                     'toxicity' => 0.8,
                     'severe_toxicity' => 0.8,
@@ -151,7 +151,6 @@ final class ClientsContractTest extends AdminRoutesTestCase
                     'identity_attack' => 0.8,
                 ],
                 'providerDetails' => [
-                    'Perspective' => ['apiKey' => '', 'url' => ''],
                     'Detoxifi' => ['apiKey' => '', 'url' => ''],
                 ],
             ],
