@@ -22,6 +22,24 @@ const PLUGIN = fileURLToPath( new URL( '../../', import.meta.url ) );
 const CLOUD_API = 'https://cloud-api.example.test';
 
 /**
+ * The newest releases of the changelog of readme.txt, so that the test needs no change in each release.
+ *
+ * @param {number} count How many.
+ * @return {{version: string, opening: string}[]} Each release with the first words of its first item.
+ */
+function newestReleases( count ) {
+	const changelog = readFileSync( `${ PLUGIN }readme.txt`, 'utf8' ).split(
+		'== Changelog =='
+	)[ 1 ];
+	return [ ...changelog.matchAll( /^= ([\d.]+) =\n\* ([\w' ]+)/gm ) ]
+		.slice( 0, count )
+		.map( ( [ , version, opening ] ) => ( {
+			version,
+			opening: opening.trim(),
+		} ) );
+}
+
+/**
  * Runs the end-to-end site's cloud helper.
  *
  * @param {...string} args The action and its arguments.
@@ -532,16 +550,18 @@ test(
 			).toBeVisible();
 			await page.getByTestId( 'qlc-notice-whats-new-open' ).click();
 			const dialog = page.getByTestId( 'qlc-whats-new' );
-			// Newest release first; every release since the version last seen is listed.
-			await expect(
-				dialog.getByTestId( 'qlc-whats-new-release' ).first()
-			).toContainText(
-				'session request always carries a WordPress nonce'
-			);
-			// The three newest releases are listed: the oldest of them is 1.0.2.
-			await expect( dialog ).toContainText(
-				'Quelora Cloud is offered only while it takes new sites'
-			);
+			// The newest releases of the changelog are listed, the latest one first, each with its text.
+			const releases = dialog.getByTestId( 'qlc-whats-new-release' );
+			const newest = newestReleases( 3 );
+			await expect( releases ).toHaveCount( newest.length );
+			for ( const [ index, release ] of newest.entries() ) {
+				await expect( releases.nth( index ) ).toContainText(
+					release.version
+				);
+				await expect( releases.nth( index ) ).toContainText(
+					release.opening
+				);
+			}
 			await page.getByTestId( 'qlc-whats-new-close' ).click();
 			await expect(
 				page.getByTestId( 'qlc-notice-whats-new' )
