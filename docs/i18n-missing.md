@@ -98,7 +98,7 @@ language has; the keys below are not sent today (ar 12, de 12, fr 12, he 12, hi 
 
 ## WordPress strings (gettext)
 
-The plugin ships no `.po` or `.mo` file: `languages/quelora-comments.pot` holds the 466 strings WordPress renders (PHP and
+The plugin ships no `.po` or `.mo` file: `languages/quelora-comments.pot` holds the 467 strings WordPress renders (PHP and
 the post editor scripts), and their translations come from the language packs of translate.wordpress.org (decision
 D60 keeps i18next for the widget and the admin app). Until a language has a pack, these strings are in English, among
 them the fixed strings of the notification e-mail, whose body is in the recipient's language:
