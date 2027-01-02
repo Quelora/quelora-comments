@@ -10,6 +10,8 @@ namespace Quelora\Comments\Admin\App;
 
 use Closure;
 use Quelora\Comments\Admin\Notices\UserNotices;
+use Quelora\Comments\Admin\Status\ClosedComments;
+use Quelora\Comments\Admin\StatusPage;
 use Quelora\Comments\Cloud\Availability\CloudAvailability;
 use Quelora\Comments\Cloud\CloudMode;
 use Quelora\Comments\Cloud\Http\CloudStatus;
@@ -26,9 +28,9 @@ use Quelora\Comments\Infrastructure\Settings\SetupState;
  * sign-in step reads `auth`: WordPress's login and registration screens and whether visitors may register. The post
  * editors' scripts get the same data with the edited post added (`post`, src/Admin/Editor/PostEditor.php). While
  * extensions add sections (AdminScreen), `screens` lists them: `slug`, `label` and `cap`. `appScreens` lists the
- * sections of the plugin's own extensions that the app draws itself and the site offers, on or off (`gamification`,
- * AdminTabs); with gamification among them, `gamificationAssetBaseUrl` is the folder its images' paths are relative
- * to. `mode` is the site's mode (`local`, `migrating`, `cloud`, CloudMode); in cloud mode `cloudDashboardUrl`
+ * sections of the plugin's own extensions that the app draws itself and the site offers, on or off (GAMIFICATION);
+ * with gamification among them, `gamificationAssetBaseUrl` is the folder its images' paths are relative to. `mode`
+ * is the site's mode (`local`, `migrating`, `cloud`, CloudMode); in cloud mode `cloudDashboardUrl`
  * is the cloud dashboard's address the integration config reported (CloudStatus), or null, for the links out to what
  * the cloud manages (decision D100), `cloudProblem` the code of the refusal that paused the cloud jobs, or null
  * (the app shell's notice slot points to the Cloud tab), `cloudSuspended` whether the site's tenant is known to be
@@ -39,10 +41,18 @@ use Quelora\Comments\Infrastructure\Settings\SetupState;
  * whether the
  * user dismissed the Dashboard tab's line about Quelora Cloud (decision D101), whether it is time for its line about a
  * review in the WordPress.org directory, and the plugin version whose "What's new" they last saw (decision D102).
+ * `statusUrl` (the admin page only, administrators) is the address of the Status page, which the tab bar links, and
+ * `commentsClosed` what WordPress keeps closed to comments and where to open it, or null (ClosedComments).
  * Nothing secret: the page is shown only to users who may open it.
  */
 final class AdminBootstrap
 {
+    /**
+     * The app's own section of the gamification extension (admin-app/src/pages/GamificationPage.jsx), offered while
+     * the extension is known, on or off: the section holds the switch that turns it on.
+     */
+    public const GAMIFICATION = 'gamification';
+
     /** @var (Closure(): list<string>)|null */
     private ?Closure $appScreens;
 
@@ -57,6 +67,8 @@ final class AdminBootstrap
      * @param CloudSyncPause|null            $syncPause   Why the cloud jobs wait, in cloud mode; null for nothing.
      * @param UserNotices|null               $notices     What the user dismissed and saw; null where the page has no
      *                                                    notice slot (the post editors).
+     * @param ClosedComments|null            $closed      Whether WordPress keeps comments closed; null where the page
+     *                                                    does not say it (the post editors).
      */
     public function __construct(
         private string $version,
@@ -66,7 +78,8 @@ final class AdminBootstrap
         private ?CloudMode $mode = null,
         private ?CloudStatus $cloudStatus = null,
         private ?CloudSyncPause $syncPause = null,
-        private ?UserNotices $notices = null
+        private ?UserNotices $notices = null,
+        private ?ClosedComments $closed = null
     ) {
         $this->appScreens = $appScreens;
     }
@@ -114,7 +127,7 @@ final class AdminBootstrap
         ];
         if (null !== $this->appScreens) {
             $data['appScreens'] = ($this->appScreens)();
-            if (in_array(AdminTabs::GAMIFICATION, $data['appScreens'], true)) {
+            if (in_array(self::GAMIFICATION, $data['appScreens'], true)) {
                 // The plugin's upload folder, which the images' paths (`/gamification/<file>`, specs/gamification.md
                 // §6.12) are relative to, as the widget's `assetBaseUrl`.
                 $data['gamificationAssetBaseUrl'] = untrailingslashit(
@@ -142,6 +155,10 @@ final class AdminBootstrap
         }
         if (null !== $this->notices) {
             $data['notices'] = $this->notices->forUser($user->ID, true);
+        }
+        if (null !== $this->closed && $data['caps']['manage_options']) {
+            $data['statusUrl'] = admin_url('admin.php?page=' . StatusPage::SLUG);
+            $data['commentsClosed'] = $this->closed->current();
         }
         $screens = null === $this->extensions ? [] : $this->extensions->screens();
         if ([] !== $screens) {

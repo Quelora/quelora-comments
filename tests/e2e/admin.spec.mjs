@@ -393,14 +393,8 @@ test.describe( 'admin app', () => {
 		await logIn( page, 'moderator' );
 		await page.goto( APP_PATH );
 
-		expect( await submenuLabels( page ) ).toEqual( [
-			'Dashboard',
-			'Posts',
-			'Reports',
-			'Profiles',
-			'Trash',
-			'Analytics',
-		] );
+		expect( await submenuLabels( page ) ).toEqual( [ 'Comments' ] );
+		await expect( page.getByTestId( 'qlc-status-link' ) ).toHaveCount( 0 );
 		expect( await tabSlugs( page ) ).toEqual( [
 			'dashboard',
 			'posts',
@@ -441,20 +435,7 @@ test.describe( 'admin app', () => {
 		await logIn( page, 'admin' );
 		await page.goto( APP_PATH );
 
-		expect( await submenuLabels( page ) ).toEqual( [
-			'Dashboard',
-			'Posts',
-			'Reports',
-			'Profiles',
-			'Trash',
-			'Analytics',
-			'Settings',
-			'Quelora Cloud',
-			'Jobs',
-			'Usage',
-			'Gamification',
-			'Status',
-		] );
+		expect( await submenuLabels( page ) ).toEqual( [ 'Comments' ] );
 		expect( await tabSlugs( page ) ).toEqual( [
 			'dashboard',
 			'posts',
@@ -479,14 +460,58 @@ test.describe( 'admin app', () => {
 		await page.goto( `${ APP_PATH }&tab=setup` );
 		await expect( page.getByTestId( 'qlc-setup-wizard' ) ).toBeVisible();
 		await expect( page.getByTestId( 'qlc-tab-dashboard' ) ).toBeVisible();
-		await page
-			.locator( '#toplevel_page_quelora-comments .wp-submenu a', {
-				hasText: 'Status',
-			} )
-			.click();
+		await page.getByTestId( 'qlc-status-link' ).click();
 		await expect( page.locator( '.wrap h1' ) ).toHaveText(
 			'Quelora status'
 		);
+		// The Status page is no entry of the menu, which stays open at "Comments"; its title links back to the app.
+		expect( await submenuLabels( page ) ).toEqual( [ 'Comments' ] );
+		expect( await currentSubmenu( page ) ).toEqual( [ 'Comments' ] );
+		await page.locator( '.wrap .page-title-action' ).click();
+		await expect( page.getByTestId( 'qlc-dashboard' ) ).toBeVisible();
+	} );
+
+	test( 'says that WordPress keeps comments closed and where to open them', async ( {
+		page,
+	} ) => {
+		const recorded = record( page );
+		await logIn( page, 'admin' );
+		await page.goto( APP_PATH );
+		await expect( page.getByTestId( 'qlc-dashboard' ) ).toBeVisible();
+		const alert = page.getByTestId( 'qlc-comments-closed' );
+		await expect( alert ).toHaveCount( 0 );
+
+		// The state comes with the page (ClosedCommentsTest covers how it is read); closing the comments of the whole
+		// site would disturb the other tests.
+		await page.addInitScript( () => {
+			let data;
+			Object.defineProperty( window, 'QueloraCommentsAdmin', {
+				get: () => data,
+				set: ( value ) => {
+					data = {
+						...value,
+						commentsClosed: {
+							newPosts: true,
+							published: true,
+							settingsUrl: '/wp-admin/options-discussion.php',
+							postsUrl: '/wp-admin/edit.php',
+						},
+					};
+				},
+			} );
+		} );
+		await page.goto( `${ APP_PATH }&tab=settings` );
+		await expect( alert ).toContainText(
+			'Comments are closed in WordPress'
+		);
+		await page.goto( APP_PATH );
+		await expect( alert ).toBeVisible();
+		await expect(
+			page.getByTestId( 'qlc-comments-closed-settings' )
+		).toHaveAttribute( 'href', '/wp-admin/options-discussion.php' );
+		await page.getByTestId( 'qlc-comments-closed-posts' ).click();
+		await expect( page ).toHaveURL( /\/wp-admin\/edit\.php$/ );
+		expect( recorded.errors ).toEqual( [] );
 	} );
 
 	test( 'keeps the section in the URL, the history and the menu', async ( {
@@ -502,7 +527,7 @@ test.describe( 'admin app', () => {
 			'aria-selected',
 			'true'
 		);
-		expect( await currentSubmenu( page ) ).toEqual( [ 'Reports' ] );
+		expect( await currentSubmenu( page ) ).toEqual( [ 'Comments' ] );
 
 		// A marker on the window survives navigation without a reload only.
 		await page.evaluate( () => ( window.qlcSamePage = true ) );
@@ -511,18 +536,18 @@ test.describe( 'admin app', () => {
 		expect( new URL( page.url() ).searchParams.get( 'tab' ) ).toBe(
 			'users'
 		);
-		expect( await currentSubmenu( page ) ).toEqual( [ 'Profiles' ] );
+		expect( await currentSubmenu( page ) ).toEqual( [ 'Comments' ] );
 
 		await page.getByTestId( 'qlc-tab-dashboard' ).click();
 		await expect( page.getByTestId( 'qlc-dashboard' ) ).toBeVisible();
 		expect( new URL( page.url() ).search ).toBe( '?page=quelora-comments' );
-		expect( await currentSubmenu( page ) ).toEqual( [ 'Dashboard' ] );
+		expect( await currentSubmenu( page ) ).toEqual( [ 'Comments' ] );
 
 		await page.goBack();
 		await expect( page.getByTestId( 'qlc-users' ) ).toBeVisible();
 		await page.goBack();
 		await expect( page.getByTestId( 'qlc-reports' ) ).toBeVisible();
-		expect( await currentSubmenu( page ) ).toEqual( [ 'Reports' ] );
+		expect( await currentSubmenu( page ) ).toEqual( [ 'Comments' ] );
 		await page.goForward();
 		await expect( page.getByTestId( 'qlc-users' ) ).toBeVisible();
 		expect( await page.evaluate( () => window.qlcSamePage ) ).toBe( true );

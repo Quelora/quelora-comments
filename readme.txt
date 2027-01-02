@@ -4,7 +4,7 @@ Tags: comments, comment system, reactions, gamification, moderation
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -65,16 +65,16 @@ Yes. The wizard copies your approved WordPress comments, with their threads and 
 
 = Can the comments show in the page instead of a panel? =
 
-Yes, on computers: Quelora → Settings → General → "Show comments". Phones always use the panel.
+Yes, on computers: Quelora → Comments → Settings → General → "Show comments". Phones always use the panel.
 
 = What are the points and rewards? =
 
 An optional game for your community: members earn points and coins when they take part, level up, and spend the coins in a
-shop. It is off until you turn it on in Quelora → Gamification.
+shop. It is off until you turn it on in Quelora → Comments → Gamification.
 
 = Will my hosting cope? =
 
-Quelora → Usage shows how much work the comments give your hosting and, if it grows, what to do first.
+Quelora → Comments → Usage shows how much work the comments give your hosting and, if it grows, what to do first.
 
 = Do I need Quelora Cloud? =
 
@@ -88,12 +88,13 @@ Comments and profiles stay in your database, and WordPress's own tools export or
 = What happens if I delete the plugin? =
 
 The comments are kept, so you can install it again. To remove everything, first turn on "Delete all data when the plugin
-is deleted" in Quelora → Settings → General.
+is deleted" in Quelora → Comments → Settings → General.
 
 = Which outside services does it use, and what does each one receive? =
 
 The plugin works without any of these services. Each one is used only in the case described, and most need you to turn
-them on with your own key in Quelora → Settings. [Full detail](https://github.com/Quelora/quelora-comments/blob/main/docs/external-services.md).
+them on with your own key in Quelora → Comments → Settings. [Full
+detail](https://github.com/Quelora/quelora-comments/blob/main/docs/external-services.md).
 
 * **Quelora Cloud** (coming soon): Not open yet; expected around mid-2027. It will be able to host your community data instead of your site. Nothing is sent until an administrator accepts its terms and connects the site. While connected, it receives the site's identifier and addresses; if you move the community to it, it stores the comments, posts' titles and excerpts, and accounts' names, e-mail addresses and avatars, and visitors' browsers contact it directly, with their IP address. [Terms](https://quelora.org/comments/terms), [privacy](https://quelora.org/comments/privacy).
 * **Quelora Cloud availability**: When an administrator presses "Check availability" or connects, the site reads https://comments.quelora.org/cloud.json and sends no site data. [Terms](https://quelora.org/comments/terms), [privacy](https://quelora.org/comments/privacy).
@@ -140,6 +141,13 @@ developers too: [detailed answers](https://github.com/Quelora/quelora-comments/b
 8. See your community grow, day by day.
 
 == Changelog ==
+
+= 1.0.6 =
+* The WordPress menu is now Quelora → Comments, with every section in the tabs at the top of the screen. With Quelora
+  Smart Search active, both plugins share the Quelora menu.
+* The Status page opens from a link next to the tabs, for administrators.
+* New warning on the Dashboard and Settings tabs and at the end of the setup wizard when WordPress keeps comments closed,
+  which leaves the plugin out of the posts, with links to where they are opened.
 
 = 1.0.5 =
 * The toxicity filter no longer uses Google Perspective: Google ended that service on December 31, 2026. On a site that

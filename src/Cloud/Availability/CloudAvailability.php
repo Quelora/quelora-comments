@@ -22,8 +22,8 @@ use Quelora\Comments\Infrastructure\Http\Remote\RemoteHttp;
  * {"schema": 1, "cloud": {"available": false, "signup_url": "https://comments.quelora.org/en/sign-up"}}
  * ```
  *
- * - Read only when an administrator asks: the "Check availability" button of Quelora → Cloud (refresh()), and
- *   Connect once the cloud's terms are accepted (require()). Opening the tab reads the kept answer and nothing else
+ * - Read only when an administrator asks: the "Check availability" button of Quelora → Comments → Cloud (refresh()),
+ *   and Connect once the cloud's terms are accepted (require()). Opening the tab reads the kept answer and nothing else
  *   (known()); never on activation, on the public site or from a scheduled job (WordPress.org guideline 7).
  * - The request carries no site data: a GET without a query, with the plugin's own User-Agent, `Quelora-Comments`
  *   without a version, instead of WordPress's, which names the site's address.

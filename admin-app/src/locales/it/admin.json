@@ -246,5 +246,14 @@
     "empty": "Il changelog non riporta nulla per questa versione.",
     "error": "Impossibile caricare le novità. Riprova più tardi.",
     "close": "Chiudi"
+  },
+  "status": "Stato",
+  "comments_closed": {
+    "title": "I commenti sono chiusi in WordPress",
+    "intro": "Quelora Comments appare solo negli articoli con i commenti aperti.",
+    "new_posts": "I nuovi articoli vengono creati con i commenti chiusi. Si cambia nelle impostazioni di discussione.",
+    "published": "Gli ultimi articoli pubblicati hanno i commenti chiusi. Si aprono con la modifica di gruppo, nell’elenco degli articoli.",
+    "settings_link": "Impostazioni di discussione",
+    "posts_link": "Elenco degli articoli"
   }
 }

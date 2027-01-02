@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Quelora\Comments\Admin\Status;
 
+use Quelora\Comments\Admin\App\AdminPage;
 use Quelora\Comments\Admin\NativeImportAction;
 use Quelora\Comments\Domain\Moderation\Llm\AiClient;
 use Quelora\Comments\Infrastructure\Crypto\WordPressKeySource;
@@ -37,7 +38,7 @@ final class StatusView
     public function render(StatusReport $report): void
     {
         echo '<div class="wrap">';
-        printf('<h1>%s</h1>', esc_html__('Quelora status', 'quelora-comments'));
+        $this->heading();
         $this->plugin($report);
         if (null !== $report->cloud) {
             $this->mode($report->cloud);
@@ -62,7 +63,7 @@ final class StatusView
     public function renderError(string $message): void
     {
         echo '<div class="wrap">';
-        printf('<h1>%s</h1>', esc_html__('Quelora status', 'quelora-comments'));
+        $this->heading();
         printf(
             '<div class="notice notice-error inline"><p>%s</p></div>',
             esc_html(
@@ -74,6 +75,20 @@ final class StatusView
             )
         );
         echo '</div>';
+    }
+
+    /**
+     * The title, with a link back to the admin app: the page is outside its tabs.
+     */
+    private function heading(): void
+    {
+        printf(
+            '<h1 class="wp-heading-inline">%s</h1> <a href="%s" class="page-title-action">%s</a>'
+            . '<hr class="wp-header-end">',
+            esc_html__('Quelora status', 'quelora-comments'),
+            esc_url(admin_url('admin.php?page=' . AdminPage::SLUG)),
+            esc_html__('Quelora Comments', 'quelora-comments')
+        );
     }
 
     private function plugin(StatusReport $report): void

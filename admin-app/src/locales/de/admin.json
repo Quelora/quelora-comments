@@ -246,5 +246,14 @@
     "empty": "Das Änderungsprotokoll enthält für diese Version keine Einträge.",
     "error": "Die Neuigkeiten konnten nicht geladen werden. Versuchen Sie es später erneut.",
     "close": "Schließen"
+  },
+  "status": "Status",
+  "comments_closed": {
+    "title": "Kommentare sind in WordPress geschlossen",
+    "intro": "Quelora Comments erscheint nur bei Beiträgen mit geöffneten Kommentaren.",
+    "new_posts": "Neue Beiträge werden mit geschlossenen Kommentaren erstellt. Das wird in den Diskussionseinstellungen geändert.",
+    "published": "Bei den zuletzt veröffentlichten Beiträgen sind die Kommentare geschlossen. Sie werden in der Beitragsliste über die Mehrfachbearbeitung geöffnet.",
+    "settings_link": "Diskussionseinstellungen",
+    "posts_link": "Beitragsliste"
   }
 }

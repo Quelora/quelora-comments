@@ -4,30 +4,23 @@ declare(strict_types=1);
 
 namespace Quelora\Comments\Tests\Integration\Extensions;
 
-use Quelora\Comments\Admin\AdminMenu;
 use Quelora\Comments\Admin\App\AdminAssets;
 use Quelora\Comments\Admin\App\AdminBootstrap;
-use Quelora\Comments\Admin\App\AdminPage;
-use Quelora\Comments\Admin\App\AdminTabs;
-use Quelora\Comments\Admin\StatusPage;
 use Quelora\Comments\Extensions\AdminScreen;
 use Quelora\Comments\Extensions\ExtensionHooks;
 use Quelora\Comments\Extensions\ExtensionPoints;
 use Quelora\Comments\Infrastructure\Http\Admin\AdminCapability;
 use Quelora\Comments\Infrastructure\Settings\SetupState;
 use Quelora\Comments\Infrastructure\Settings\WordPressOptionStore;
-use ReflectionProperty;
 use WP_UnitTestCase;
 
 /**
- * The admin screen slot (specs/gamification.md §11.1 item 9): an extension's section gets a submenu entry after the
- * plugin's, for the users with its capability, its script is loaded before the app's, and the app learns of it from
- * the bootstrap data (`screens`). Without an extension the bootstrap has no `screens`.
+ * The admin screen slot (specs/gamification.md §11.1 item 9): an extension's section has its script loaded before
+ * the app's, for the users with its capability, and the app learns of it, for its tab bar, from the bootstrap data
+ * (`screens`). Without an extension the bootstrap has no `screens`.
  */
 final class ExtensionAdminScreenTest extends WP_UnitTestCase
 {
-    private const TAB_URL = 'admin.php?page=quelora-comments&tab=';
-
     private string $pluginDir = '';
 
     private ExtensionPoints $points;
@@ -36,8 +29,6 @@ final class ExtensionAdminScreenTest extends WP_UnitTestCase
     {
         parent::set_up();
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
-        $GLOBALS['menu'] = [];
-        $GLOBALS['submenu'] = [];
         $GLOBALS['wp_scripts'] = null;
         $GLOBALS['wp_styles'] = null;
         $this->pluginDir = sys_get_temp_dir() . '/quelora-admin-' . wp_generate_password(8, false) . '/';
@@ -74,30 +65,6 @@ final class ExtensionAdminScreenTest extends WP_UnitTestCase
         $GLOBALS['wp_scripts'] = null;
         $GLOBALS['wp_styles'] = null;
         parent::tear_down();
-    }
-
-    public function test_the_sections_follow_the_plugins_in_the_menu_by_capability(): void
-    {
-        wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
-        $this->menu()->addMenu();
-        $admin = $this->submenuSlugs();
-        $GLOBALS['submenu'] = [];
-        wp_set_current_user(self::factory()->user->create(['role' => 'editor']));
-        $this->menu()->addMenu();
-
-        $this->assertSame(
-            [
-                self::TAB_URL . 'jobs',
-                self::TAB_URL . 'usage',
-                self::TAB_URL . 'rewards',
-                self::TAB_URL . 'leaderboard',
-                StatusPage::SLUG,
-            ],
-            array_slice($admin, -5)
-        );
-        $editor = $this->submenuSlugs();
-        $this->assertSame(self::TAB_URL . 'leaderboard', end($editor));
-        $this->assertNotContains(self::TAB_URL . 'rewards', $this->submenuSlugs(), 'Settings screens are admins\'.');
     }
 
     public function test_the_scripts_of_the_sections_the_user_may_open_load_before_the_app(): void
@@ -173,46 +140,5 @@ final class ExtensionAdminScreenTest extends WP_UnitTestCase
         $this->assertIsArray($data);
 
         return $data;
-    }
-
-    /**
-     * A menu with the extension's sections, around the page and status screen of the plugin the suite loaded.
-     */
-    private function menu(): AdminMenu
-    {
-        global $wp_filter;
-        foreach ($wp_filter['admin_menu']->callbacks ?? [] as $callbacks) {
-            foreach ($callbacks as $callback) {
-                $function = $callback['function'];
-                if (is_array($function) && $function[0] instanceof AdminMenu) {
-                    $loaded = $function[0];
-                    $page = new ReflectionProperty(AdminMenu::class, 'app');
-                    $status = new ReflectionProperty(AdminMenu::class, 'status');
-                    if (PHP_VERSION_ID < 80100) {
-                        // Needed for a private property before PHP 8.1; deprecated since 8.5.
-                        $page->setAccessible(true);
-                        $status->setAccessible(true);
-                    }
-
-                    return new AdminMenu(
-                        $page->getValue($loaded),
-                        new AdminTabs($this->points),
-                        $status->getValue($loaded)
-                    );
-                }
-            }
-        }
-        $this->fail('The plugin hooks its menu on admin_menu.');
-    }
-
-    /**
-     * @return list<string>
-     */
-    private function submenuSlugs(): array
-    {
-        return array_values(array_map(
-            static fn (array $item): string => (string) $item[2],
-            $GLOBALS['submenu'][AdminPage::SLUG] ?? []
-        ));
     }
 }

@@ -246,5 +246,14 @@
     "empty": "The changelog lists nothing for this version.",
     "error": "What's new could not be loaded. Try again later.",
     "close": "Close"
+  },
+  "status": "Status",
+  "comments_closed": {
+    "title": "Comments are closed in WordPress",
+    "intro": "Quelora Comments appears only on posts with comments open.",
+    "new_posts": "New posts are created with comments closed. This is changed in the discussion settings.",
+    "published": "The latest published posts have comments closed. They are opened with Bulk edit in the posts list.",
+    "settings_link": "Discussion settings",
+    "posts_link": "Posts list"
   }
 }

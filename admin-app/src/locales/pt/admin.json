@@ -246,5 +246,14 @@
     "empty": "O registro de alterações não lista nada para esta versão.",
     "error": "Não foi possível carregar as novidades. Tente novamente mais tarde.",
     "close": "Fechar"
+  },
+  "status": "Estado",
+  "comments_closed": {
+    "title": "Os comentários estão fechados no WordPress",
+    "intro": "O Quelora Comments só aparece nos posts com comentários abertos.",
+    "new_posts": "Os posts novos são criados com os comentários fechados. Isso se altera nas configurações de discussão.",
+    "published": "Os últimos posts publicados estão com os comentários fechados. Eles são abertos com a edição em massa, na lista de posts.",
+    "settings_link": "Configurações de discussão",
+    "posts_link": "Lista de posts"
   }
 }

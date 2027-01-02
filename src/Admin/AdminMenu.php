@@ -9,26 +9,42 @@ declare(strict_types=1);
 namespace Quelora\Comments\Admin;
 
 use Quelora\Comments\Admin\App\AdminPage;
-use Quelora\Comments\Admin\App\AdminTabs;
 
 /**
- * The plugin's top-level wp-admin menu, "Quelora": one entry per section of the admin app, each shown to the users
- * whose capabilities allow it (decision D47), then the server-rendered Status page for administrators.
+ * The plugin's place in the wp-admin menu: "Quelora", the menu the Quelora plugins share, with the entry "Comments".
+ * The sections are the tabs of the admin app, which also links the server-rendered Status page for administrators.
+ *
+ * Quelora Smart Search adds the same menu with the entry "Search". While both plugins are active it moves the entry of
+ * this one into its menu, so the site has one: it relies on the slugs of AdminPage and StatusPage.
  */
 final class AdminMenu
 {
+    /** The entry's label: the name of the product, which is not translated. */
+    private const ENTRY = 'Comments';
+
+    /** After WordPress's Settings, as the menu of Quelora Smart Search. */
+    private const POSITION = 81;
+
+    /** The Quelora mark in one color (an SVG of fill #a7aaad), which WordPress recolors with the admin's scheme. */
+    private const ICON = 'data:image/svg+xml;base64,'
+        . 'PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxs'
+        . 'PSIjYTdhYWFkIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00OCA4YTQwIDQwIDAgMSAwIDAgODBhNDAgNDAgMCAxIDAgMC04'
+        . 'MFpNMzAuNiA2NC41TDI2LjUgNzguNUMzMS41IDc3LjYgMzYuMiA3NS42IDQxIDcxQTI0IDI0IDAgMSAwIDMwLjYgNjQuNVoi'
+        . 'Lz48cGF0aCBmaWxsPSIjYTdhYWFkIiBkPSJNNDMgNjMuNUM1MCA1Ny41IDYxLjUgNTguNSA2Ny41IDY1LjVDNzQgNzMuNSA4'
+        . 'MS41IDgxLjUgOTIgODQuNUM4MiA4OS41IDcxIDg4IDYzLjUgODAuNUM1Ny41IDc0LjUgNTEgNjguNSA0MyA2My41WiIvPjwv'
+        . 'c3ZnPg==';
+
     /**
      * @param AdminPage  $app    The page hosting the admin app.
-     * @param AdminTabs  $tabs   The app's sections.
      * @param StatusPage $status The status page.
      */
-    public function __construct(private AdminPage $app, private AdminTabs $tabs, private StatusPage $status)
+    public function __construct(private AdminPage $app, private StatusPage $status)
     {
     }
 
     /**
-     * Adds the menu and its pages (`admin_menu`). The first entry repeats the parent's slug, so the menu's first
-     * item reads "Dashboard" rather than "Quelora" twice; the other sections link to the same page with their tab.
+     * Adds the menu and its pages (`admin_menu`). The Status page is registered as an entry, which is how WordPress
+     * knows the page and who may open it, and leaves the menu before it is printed (tidyEntries()).
      */
     public function addMenu(): void
     {
@@ -38,19 +54,10 @@ final class AdminMenu
             AdminPage::CAPABILITY,
             AdminPage::SLUG,
             [$this->app, 'render'],
-            'dashicons-admin-comments'
+            self::ICON,
+            self::POSITION
         );
-        foreach ($this->tabs->inMenu() as $tab => [$label, $capability]) {
-            $slug = $this->tabs->menuSlug($tab);
-            add_submenu_page(
-                AdminPage::SLUG,
-                __('Quelora Comments', 'quelora-comments'),
-                $label,
-                $capability,
-                $slug,
-                AdminPage::SLUG === $slug ? [$this->app, 'render'] : ''
-            );
-        }
+        $this->addEntry();
         add_submenu_page(
             AdminPage::SLUG,
             __('Quelora status', 'quelora-comments'),
@@ -60,24 +67,46 @@ final class AdminMenu
             [$this->status, 'render']
         );
         add_action('load-' . $hook, [$this->app, 'load']);
+        add_action('admin_head', [$this, 'tidyEntries']);
         add_filter('submenu_file', [$this, 'currentEntry'], 10, 2);
     }
 
     /**
-     * Highlights the entry of the section a page load opens (`submenu_file`). The app moves the highlight itself
-     * when it switches sections without a reload.
+     * Leaves "Comments" as the only entry (`admin_head`: access to the page has been checked, the menu is not printed
+     * yet). WordPress drops a single entry that opens the same page as its menu, which is what a moderator has, and
+     * "Quelora" alone does not say what it opens: the entry is put back.
+     */
+    public function tidyEntries(): void
+    {
+        remove_submenu_page(AdminPage::SLUG, StatusPage::SLUG);
+        if ([] === ($GLOBALS['submenu'][AdminPage::SLUG] ?? [])) {
+            $this->addEntry();
+        }
+    }
+
+    /**
+     * Highlights "Comments" on every page of the menu (`submenu_file`), the Status page among them.
      *
      * @param mixed $submenuFile The entry WordPress would highlight (null: decided by the page).
      * @param mixed $parentFile  The menu the page belongs to.
      */
     public function currentEntry(mixed $submenuFile, mixed $parentFile): mixed
     {
-        if (AdminPage::SLUG !== $parentFile) {
-            return $submenuFile;
-        }
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only view parameter.
-        $tab = isset($_GET['tab']) && is_string($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : '';
+        return AdminPage::SLUG === $parentFile ? AdminPage::SLUG : $submenuFile;
+    }
 
-        return isset($this->tabs->inMenu()[$tab]) ? $this->tabs->menuSlug($tab) : $submenuFile;
+    /**
+     * Adds the entry, which opens the same page as the menu.
+     */
+    private function addEntry(): void
+    {
+        add_submenu_page(
+            AdminPage::SLUG,
+            __('Quelora Comments', 'quelora-comments'),
+            self::ENTRY,
+            AdminPage::CAPABILITY,
+            AdminPage::SLUG,
+            [$this->app, 'render']
+        );
     }
 }

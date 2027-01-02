@@ -8,7 +8,7 @@
  */
 import links from '../../app/cloudLinks';
 
-/** The tab's slug (src/Admin/App/AdminTabs.php). */
+/** The tab's slug (app/tabs.js). */
 export const TAB = 'cloud';
 
 /** The site's modes (`quelora_comments_mode`). */

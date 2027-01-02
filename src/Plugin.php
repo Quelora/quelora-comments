@@ -18,10 +18,10 @@ use Quelora\Comments\Admin\App\BuildAsset;
 use Quelora\Comments\Admin\Editor\PostEditor;
 use Quelora\Comments\Admin\Posts\CommentsColumn;
 use Quelora\Comments\Admin\App\AdminPage;
-use Quelora\Comments\Admin\App\AdminTabs;
 use Quelora\Comments\Admin\MigrationErrorNotice;
 use Quelora\Comments\Admin\NativeImportAction;
 use Quelora\Comments\Admin\StatusPage;
+use Quelora\Comments\Admin\Status\ClosedComments;
 use Quelora\Comments\Admin\Status\SecretAudit;
 use Quelora\Comments\Admin\Status\CloudSummary;
 use Quelora\Comments\Admin\Status\StatusCollector;
@@ -619,7 +619,7 @@ final class Plugin
         );
         // The app draws the gamification section itself, on or off, while the plugin's extension is known (task 7.7).
         $appScreens = static fn (): array => isset($extensions->known()[GamificationExtension::ID])
-            ? [AdminTabs::GAMIFICATION]
+            ? [AdminBootstrap::GAMIFICATION]
             : [];
         $menu = new AdminMenu(
             new AdminPage(new AdminAssets(
@@ -636,11 +636,11 @@ final class Plugin
                     new UserNotices(
                         self::version(),
                         static fn (): bool => $localCounts->atLeast(UserNotices::REVIEW_COMMENTS)
-                    )
+                    ),
+                    new ClosedComments($types)
                 ),
                 $points
             )),
-            new AdminTabs($points, $appScreens),
             $status
         );
 

@@ -27,6 +27,9 @@ const DEFAULTS = Object.freeze( {
 	},
 	debug: false,
 	version: '',
+	// The admin page only, for administrators: the Status page, and what WordPress keeps closed to comments.
+	statusUrl: null,
+	commentsClosed: null,
 	// The post editors only: the edited post's `id`, `entity` and effective comment settings (`config`).
 	post: null,
 } );

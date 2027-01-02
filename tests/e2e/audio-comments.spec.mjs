@@ -5,7 +5,7 @@
  * - Off (the default): the widget draws no microphone and never asks for one.
  * - On, through Settings → Audio: a member records, the transcript fills the voice dialog, and the comment is sent
  *   with its recording. Every audio comment waits for a moderator, whoever posts it: nobody else sees it, until a
- *   moderator plays it next to its text in Quelora → Reports and approves it. Then readers play it, and its author's
+ *   moderator plays it next to its text in Quelora → Comments → Reports and approves it. Then readers play it, and its author's
  *   delete removes the recording.
  * - Without transcription the member writes the text in the voice dialog; held the same way.
  * - The seal: a transcript edited after recording is refused; a forgery re-sealed in the page is held, never

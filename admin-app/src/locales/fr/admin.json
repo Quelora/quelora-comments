@@ -246,5 +246,14 @@
     "empty": "Le journal des modifications ne mentionne rien pour cette version.",
     "error": "Les nouveautés n’ont pas pu être chargées. Réessayez plus tard.",
     "close": "Fermer"
+  },
+  "status": "État",
+  "comments_closed": {
+    "title": "Les commentaires sont fermés dans WordPress",
+    "intro": "Quelora Comments n’apparaît que sur les articles dont les commentaires sont ouverts.",
+    "new_posts": "Les nouveaux articles sont créés avec les commentaires fermés. Cela se modifie dans les réglages de discussion.",
+    "published": "Les derniers articles publiés ont les commentaires fermés. Ils s’ouvrent avec la modification groupée, dans la liste des articles.",
+    "settings_link": "Réglages de discussion",
+    "posts_link": "Liste des articles"
   }
 }

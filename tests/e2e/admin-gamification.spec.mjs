@@ -184,12 +184,6 @@ test.describe( 'gamification admin screens', GLOBAL_STATE, () => {
 		await expect(
 			admin.getByTestId( 'qlc-gamification-packs-soon' )
 		).toHaveCount( 0 );
-		// The submenu names it too.
-		await expect(
-			admin.locator(
-				'#adminmenu a[href$="page=quelora-comments&tab=gamification"]'
-			)
-		).toHaveText( 'Gamification' );
 		expect( recorded.errors ).toEqual( [] );
 	} );
 

@@ -9,6 +9,7 @@
 import { useTranslation } from 'react-i18next';
 import { Box, Button, Paper, Stack, Typography } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import CommentsClosedAlert from '../../Settings/CommentsClosedAlert';
 import { MODES } from '../setupWizard';
 import NativeImportCard from './NativeImportCard';
 
@@ -32,6 +33,8 @@ export default function DoneStep( { formData, onDashboard, onSettings } ) {
 			<Typography variant="body2" color="text.secondary" mb={ 3 }>
 				{ t( 'admin.setup.done_subtitle' ) }
 			</Typography>
+
+			<CommentsClosedAlert />
 
 			<Paper variant="outlined" sx={ { p: 2, textAlign: 'start' } }>
 				<Stack spacing={ 1.5 }>

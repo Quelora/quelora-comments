@@ -390,7 +390,7 @@ final class UsageSiteHealth
             'actions' => sprintf(
                 '<p><a href="%1$s">%2$s</a></p>',
                 esc_url($url),
-                esc_html__('See Quelora → Usage', 'quelora-comments')
+                esc_html__('See Quelora → Comments → Usage', 'quelora-comments')
             ),
             'test' => $test,
         ];

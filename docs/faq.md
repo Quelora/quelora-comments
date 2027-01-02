@@ -10,17 +10,19 @@ administrators also manage the settings.
 
 ## Can I import my existing WordPress comments?
 
-Yes, once, from the setup wizard's last step, from Quelora → Status or with WP-CLI (`wp quelora-comments import run`).
-Approved comments of published posts are copied with their threads and dates; pending, spam and trashed comments,
-pingbacks and trackbacks are not. Registered users' comments belong to their profile; guests' comments become
-read-only history under a "Guest" profile, without their names, e-mail addresses or IP addresses. The native comments
-are only read, never changed, and running the import again copies only comments added since.
+Yes, once, from the setup wizard's last step, from Quelora → Comments → Status or with WP-CLI
+(`wp quelora-comments import run`). Approved comments of published posts are copied with their threads and dates;
+pending, spam and trashed comments, pingbacks and trackbacks are not. Registered users' comments belong to their
+profile; guests' comments become read-only history under a "Guest" profile, without their names, e-mail addresses or IP
+addresses. The native comments are only read, never changed, and running the import again copies only comments added
+since.
 
 ## Can the comments show in the page instead of a panel?
 
-Yes. Comments open in a panel (drawer) by default; Quelora → Settings → General → "Show comments" can show them in the
-page instead, below the post, on desktop screens. Mobile screens and post listings always use the panel. Each video
-and audio service and the code highlighting can be turned off in Quelora → Settings → Embeds and code.
+Yes. Comments open in a panel (drawer) by default; Quelora → Comments → Settings → General → "Show comments" can show
+them in the page instead, below the post, on desktop screens. Mobile screens and post listings always use the panel.
+Each video and audio service and the code highlighting can be turned off in Quelora → Comments → Settings → Embeds and
+code.
 
 ## Is it translated?
 
@@ -36,9 +38,9 @@ translate.wordpress.org.
 No, and it is not open yet: we expect to launch it around mid-2027. Everything runs on the site's own hosting and
 database: comments, reactions, reports and notifications, with no Quelora account or server. The widget's files are served by the site itself, never from a CDN. Quelora Cloud is
 optional: it can host the community data while moderation stays in wp-admin, and a site that moves to it can come
-back with its data (Quelora → Cloud). Nothing is sent to it unless an administrator connects the site. No feature is
-kept for the cloud: it is there for when a community has grown past what its hosting can serve (see "How do I know
-the comments are too much for my hosting?").
+back with its data (Quelora → Comments → Cloud). Nothing is sent to it unless an administrator connects the site. No
+feature is kept for the cloud: it is there for when a community has grown past what its hosting can serve (see "How do I
+know the comments are too much for my hosting?").
 
 ## Can members follow each other?
 
@@ -47,15 +49,15 @@ under notifications. A member who approves followers (the default, in the widget
 to accept or reject first, and can show their activity to followers only. New followers, follow requests and
 approved requests are notified in the widget and by e-mail, according to each member's notification settings.
 Blocking a member ends the follows between both members and their pending requests. To turn following off for the
-whole site, turn off "Members can follow each other" in Quelora → Settings → General: the widget hides it and follow
-requests are refused; the follows are kept and come back if it is turned on again.
+whole site, turn off "Members can follow each other" in Quelora → Comments → Settings → General: the widget hides it and
+follow requests are refused; the follows are kept and come back if it is turned on again.
 
 ## What is gamification?
 
 An optional part of the plugin that rewards members for taking part: they earn XP and coins when they comment,
 reply, share and receive likes, XP moves them up levels, daily streaks and quests give extra rewards, a leaderboard
 shows the most active members, and coins buy items in a shop (avatar frames, name colors, longer comments, the GIF
-picker when the site requires it, streak freezes). It is off until an administrator turns it on in Quelora →
+picker when the site requires it, streak freezes). It is off until an administrator turns it on in Quelora → Comments →
 Gamification, which creates its tables with default rules and levels; everything is then managed on that screen.
 Turning it off keeps its data. Its data stays on the site; the only outside requests it makes are the download of a
 pack from an address an administrator enters and, when the administrator asks for it, the translation of its texts.
@@ -65,13 +67,13 @@ pack from an address an administrator enters and, when the administrator asks fo
 Not by default. A service is contacted only when an administrator turns it on and enters the site's own key (for AI
 moderation, sets up a provider in WordPress's Settings → Connectors), connects the site to Quelora Cloud or imports a
 gamification pack from an address, or when the Akismet plugin is active with a key. Whether Quelora Cloud takes new
-sites is read only when an administrator presses "Check availability" in Quelora → Cloud or connects, a request that
-carries no site data (see "Quelora Cloud availability"). Visitors' browsers load members' avatars as WordPress shows
-them (usually from Gravatar) and the images of GIFs in comments from Giphy, and, after a visitor clicks a video or
-audio placeholder, the player of that service. Push notifications, once an administrator turns them on, go through the
-push services of the browsers of the members who turn them on. If an administrator allows audio comments with
-transcription, members' browsers transcribe their recordings with the browser vendor's speech service. Each service,
-what it receives and when, is listed in [`external-services.md`](external-services.md).
+sites is read only when an administrator presses "Check availability" in Quelora → Comments → Cloud or connects, a
+request that carries no site data (see "Quelora Cloud availability"). Visitors' browsers load members' avatars as
+WordPress shows them (usually from Gravatar) and the images of GIFs in comments from Giphy, and, after a visitor clicks
+a video or audio placeholder, the player of that service. Push notifications, once an administrator turns them on, go
+through the push services of the browsers of the members who turn them on. If an administrator allows audio comments
+with transcription, members' browsers transcribe their recordings with the browser vendor's speech service. Each
+service, what it receives and when, is listed in [`external-services.md`](external-services.md).
 
 ## What happens to my data when I delete the plugin?
 
@@ -80,23 +82,23 @@ the Quelora Cloud connection's site key and widget secret, the secret that signs
 service keys of the settings (translation, language detection, toxicity, Turnstile, Giphy), and the push
 notification keys with the browsers' subscriptions made with them. After installing it again, connect to Quelora Cloud
 again with the connection string, enter the keys again and turn push notifications on again. To remove
-everything on deletion, turn on "Delete all data when the plugin is deleted" in Quelora → Settings → General (it asks
-for confirmation and applies at once), or set the option:
+everything on deletion, turn on "Delete all data when the plugin is deleted" in Quelora → Comments → Settings → General
+(it asks for confirmation and applies at once), or set the option:
 `wp option update quelora_comments_delete_data_on_uninstall 1`.
 
 ## What does the site verification publish?
 
 To prove to the Quelora portal that you control the site's address, the site can publish a token at
 `/.well-known/quelora-site-verification.txt` and in a meta tag of the home page, for up to 30 days. The token is the
-one an administrator pasted in Quelora → Cloud (pasting sends nothing), or one that "Test connection" reads from
-Quelora Cloud for a connected site. It is public by design and holds no personal data. Remove it in Quelora → Cloud;
-purge a page cache afterwards so the home page drops the tag.
+one an administrator pasted in Quelora → Comments → Cloud (pasting sends nothing), or one that "Test connection" reads
+from Quelora Cloud for a connected site. It is public by design and holds no personal data. Remove it in Quelora →
+Comments → Cloud; purge a page cache afterwards so the home page drops the tag.
 
 ## How do I know the comments are too much for my hosting?
 
-Quelora → Usage shows, for the last 90 days, how many requests the comments answer, how long they take, the database
-statements and memory they use, how late the job queue and WP-Cron run, and how many calls the plugin makes to paid
-services (translation, GIFs, captcha, moderation, e-mail and push). Each chart has a trend line, so a growing site
+Quelora → Comments → Usage shows, for the last 90 days, how many requests the comments answer, how long they take, the
+database statements and memory they use, how late the job queue and WP-Cron run, and how many calls the plugin makes to
+paid services (translation, GIFs, captcha, moderation, e-mail and push). Each chart has a trend line, so a growing site
 sees the curve before it becomes a problem. The same screen lists the hosting facts that matter (persistent object
 cache, APCu, a real cron, PHP's memory limit) and, when a limit comes near, what to do, cheapest first:
 
@@ -119,12 +121,12 @@ profiles and statistics are cached between requests (a guest's thread page costs
 five) and the rate limits count per address on every public request. Without one, the plugin works the same and
 counts its rate limits in the database (the read limits in APCu when the server has it).
 
-## Why does Quelora → Cloud say Quelora Cloud is not available?
+## Why does Quelora → Comments → Cloud say Quelora Cloud is not available?
 
 Quelora Cloud is not open to new sites yet; we expect to launch it around mid-2027. Whether it takes them is a switch the Quelora team publishes as a small
-static file, so the cloud opens without a plugin update. Opening Quelora → Cloud contacts nothing: on a site that is
-not connected, the tab says what the check contacts and waits for the "Check availability" button. Only then, or when
-an administrator connects the site after accepting the cloud's terms, the site's server reads
+static file, so the cloud opens without a plugin update. Opening Quelora → Comments → Cloud contacts nothing: on a site
+that is not connected, the tab says what the check contacts and waits for the "Check availability" button. Only then, or
+when an administrator connects the site after accepting the cloud's terms, the site's server reads
 https://comments.quelora.org/cloud.json with a plain GET that carries no site data: no query, no cookie, and the
 plugin's own User-Agent (`Quelora-Comments`, without a version) instead of WordPress's, which would name the site's
 address. Quelora's server sees the address of the site's server, as any server does. The answer is kept for 12 hours
@@ -201,23 +203,23 @@ add_filter( 'quelora_comments_client_ip', function ( $address ) {
 ```
 
 Replace `10.0.0.5` with your proxy's address and the header with the one it sets. The filter must return a valid IP
-address; anything else counts as no address. Quelora → Status shows where the address comes from, and warns when a
-request carries a forwarding header (X-Forwarded-For, Forwarded, CF-Connecting-IP and the like) while no filter is
-set.
+address; anything else counts as no address. Quelora → Comments → Status shows where the address comes from, and warns
+when a request carries a forwarding header (X-Forwarded-For, Forwarded, CF-Connecting-IP and the like) while no filter
+is set.
 
 Reading is limited too, so the site's comments cannot be copied wholesale: an address without a member login may load
 300 comment pages (threads, replies) a minute and 6,000 an hour, far more than readers make, even many behind one
 shared address. Members and administrators keep the limits above. The limits are set, or turned off, in Quelora →
-Settings → Access protection. They count in the persistent object cache, else in APCu when the server has it, else
-in the database (one small row per address and minute).
+Comments → Settings → Access protection. They count in the persistent object cache, else in APCu when the server has it,
+else in the database (one small row per address and minute).
 
 ## Can I block an address or keep other sites from using the comment API?
 
-Yes. Quelora → Settings → Access protection keeps a block list of IPv4 and IPv6 addresses and CIDR ranges (for example
-`203.0.113.7` or `2001:db8::/32`, no wider than /8 and /16), each with a note; requests from them to the comment API
-answer HTTP 403. wp-admin is not affected. The screen shows the address the site sees for you, so you do not block
-yourself. To find the addresses worth blocking, Quelora → Usage → Top readers lists those that read the most comments
-without signing in over the last hour or day, with a "Block" button.
+Yes. Quelora → Comments → Settings → Access protection keeps a block list of IPv4 and IPv6 addresses and CIDR ranges
+(for example `203.0.113.7` or `2001:db8::/32`, no wider than /8 and /16), each with a note; requests from them to the
+comment API answer HTTP 403. wp-admin is not affected. The screen shows the address the site sees for you, so you do not
+block yourself. To find the addresses worth blocking, Quelora → Comments → Usage → Top readers lists those that read the
+most comments without signing in over the last hour or day, with a "Block" button.
 
 Browsers let only the site's own pages read the comment API (`/wp-json/quelora/v1`): WordPress normally allows any
 site there, the plugin sends its cross-origin headers only to the site's home and site addresses. A front end on
@@ -235,9 +237,9 @@ The number of comment pages each address read is kept for 24 hours to apply the 
 
 ## Can members show their social accounts?
 
-Only when an administrator turns it on in Quelora → Settings → Profiles: Instagram, X, TikTok, YouTube, LinkedIn, a
-website and WhatsApp. Members type a handle, never a link; the accounts show only in the profile, follow its privacy
-settings and carry nofollow. An administrator can clear a member's accounts in Quelora → Profiles.
+Only when an administrator turns it on in Quelora → Comments → Settings → Profiles: Instagram, X, TikTok, YouTube,
+LinkedIn, a website and WhatsApp. Members type a handle, never a link; the accounts show only in the profile, follow its
+privacy settings and carry nofollow. An administrator can clear a member's accounts in Quelora → Comments → Profiles.
 
 ## How do members change their password?
 
@@ -247,19 +249,19 @@ widget also leaves out what this version does not offer: follow suggestions and 
 
 ## Can members read the levels, quests and shop items in their language?
 
-Yes. Each level, quest, shop item and the currency has a Translations part in Quelora → Gamification with the
+Yes. Each level, quest, shop item and the currency has a Translations part in Quelora → Comments → Gamification with the
 widget's twelve languages; members read the texts in the language their widget shows, and the texts as written where
 a language has none. The default levels and currency come translated. "Translate automatically" fills the empty
-languages with the translation provider set up for comments (Quelora → Settings → Translation), sending the texts to
-that provider only when the administrator presses it; the administrator reviews the result before saving. Nothing is
-translated while members read.
+languages with the translation provider set up for comments (Quelora → Comments → Settings → Translation), sending the
+texts to that provider only when the administrator presses it; the administrator reviews the result before saving.
+Nothing is translated while members read.
 
 ## Where do the images of frames and shop items come from?
 
-From the administrator: each item's image is uploaded in Quelora → Gamification, or arrives with a pack (a `.gpack`
-file of ready-made items, imported from a file or an address in Quelora → Gamification → Packs). The plugin ships no
-item images. The images are stored in `wp-content/uploads/quelora-comments/gamification/`. Images from a pack keep
-the license its author gave them; the Packs section lists each pack imported with its author and license.
+From the administrator: each item's image is uploaded in Quelora → Comments → Gamification, or arrives with a pack (a
+`.gpack` file of ready-made items, imported from a file or an address in Quelora → Comments → Gamification → Packs). The
+plugin ships no item images. The images are stored in `wp-content/uploads/quelora-comments/gamification/`. Images from a
+pack keep the license its author gave them; the Packs section lists each pack imported with its author and license.
 
 ## Does gamification move to Quelora Cloud and back?
 
@@ -270,9 +272,9 @@ could not be imported.
 
 ## How do push notifications work?
 
-Turn them on in Quelora → Settings → Push notifications. The plugin makes the site's own VAPID keys (the private key
-is stored encrypted, like the providers' keys) and the widget then offers a "Push notifications" switch in each
-member's notification settings. Nothing is asked of members until they turn it on; their browser then asks for
+Turn them on in Quelora → Comments → Settings → Push notifications. The plugin makes the site's own VAPID keys (the
+private key is stored encrypted, like the providers' keys) and the widget then offers a "Push notifications" switch in
+each member's notification settings. Nothing is asked of members until they turn it on; their browser then asks for
 permission. Members get the same notifications as by email, as their notification settings allow. The settings
 section also rotates the keys (every member must turn push on again, which the widget does by itself for those who
 already allowed notifications), exports and imports them (see the next question) and sends a test notification to
@@ -297,9 +299,9 @@ subscription, so a shared computer does not keep receiving their notifications.
 
 Members' browsers subscribe with the site's own VAPID keys, and a subscription only works with those keys. Before
 moving the site to another server or database, reinstalling it with its data deleted, or copying it to another site
-of a network (each site has its own keys), export the keys in Quelora → Settings → Push notifications → Export keys.
-The file holds the private key: keep it like a password. Import it on the new site in the same section. If the
-database moved but the WordPress salts changed (without `QUELORA_COMMENTS_ENCRYPTION_KEY`), the section says the
+of a network (each site has its own keys), export the keys in Quelora → Comments → Settings → Push notifications →
+Export keys. The file holds the private key: keep it like a password. Import it on the new site in the same section. If
+the database moved but the WordPress salts changed (without `QUELORA_COMMENTS_ENCRYPTION_KEY`), the section says the
 private key can no longer be read: importing the file fixes that and keeps every subscription. On a new database,
 each member's browser sends its subscription again on their next visit, without asking them anything. Importing
 other keys than the site's removes the subscriptions made with the old keys, as rotating does. Using another
@@ -307,10 +309,10 @@ service's keys does not bring its subscribers: each browser subscribed to that s
 
 ## Can I change the look of the notification emails?
 
-Quelora → Settings → E-mail notifications sets a brand color for the header and the button, and can show the site's
-logo (or, without one, its site icon) instead of its name. The same section previews every notification email in each
-of the 12 languages with sample content, exactly as members receive it, and sends that preview to your own address as
-a test (up to 5 tests every 10 minutes). If the test fails, WordPress could not send mail: most hosts need an SMTP
+Quelora → Comments → Settings → E-mail notifications sets a brand color for the header and the button, and can show the
+site's logo (or, without one, its site icon) instead of its name. The same section previews every notification email in
+each of the 12 languages with sample content, exactly as members receive it, and sends that preview to your own address
+as a test (up to 5 tests every 10 minutes). If the test fails, WordPress could not send mail: most hosts need an SMTP
 plugin connected to a mail provider. Emails are sent with WordPress's `wp_mail()`, so those plugins apply to them.
 
 Developers can change the emails with filters, each called with the email and an array `$context` holding `type`
@@ -328,14 +330,14 @@ The settings apply first and the filters after them; the preview and the test go
 
 ## How do audio comments work?
 
-They are off until you turn them on in Quelora → Settings → Audio, where you also choose the longest recording and
-its quality, and whether the browser transcribes the voice into the comment's text (which sends the voice to the
-browser's vendor; without it, members write the text). The comment box then shows a microphone. Every audio comment
-waits for a moderator, whoever posts it: approve it from the thread or from Quelora → Reports, where you can play the
-recording next to its text. The site checks that the recording and the text are the ones the member sent, and that
-the recording is not longer than allowed. Recordings are stored in the site's database, served only through the
-comment API, and deleted with their comment. A member can have at most five audio comments waiting at a time (filter
-`quelora_comments_audio_held_limit`). Each post's Audio tab can turn audio comments off for that post.
+They are off until you turn them on in Quelora → Comments → Settings → Audio, where you also choose the longest
+recording and its quality, and whether the browser transcribes the voice into the comment's text (which sends the voice
+to the browser's vendor; without it, members write the text). The comment box then shows a microphone. Every audio
+comment waits for a moderator, whoever posts it: approve it from the thread or from Quelora → Comments → Reports, where
+you can play the recording next to its text. The site checks that the recording and the text are the ones the member
+sent, and that the recording is not longer than allowed. Recordings are stored in the site's database, served only
+through the comment API, and deleted with their comment. A member can have at most five audio comments waiting at a time
+(filter `quelora_comments_audio_held_limit`). Each post's Audio tab can turn audio comments off for that post.
 
 ## Where does the plugin report errors?
 
