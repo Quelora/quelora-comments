@@ -22,6 +22,7 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import SettingsPanel from '../components/Settings/SettingsPanel';
 import { sectionOf } from '../components/Settings/settingsSections';
+import CommentsClosedAlert from '../components/Settings/CommentsClosedAlert';
 import SetupAlert from '../components/Settings/SetupAlert';
 import {
 	generalConfigOf,
@@ -154,6 +155,7 @@ function SettingsScreen( { form } ) {
 					{ t( 'admin.setup.run_wizard' ) }
 				</Button>
 			</Box>
+			<CommentsClosedAlert />
 			<SetupAlert
 				client={ form.savedClient }
 				onSection={ openSection }

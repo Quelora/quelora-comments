@@ -5,23 +5,23 @@ What each outside service receives, when, and from where. The FAQ of `readme.txt
 Quelora Cloud is not open to new sites yet (expected around mid-2027).
 
 The plugin works without any outside service. Each service below is contacted only in the case described, from the
-site's server unless the text says the visitor's browser. Keys are the site's own, entered in Quelora → Settings, and
-go only to their service. The provider tests in Quelora → Settings send the text an administrator
-types to the chosen toxicity or moderation service. While the site is in cloud mode (see "Quelora Cloud"), Quelora
-Cloud calls the captcha, toxicity, AI moderation, translation and GIF search services instead of the site, with the
-settings and keys saved in Quelora → Settings (the AI key is entered in Quelora Cloud), and Akismet is not used.
-Addresses in the code that nothing contacts: see [`faq.md`](faq.md).
+site's server unless the text says the visitor's browser. Keys are the site's own, entered in Quelora → Comments →
+Settings, and go only to their service. The provider tests in Quelora → Comments → Settings send the text an
+administrator types to the chosen toxicity or moderation service. While the site is in cloud mode (see "Quelora Cloud"),
+Quelora Cloud calls the captcha, toxicity, AI moderation, translation and GIF search services instead of the site, with
+the settings and keys saved in Quelora → Comments → Settings (the AI key is entered in Quelora Cloud), and Akismet is
+not used. Addresses in the code that nothing contacts: see [`faq.md`](faq.md).
 
 ## Quelora Cloud availability
-Only when an administrator presses "Check availability" in Quelora → Cloud, or connects, the site reads
+Only when an administrator presses "Check availability" in Quelora → Comments → Cloud, or connects, the site reads
 https://comments.quelora.org/cloud.json (whether the cloud takes new sites), kept 12 hours; the request carries no
 site data (see the FAQ).
 
 ## Quelora Cloud (optional hosting of the community data)
 Quelora Cloud, an optional Quelora service, can host a site's community data instead of its database. Nothing is
-sent to it until an administrator pastes the connection string the cloud issued in Quelora → Cloud (or WP-CLI) and
-connects; disconnecting stops every call. The site calls the dashboard and public APIs that string names (listed in
-Quelora → Status), signing requests with the site's key, which never reaches a browser.
+sent to it until an administrator pastes the connection string the cloud issued in Quelora → Comments → Cloud (or
+WP-CLI) and connects; disconnecting stops every call. The site calls the dashboard and public APIs that string names
+(listed in Quelora → Comments → Status), signing requests with the site's key, which never reaches a browser.
 
 * Connected, while the comments stay on the site (local mode): connecting and "Test connection" send the site's client
   identifier and check the key; connecting also saves the site's origin and its WordPress login, logout,
@@ -33,8 +33,8 @@ Quelora → Status), signing requests with the site's key, which never reaches a
   WebSocket while a post is live, and a notification stream): they read the threads and, for signed-in members, send comments, replies, edits, likes, bookmarks, shares, reports,
   follows, blocks and profile changes, with a token the site signs. The cloud receives the browser's IP address and
   user agent with each request, stores the community data and moderates new comments and edits (captcha, toxicity
-  scoring and AI moderation as set in Quelora → Settings), and sends the notification e-mails. Plan modules add
-  gamification actions, survey votes (a guest's vote carries a random browser-stored id) and sponsored comments
+  scoring and AI moderation as set in Quelora → Comments → Settings), and sends the notification e-mails. Plan modules
+  add gamification actions, survey votes (a guest's vote carries a random browser-stored id) and sponsored comments
   (the browser reports their views and clicks).
 * In cloud mode, the site's server sends, from its job queue: each public post's identifier, title, excerpt, address,
   tags, categories and language, and when it is trashed or restored; the account identifier, names, e-mail address,
@@ -47,7 +47,7 @@ Quelora → Status), signing requests with the site's key, which never reaches a
 * Back to local mode, the site downloads the cloud's export of its data when an administrator asks (or uploads it).
 
 Terms of service: https://quelora.org/comments/terms. Privacy policy: https://quelora.org/comments/privacy.
-Nothing is sent before an administrator accepts them in Quelora → Cloud.
+Nothing is sent before an administrator accepts them in Quelora → Comments → Cloud.
 
 ## Gravatar (member pictures)
 A member's picture is the avatar WordPress gives their account (`get_avatar_url()`), as in WordPress's own comments:
@@ -92,8 +92,8 @@ policy apply. The plugin holds no AI key and contacts no AI service of its own.
 Used when translation is on: the text of a comment a member asks to translate, and the member's language, are sent
 with the site's key to translation.googleapis.com once per comment and language. Also used for language detection when
 it is on with Google and a post's auto-translation is on: the text of each new comment, reply and edit on that post.
-And when an administrator presses "Translate automatically" in Quelora → Gamification: the names and descriptions of
-that level, quest, shop item or currency, once per language they lack.
+And when an administrator presses "Translate automatically" in Quelora → Comments → Gamification: the names and
+descriptions of that level, quest, shop item or currency, once per language they lack.
 Service: https://cloud.google.com/translate. Terms: https://cloud.google.com/terms. Privacy policy:
 https://policies.google.com/privacy.
 
@@ -113,18 +113,18 @@ Service: https://giphy.com. Terms: https://giphy.com/terms. Privacy policy:
 https://giphy.com/privacy.
 
 ## Gamification packs (download from an address)
-Used only when an administrator imports a gamification pack from an address in Quelora → Gamification → Packs
+Used only when an administrator imports a gamification pack from an address in Quelora → Comments → Gamification → Packs
 (or WP-CLI). The site's server downloads that one `https` address, and the redirects it gives, with
 WordPress's HTTP request (its user agent names the WordPress version and the site's address); nothing else is sent.
 The address is the one the administrator entered, so the terms and privacy policy are those of the site that hosts
 the pack. Uploading a pack file instead contacts nothing.
 
 ## Embedded players: YouTube, Vimeo, Spotify, SoundCloud, TikTok
-Used when the service is on in Quelora → Settings → Embeds and code (YouTube, Vimeo, Spotify and SoundCloud are on by
-default, TikTok off). A link to one of these services in a comment shows as a placeholder with the service's name and
-the link; the site never fetches it, and the browser contacts nothing until the visitor clicks the placeholder. The browser then loads that service's player in a frame: the service receives the visitor's IP
-address, browser data and the site's address, and may set cookies and record the playback under its own terms. In
-cloud mode Quelora Cloud's
+Used when the service is on in Quelora → Comments → Settings → Embeds and code (YouTube, Vimeo, Spotify and SoundCloud
+are on by default, TikTok off). A link to one of these services in a comment shows as a placeholder with the service's
+name and the link; the site never fetches it, and the browser contacts nothing until the visitor clicks the placeholder.
+The browser then loads that service's player in a frame: the service receives the visitor's IP address, browser data and
+the site's address, and may set cookies and record the playback under its own terms. In cloud mode Quelora Cloud's
 settings decide; it shows no players yet.
 
 * YouTube: the player loads in privacy-enhanced mode from www.youtube-nocookie.com, which loads images, fonts and video
@@ -145,9 +145,9 @@ settings decide; it shows no players yet.
   https://www.tiktok.com/legal/page/eea/privacy-policy/en).
 
 ## Browser push services (Web Push notifications)
-Used only when an administrator turns on push notifications in Quelora → Settings → Push notifications, and only for
-the members who then turn push on in the comment area and allow notifications in their browser. The browser then
-subscribes with its vendor's push service (for example Google's fcm.googleapis.com for Chrome, Mozilla's
+Used only when an administrator turns on push notifications in Quelora → Comments → Settings → Push notifications, and
+only for the members who then turn push on in the comment area and allow notifications in their browser. The browser
+then subscribes with its vendor's push service (for example Google's fcm.googleapis.com for Chrome, Mozilla's
 updates.push.services.mozilla.com for Firefox, Apple's web.push.apple.com for Safari, or Microsoft's
 notify.windows.com for Edge) and gives the site the address of that subscription, which the site stores. For each
 notification the member would get by email (replies, mentions, comments on their posts, new followers and follow
@@ -163,12 +163,12 @@ Privacy policies: https://policies.google.com/privacy, https://www.mozilla.org/p
 https://www.apple.com/legal/privacy/, https://privacy.microsoft.com/privacystatement.
 
 ## Browser speech recognition (audio comments)
-Used only when an administrator allows audio comments and turns on transcription in Quelora → Settings → Audio, and
-only when a member records a voice comment. The member's browser then turns the recording into the comment's text with
-its own speech recognition service (the Web Speech API), which sends the voice to the browser's vendor (for example
-Google for Chrome, Microsoft for Edge, Apple for Safari). The site's server sends nothing to these services. Without transcription the browser
-records the voice only, with no outside service. Recordings are stored on the site, and every audio comment waits for
-a moderator's approval before it is published.
+Used only when an administrator allows audio comments and turns on transcription in Quelora → Comments → Settings →
+Audio, and only when a member records a voice comment. The member's browser then turns the recording into the comment's
+text with its own speech recognition service (the Web Speech API), which sends the voice to the browser's vendor (for
+example Google for Chrome, Microsoft for Edge, Apple for Safari). The site's server sends nothing to these services.
+Without transcription the browser records the voice only, with no outside service. Recordings are stored on the site,
+and every audio comment waits for a moderator's approval before it is published.
 Terms: https://policies.google.com/terms, https://www.microsoft.com/servicesagreement,
 https://www.apple.com/legal/internet-services/terms/site.html. Privacy policies: https://policies.google.com/privacy,
 https://privacy.microsoft.com/privacystatement, https://www.apple.com/legal/privacy/.

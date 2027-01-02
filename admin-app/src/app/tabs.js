@@ -1,7 +1,7 @@
 /**
  * The app's sections (specs/admin-ui-porting.md §4.4, §4.8): the tab registry that replaces the dashboard's routes
- * and its `utils/permissions.js`. Its PHP side, src/Admin/App/AdminTabs.php, holds the same slugs and capabilities
- * for the wp-admin submenu. Labels are the dashboard's sidebar labels; icons are its sidebar icons.
+ * and its `utils/permissions.js`. The wp-admin menu has one entry for the app (src/Admin/AdminMenu.php): these tabs are
+ * the only list of sections. Labels are the dashboard's sidebar labels; icons are its sidebar icons.
  *
  * Capabilities follow decision D47; the admin API checks them again on every request.
  *
@@ -27,7 +27,7 @@ export const DEFAULT_TAB = 'dashboard';
  * Every section. `inBar: false` sections have no tab (the setup wizard is reached from the settings; the component
  * catalog the end-to-end tests use, `tab=components`, only by its URL); `debug` sections exist only on sites with
  * WP_DEBUG; `appScreen` sections are those of the plugin's own extensions, which exist only while the bootstrap's
- * `appScreens` lists them (src/Admin/App/AdminTabs.php: the gamification extension is known), whether the extension
+ * `appScreens` lists them (src/Admin/App/AdminBootstrap.php: the gamification extension is known), whether the extension
  * is on or off.
  *
  * @type {Array<{slug: string, label?: string, cap: string, icon?: Object, inBar: boolean, debug?: boolean,

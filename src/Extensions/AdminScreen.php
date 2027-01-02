@@ -13,8 +13,7 @@ use Quelora\Comments\Infrastructure\Http\Admin\AdminCapability;
 
 /**
  * A section an extension adds to the admin app while it is on (ExtensionHooks::adminScreen(), specs/gamification.md
- * §11.1 item 9): a tab and a wp-admin submenu entry at `admin.php?page=quelora-comments&tab=<slug>`, after the
- * plugin's own sections.
+ * §11.1 item 9): a tab at `admin.php?page=quelora-comments&tab=<slug>`, after the plugin's own sections.
  *
  * The app's page loads the script (for users with the capability, before the app's own) and the script registers the
  * screen by slug: `window.QueloraCommentsAdminScreens["<slug>"] = { mount(element, context) { …; return unmount; } }`,
@@ -26,14 +25,14 @@ use Quelora\Comments\Infrastructure\Http\Admin\AdminCapability;
  */
 final class AdminScreen
 {
-    /** The slugs of the plugin's own sections (AdminTabs, admin-app/src/app/tabs.js). */
+    /** The slugs of the plugin's own sections (admin-app/src/app/tabs.js). */
     public const RESERVED = ['dashboard', 'posts', 'reports', 'users', 'trash', 'analytics', 'settings', 'jobs',
         'gamification', 'setup', 'components'];
 
     /**
      * @param string       $slug         The `tab` parameter: lowercase letters, digits and `-`, not a slug of the
      *                                   plugin's own sections.
-     * @param string       $label        The tab and menu label, already translated.
+     * @param string       $label        The tab's label, already translated.
      * @param string       $capability   AdminCapability::CONTENT (`moderate_comments`) or SETTINGS
      *                                   (`manage_options`).
      * @param string       $script       The script's URL.

@@ -10,12 +10,14 @@
  *   tab (stage 10).
  * - Administrators get one warning while an essential setup item is missing (SetupAlert, task 3.16, decision D147),
  *   with links to its settings section and to the setup wizard; nothing once the setup is complete.
+ * - Administrators get one warning while WordPress keeps comments closed (CommentsClosedAlert).
  *
  * SPDX-License-Identifier: MIT
  */
 import { useTranslation } from 'react-i18next';
 import { Alert, Box, CircularProgress, Typography } from '@mui/material';
 import StatsCharts from '../components/Dashboard/StatsCharts';
+import CommentsClosedAlert from '../components/Settings/CommentsClosedAlert';
 import SetupAlert from '../components/Settings/SetupAlert';
 import { failureText } from '../components/Moderation/moderationText';
 import UsageLine from '../components/Usage/UsageLine';
@@ -48,6 +50,7 @@ const Dashboard = () => {
 			<Typography variant="h4" sx={ { mb: 1 } }>
 				{ t( 'dashboard.welcome' ) }
 			</Typography>
+			<CommentsClosedAlert />
 			<SetupAlert client={ site } />
 			{ isAdmin && (
 				<UsageLine

@@ -7,7 +7,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-/** The tab's slug (src/Admin/App/AdminTabs.php). */
+/** The tab's slug (app/tabs.js). */
 export const TAB = 'gamification';
 
 /** The sections, in the navigation's groups. `key` is the `section` URL parameter. */

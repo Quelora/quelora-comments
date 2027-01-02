@@ -246,5 +246,14 @@
     "empty": "更新日志中没有此版本的条目。",
     "error": "无法加载新功能。请稍后重试。",
     "close": "关闭"
+  },
+  "status": "状态",
+  "comments_closed": {
+    "title": "WordPress 中的评论已关闭",
+    "intro": "Quelora Comments 仅显示在开放评论的文章中。",
+    "new_posts": "新文章创建时评论处于关闭状态。可在讨论设置中更改。",
+    "published": "最近发布的文章已关闭评论。可在文章列表中通过批量编辑开启。",
+    "settings_link": "讨论设置",
+    "posts_link": "文章列表"
   }
 }

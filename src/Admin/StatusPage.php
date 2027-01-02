@@ -13,7 +13,7 @@ use Quelora\Comments\Admin\Status\StatusView;
 use Quelora\Comments\Infrastructure\Database\DatabaseError;
 
 /**
- * The "Status" page of the plugin's menu (AdminMenu): what runs and how (versions, posts backfill, cache mode, job
+ * The "Status" page, linked from the admin app's tab bar: what runs and how (versions, posts backfill, cache mode, job
  * queue, encryption). Server-rendered and read only; a later stage 3 task turns it into the health screen of the
  * admin app.
  */

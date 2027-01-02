@@ -246,5 +246,14 @@
     "empty": "El registro de cambios no incluye nada para esta versión.",
     "error": "No se pudieron cargar las novedades. Inténtalo más tarde.",
     "close": "Cerrar"
+  },
+  "status": "Estado",
+  "comments_closed": {
+    "title": "Los comentarios están cerrados en WordPress",
+    "intro": "Quelora Comments solo aparece en las entradas con los comentarios abiertos.",
+    "new_posts": "Las entradas nuevas se crean con los comentarios cerrados. Se cambia en los ajustes de comentarios.",
+    "published": "Las últimas entradas publicadas tienen los comentarios cerrados. Se abren con la edición en lote, en la lista de entradas.",
+    "settings_link": "Ajustes de comentarios",
+    "posts_link": "Lista de entradas"
   }
 }

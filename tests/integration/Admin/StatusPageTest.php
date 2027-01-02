@@ -43,7 +43,12 @@ final class StatusPageTest extends WP_UnitTestCase
         $html = $this->render($this->page());
 
         $this->assertSame(['Status', StatusPage::CAPABILITY, StatusPage::SLUG], $this->submenuEntry());
-        $this->assertStringContainsString('<h1>Quelora status</h1>', $html);
+        $this->assertStringContainsString('<h1 class="wp-heading-inline">Quelora status</h1>', $html);
+        $this->assertStringContainsString(
+            '<a href="' . esc_url(admin_url('admin.php?page=' . AdminPage::SLUG)) . '" class="page-title-action">',
+            $html,
+            'The page is outside the tabs of the app: a link goes back to it.'
+        );
         $this->assertStringContainsString((string) QUELORA_COMMENTS_VERSION, $html);
         $this->assertMatchesRegularExpression('#<code>QU-[A-Z0-9]{8}-[A-Z0-9]{5}</code>#', $html, 'Created if none.');
         $this->assertStringContainsString('(current)', $html, 'The schema is up to date.');

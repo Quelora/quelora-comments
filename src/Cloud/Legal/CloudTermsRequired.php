@@ -22,8 +22,9 @@ final class CloudTermsRequired extends RuntimeException
     public const CODE = 'quelora_cloud_terms_required';
 
     /** The English text of the routes' `error` and of WP-CLI. */
-    public const MESSAGE = 'Accept the Quelora Cloud Terms of Service and Privacy Policy in Quelora → Cloud first: '
-        . 'nothing is sent to Quelora Cloud before a site administrator accepts them.';
+    public const MESSAGE = 'Accept the Quelora Cloud Terms of Service and Privacy Policy in '
+        . 'Quelora → Comments → Cloud first: nothing is sent to Quelora Cloud before a site administrator accepts '
+        . 'them.';
 
     public function __construct()
     {

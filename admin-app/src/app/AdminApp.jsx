@@ -1,9 +1,9 @@
 /**
- * The app's shell (specs/admin-ui-porting.md §4.4, T5): the tab bar of the sections the user may open with the
- * "What's new" button and the light/dark switch at its end, the one notice slot under it (task 5.9, ./NoticeSlot.jsx),
- * the current section, and the expired-session notice. It replaces the dashboard's
- * `DashboardLayout`, `Sidebar` and the header that held the switch: wp-admin draws the page frame and the menu,
- * whose entry of the current section it keeps highlighted.
+ * The app's shell (specs/admin-ui-porting.md §4.4, T5): the tab bar of the sections the user may open with the link to
+ * the Status page (administrators; a page of WordPress's, outside the app), the "What's new" button and the light/dark
+ * switch at its end, the one notice slot under it (task 5.9, ./NoticeSlot.jsx), the current section, and the
+ * expired-session notice. It replaces the dashboard's `DashboardLayout`, `Sidebar` and the header that held the switch:
+ * wp-admin draws the page frame and the menu, which has one entry for the whole app.
  *
  * While the site is not set up (bootstrap `configured`, src/Infrastructure/Settings/SetupState.php), a user who
  * manages options gets the setup wizard whatever section the URL names, without the tab bar, until the wizard saves
@@ -14,16 +14,17 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
+import MonitorHeartIcon from '@mui/icons-material/MonitorHeart';
 import NewReleasesIcon from '@mui/icons-material/NewReleases';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import ThemeSwitcher from '../components/Common/ThemeSwitcher';
 import AdminLink from '../platform/router/AdminLink';
 import { navigate } from '../platform/router/navigate';
-import { highlightSubmenu } from '../platform/router/submenu';
 import { useAdminRoute } from '../platform/router/useAdminRoute';
 import { useThemeModeContext } from '../platform/theme/useThemeMode';
 import { catalogPage } from './catalog';
@@ -234,8 +235,6 @@ export default function AdminApp( { bootstrap } ) {
 			isAllowed( item, bootstrap.caps )
 	);
 
-	useEffect( () => highlightSubmenu( tab.slug, DEFAULT_TAB ), [ tab.slug ] );
-
 	// The URL follows the wizard the user is sent to, so a reload opens it again at its step.
 	useEffect( () => {
 		if ( forceSetup && route.tab !== 'setup' ) {
@@ -296,6 +295,24 @@ export default function AdminApp( { bootstrap } ) {
 						/>
 					) ) }
 				</Tabs>
+				{ bootstrap.statusUrl && (
+					<Button
+						size="small"
+						color="inherit"
+						href={ bootstrap.statusUrl }
+						aria-label={ t( 'admin.status' ) }
+						data-testid="qlc-status-link"
+						sx={ { minWidth: 0, flexShrink: 0, gap: 0.5 } }
+					>
+						<MonitorHeartIcon fontSize="small" />
+						<Box
+							component="span"
+							sx={ { display: { xs: 'none', sm: 'inline' } } }
+						>
+							{ t( 'admin.status' ) }
+						</Box>
+					</Button>
+				) }
 				<Tooltip title={ t( 'admin.whats_new.button' ) }>
 					<IconButton
 						size="small"

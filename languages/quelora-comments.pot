@@ -1,14 +1,14 @@
 # This file is distributed under the same license as the Quelora Comments plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Quelora Comments – Community Comment System 1.0.5\n"
+"Project-Id-Version: Quelora Comments – Community Comment System 1.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/quelora-comments\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-01T17:29:03+00:00\n"
+"POT-Creation-Date: 2027-01-02T17:04:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 "X-Domain: quelora-comments\n"
@@ -33,22 +33,22 @@ msgstr ""
 msgid "Quelora Comments is incomplete: vendor/autoload.php is missing."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:36
-#: src/Admin/AdminMenu.php:47
+#: src/Admin/AdminMenu.php:52
+#: src/Admin/AdminMenu.php:105
 #: src/Admin/App/AdminPage.php:62
+#: src/Admin/Status/StatusView.php:90
 #: src/Api/Admin/Push/PushController.php:271
 #: src/Integrations/Privacy/PrivacyTools.php:63
 #: src/Integrations/Privacy/PrivacyTools.php:77
 msgid "Quelora Comments"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:56
-#: src/Admin/Status/StatusView.php:40
-#: src/Admin/Status/StatusView.php:65
+#: src/Admin/AdminMenu.php:63
+#: src/Admin/Status/StatusView.php:88
 msgid "Quelora status"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:57
+#: src/Admin/AdminMenu.php:64
 #: src/Integrations/Privacy/ExportItems.php:145
 #: src/Integrations/Privacy/ExportItems.php:299
 msgid "Status"
@@ -67,54 +67,6 @@ msgstr ""
 
 #: src/Admin/App/AdminPage.php:74
 msgid "This page requires JavaScript."
-msgstr ""
-
-#: src/Admin/App/AdminTabs.php:62
-msgid "Dashboard"
-msgstr ""
-
-#: src/Admin/App/AdminTabs.php:63
-#: src/Admin/Status/StatusView.php:233
-msgid "Posts"
-msgstr ""
-
-#: src/Admin/App/AdminTabs.php:64
-#: src/Integrations/Privacy/ExportItems.php:546
-msgid "Reports"
-msgstr ""
-
-#: src/Admin/App/AdminTabs.php:65
-msgid "Profiles"
-msgstr ""
-
-#: src/Admin/App/AdminTabs.php:66
-msgid "Trash"
-msgstr ""
-
-#: src/Admin/App/AdminTabs.php:67
-msgid "Analytics"
-msgstr ""
-
-#: src/Admin/App/AdminTabs.php:68
-#: build/blocks.js:1
-msgid "Settings"
-msgstr ""
-
-#: src/Admin/App/AdminTabs.php:69
-#: src/Cloud/Privacy/CloudPrivacyTools.php:261
-msgid "Quelora Cloud"
-msgstr ""
-
-#: src/Admin/App/AdminTabs.php:70
-msgid "Jobs"
-msgstr ""
-
-#: src/Admin/App/AdminTabs.php:71
-msgid "Usage"
-msgstr ""
-
-#: src/Admin/App/AdminTabs.php:74
-msgid "Gamification"
 msgstr ""
 
 #: src/Admin/Editor/PostEditor.php:128
@@ -170,425 +122,429 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: technical error message.
-#: src/Admin/Status/StatusView.php:71
+#: src/Admin/Status/StatusView.php:72
 msgid "The status could not be read: %s"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:81
+#: src/Admin/Status/StatusView.php:96
 msgid "Version"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:84
+#: src/Admin/Status/StatusView.php:99
 msgid "Deployed"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:88
+#: src/Admin/Status/StatusView.php:103
 msgid "Database schema"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:89
+#: src/Admin/Status/StatusView.php:104
 msgid "Client id"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:90
+#: src/Admin/Status/StatusView.php:105
 msgid "Plugin"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:101
+#: src/Admin/Status/StatusView.php:116
 msgid "Quelora Cloud: comments, members and moderation are in the cloud"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:102
+#: src/Admin/Status/StatusView.php:117
 msgid "Moving to Quelora Cloud: the site still uses its own tables until the switch"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:106
+#: src/Admin/Status/StatusView.php:121
 msgid "Local: comments, members and moderation are in this site's database"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:108
-#: src/Admin/Status/StatusView.php:144
-#: src/Admin/Status/StatusView.php:260
+#: src/Admin/Status/StatusView.php:123
+#: src/Admin/Status/StatusView.php:159
+#: src/Admin/Status/StatusView.php:275
 msgid "Mode"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:110
+#: src/Admin/Status/StatusView.php:125
 msgid "Quelora Cloud connection"
 msgstr ""
 
 #. translators: %s: the Quelora Cloud dashboard API address.
-#: src/Admin/Status/StatusView.php:114
+#: src/Admin/Status/StatusView.php:129
 msgid "Connected to %s"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:117
+#: src/Admin/Status/StatusView.php:132
 msgid "Not connected"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:121
+#: src/Admin/Status/StatusView.php:136
 msgid "Public API of the widget"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:124
+#: src/Admin/Status/StatusView.php:139
 msgid "This site (the cloud's is used after the switch)"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:126
+#: src/Admin/Status/StatusView.php:141
 msgid "Last call to Quelora Cloud"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:129
+#: src/Admin/Status/StatusView.php:144
 msgid "Cloud sync jobs"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:132
+#: src/Admin/Status/StatusView.php:147
 msgid "Notification e-mails"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:134
+#: src/Admin/Status/StatusView.php:149
 msgid "Sent by Quelora Cloud."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:134
+#: src/Admin/Status/StatusView.php:149
 msgid "E-mails this site queued before the switch wait, and are sent if the site returns to local mode."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:138
+#: src/Admin/Status/StatusView.php:153
 msgid "Sent by this site (wp_mail)"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:141
+#: src/Admin/Status/StatusView.php:156
 msgid "External services"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:153
+#: src/Admin/Status/StatusView.php:168
 msgid "Quelora Cloud: none (not connected; nothing is sent to it)"
 msgstr ""
 
 #. translators: %s: comma-separated host names.
-#: src/Admin/Status/StatusView.php:163
+#: src/Admin/Status/StatusView.php:178
 msgid "Quelora Cloud (%s): the site and the visitors' browsers"
 msgstr ""
 
 #. translators: %s: comma-separated host names.
-#: src/Admin/Status/StatusView.php:168
+#: src/Admin/Status/StatusView.php:183
 msgid "Quelora Cloud (%s): connection tests and the move only"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:180
+#: src/Admin/Status/StatusView.php:195
 msgid "None yet"
 msgstr ""
 
 #. translators: %s: error code.
-#: src/Admin/Status/StatusView.php:184
+#: src/Admin/Status/StatusView.php:199
 msgid "error %s"
 msgstr ""
 
 #. translators: 1: time, 2: method and path, 3: HTTP status, 4: milliseconds, 5: error, or nothing.
-#: src/Admin/Status/StatusView.php:189
+#: src/Admin/Status/StatusView.php:204
 msgid "%1$s: %2$s, %3$d in %4$d ms%5$s"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:206
+#: src/Admin/Status/StatusView.php:221
 msgid "Unknown: the job table cannot be read"
 msgstr ""
 
 #. translators: 1: waiting jobs, 2: jobs waiting again after a failure, 3: failed jobs.
-#: src/Admin/Status/StatusView.php:210
+#: src/Admin/Status/StatusView.php:225
 msgid "%1$s waiting, %2$s retrying, %3$s failed"
 msgstr ""
 
 #. translators: 1: error code, 2: job counts.
-#: src/Admin/Status/StatusView.php:219
+#: src/Admin/Status/StatusView.php:234
 msgid "Paused: Quelora Cloud refused the site key (%1$s). %2$s"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:231
+#: src/Admin/Status/StatusView.php:246
 msgid "no enabled type"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:234
+#: src/Admin/Status/StatusView.php:248
+msgid "Posts"
+msgstr ""
+
+#: src/Admin/Status/StatusView.php:249
 msgid "Quelora posts"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:236
+#: src/Admin/Status/StatusView.php:251
 msgid "Published posts of enabled types"
 msgstr ""
 
 #. translators: 1: number of posts, 2: comma-separated post type names.
-#: src/Admin/Status/StatusView.php:239
+#: src/Admin/Status/StatusView.php:254
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:244
+#: src/Admin/Status/StatusView.php:259
 msgid "Posts backfill"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:251
+#: src/Admin/Status/StatusView.php:266
 msgid "Persistent object cache"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:252
+#: src/Admin/Status/StatusView.php:267
 msgid "HTTP caching only"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:253
+#: src/Admin/Status/StatusView.php:268
 msgid "No persistent object cache is installed."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:254
+#: src/Admin/Status/StatusView.php:269
 msgid "Threads are cached by browsers and proxies only, and reads are not rate limited."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:258
+#: src/Admin/Status/StatusView.php:273
 msgid "A persistent object cache (Redis or Memcached) is recommended."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:260
+#: src/Admin/Status/StatusView.php:275
 msgid "Cache"
 msgstr ""
 
 #. translators: %s: the filter's name.
-#: src/Admin/Status/StatusView.php:273
+#: src/Admin/Status/StatusView.php:288
 msgid "Named by the %s filter"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:276
+#: src/Admin/Status/StatusView.php:291
 msgid "The connection's address (REMOTE_ADDR)"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:277
+#: src/Admin/Status/StatusView.php:292
 msgid "Rate limits"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:278
+#: src/Admin/Status/StatusView.php:293
 msgid "Client address"
 msgstr ""
 
 #. translators: %s: comma-separated header names.
-#: src/Admin/Status/StatusView.php:285
+#: src/Admin/Status/StatusView.php:300
 msgid "This request came through a proxy or CDN (%s)."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:288
+#: src/Admin/Status/StatusView.php:303
 msgid "The rate limits count the connection's address, so every visitor behind it shares one limit."
 msgstr ""
 
 #. translators: %s: the filter's name.
-#: src/Admin/Status/StatusView.php:294
+#: src/Admin/Status/StatusView.php:309
 msgid "If the proxy is trusted, name the visitor's address with the %s filter (see the readme)."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:307
+#: src/Admin/Status/StatusView.php:322
 msgid "Waiting jobs"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:308
+#: src/Admin/Status/StatusView.php:323
 msgid "Running jobs"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:309
+#: src/Admin/Status/StatusView.php:324
 msgid "Finished jobs"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:310
+#: src/Admin/Status/StatusView.php:325
 msgid "Failed jobs"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:316
+#: src/Admin/Status/StatusView.php:331
 msgid "Next queue run"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:318
+#: src/Admin/Status/StatusView.php:333
 msgid "Next activity purge"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:321
+#: src/Admin/Status/StatusView.php:336
 msgid "Background jobs"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:332
+#: src/Admin/Status/StatusView.php:347
 msgid "WordPress 7.0 or later is needed."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:333
+#: src/Admin/Status/StatusView.php:348
 msgid "AI is turned off on this site."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:334
+#: src/Admin/Status/StatusView.php:349
 msgid "The site prevents the requests to the AI Client."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:335
+#: src/Admin/Status/StatusView.php:350
 msgid "No AI provider with text generation is set up in Settings → Connectors."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:341
+#: src/Admin/Status/StatusView.php:356
 msgid "On: the WordPress AI Client answers"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:342
+#: src/Admin/Status/StatusView.php:357
 msgid "On, but nothing can answer"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:344
+#: src/Admin/Status/StatusView.php:359
 msgid "New comments are published without the AI check."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:345
+#: src/Admin/Status/StatusView.php:360
 msgid "AI moderation"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:345
+#: src/Admin/Status/StatusView.php:360
 msgid "State"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:352
+#: src/Admin/Status/StatusView.php:367
 msgid "Defined"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:353
+#: src/Admin/Status/StatusView.php:368
 msgid "Not defined: the key is derived from the WordPress salts"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:354
+#: src/Admin/Status/StatusView.php:369
 msgid "Encryption"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:357
+#: src/Admin/Status/StatusView.php:372
 msgid "Secrets that no longer decrypt"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:369
+#: src/Admin/Status/StatusView.php:384
 msgid "Import of WordPress comments"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:371
+#: src/Admin/Status/StatusView.php:386
 msgid "Importable WordPress comments"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:373
+#: src/Admin/Status/StatusView.php:388
 msgid "Approved comments, without pingbacks and trackbacks, on published posts of the enabled types."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:378
+#: src/Admin/Status/StatusView.php:393
 msgid "Imported"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:380
+#: src/Admin/Status/StatusView.php:395
 msgid "Skipped (no text)"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:383
+#: src/Admin/Status/StatusView.php:398
 msgid "Remaining"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:384
+#: src/Admin/Status/StatusView.php:399
 msgid "Import job"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:390
-#: src/Admin/Status/StatusView.php:466
+#: src/Admin/Status/StatusView.php:405
+#: src/Admin/Status/StatusView.php:481
 #: src/Integrations/NativeComments/ImportCommand.php:170
 msgid "The import works in local mode only: in cloud mode the comments live in Quelora Cloud."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:394
+#: src/Admin/Status/StatusView.php:409
 #: src/Integrations/NativeComments/ImportCommand.php:173
 msgid "Import them in local mode, before moving to the cloud."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:404
+#: src/Admin/Status/StatusView.php:419
 msgid "Copies the approved WordPress comments into Quelora, with their threads and dates."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:408
+#: src/Admin/Status/StatusView.php:423
 msgid "Comments by guests become read-only history under one \"Guest\" profile."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:412
+#: src/Admin/Status/StatusView.php:427
 msgid "Their names, e-mail and IP addresses are not copied."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:416
+#: src/Admin/Status/StatusView.php:431
 msgid "WordPress comments are left as they are. Running the import again only imports new comments."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:424
+#: src/Admin/Status/StatusView.php:439
 msgid "Import WordPress comments"
 msgstr ""
 
 #. translators: %s: technical error message.
-#: src/Admin/Status/StatusView.php:435
+#: src/Admin/Status/StatusView.php:450
 #: src/Integrations/NativeComments/ImportCommand.php:158
 msgid "Last error: %s"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:440
-#: src/Admin/Status/StatusView.php:515
+#: src/Admin/Status/StatusView.php:455
+#: src/Admin/Status/StatusView.php:530
 msgid "Running"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:441
-#: src/Admin/Status/StatusView.php:518
+#: src/Admin/Status/StatusView.php:456
+#: src/Admin/Status/StatusView.php:533
 msgid "Waiting"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:442
+#: src/Admin/Status/StatusView.php:457
 msgid "Failed"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:443
-#: src/Admin/Status/StatusView.php:521
+#: src/Admin/Status/StatusView.php:458
+#: src/Admin/Status/StatusView.php:536
 msgid "Not queued"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:460
+#: src/Admin/Status/StatusView.php:475
 msgid "The import was queued. It runs in the background."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:462
+#: src/Admin/Status/StatusView.php:477
 #: src/Integrations/NativeComments/ImportCommand.php:133
 msgid "An import is already queued or running."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:463
+#: src/Admin/Status/StatusView.php:478
 msgid "The import could not be queued."
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:489
+#: src/Admin/Status/StatusView.php:504
 msgid "Not installed"
 msgstr ""
 
 #. translators: 1: stored schema version, 2: schema version the plugin ships.
-#: src/Admin/Status/StatusView.php:494
+#: src/Admin/Status/StatusView.php:509
 msgid "%1$d, update to %2$d pending"
 msgstr ""
 
 #. translators: %d: schema version.
-#: src/Admin/Status/StatusView.php:502
+#: src/Admin/Status/StatusView.php:517
 msgid "%d (current)"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:530
+#: src/Admin/Status/StatusView.php:545
 msgid "Not scheduled"
 msgstr ""
 
 #. translators: %s: time span, such as "2 mins".
-#: src/Admin/Status/StatusView.php:536
+#: src/Admin/Status/StatusView.php:551
 msgid "due %s ago"
 msgstr ""
 
 #. translators: %s: time span, such as "2 mins".
-#: src/Admin/Status/StatusView.php:538
+#: src/Admin/Status/StatusView.php:553
 msgid "in %s"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:549
+#: src/Admin/Status/StatusView.php:564
 msgid "Unknown: the encryption key constant is not 64 hexadecimal characters"
 msgstr ""
 
-#: src/Admin/Status/StatusView.php:552
+#: src/Admin/Status/StatusView.php:567
 msgid "Unknown: the OpenSSL extension is missing"
 msgstr ""
 
@@ -772,7 +728,7 @@ msgid "Performance"
 msgstr ""
 
 #: src/Admin/Usage/UsageSiteHealth.php:393
-msgid "See Quelora → Usage"
+msgid "See Quelora → Comments → Usage"
 msgstr ""
 
 #: src/Api/Admin/Email/EmailSettingsController.php:268
@@ -863,6 +819,10 @@ msgstr ""
 #. translators: %s: the address of Quelora Cloud's privacy policy.
 #: src/Cloud/Privacy/CloudPrivacyTools.php:205
 msgid "Quelora Cloud kept some of this personal data, as its privacy policy says: %s"
+msgstr ""
+
+#: src/Cloud/Privacy/CloudPrivacyTools.php:261
+msgid "Quelora Cloud"
 msgstr ""
 
 #: src/Domain/Notifications/Email/NotificationTemplate.php:163
@@ -1436,6 +1396,10 @@ msgstr ""
 msgid "Follow requests"
 msgstr ""
 
+#: src/Integrations/Privacy/ExportItems.php:546
+msgid "Reports"
+msgstr ""
+
 #: src/Integrations/Privacy/ExportItems.php:547
 msgid "Push notification subscriptions"
 msgstr ""
@@ -1871,6 +1835,10 @@ msgstr ""
 
 #: src/Plugin.php:953
 msgid "Guest"
+msgstr ""
+
+#: build/blocks.js:1
+msgid "Settings"
 msgstr ""
 
 #: build/blocks.js:1

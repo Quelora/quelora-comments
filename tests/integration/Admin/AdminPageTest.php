@@ -9,10 +9,12 @@ use Quelora\Comments\Admin\App\AdminAssets;
 use Quelora\Comments\Admin\App\AdminBootstrap;
 use Quelora\Comments\Admin\App\AdminPage;
 use Quelora\Comments\Admin\Notices\UserNotices;
+use Quelora\Comments\Admin\Status\ClosedComments;
 use Quelora\Comments\Admin\StatusPage;
 use Quelora\Comments\Cloud\CloudMode;
 use Quelora\Comments\Cloud\Http\CloudStatus;
 use Quelora\Comments\Cloud\Sync\CloudSyncPause;
+use Quelora\Comments\Domain\Posts\EnabledPostTypes;
 use Quelora\Comments\Infrastructure\Settings\OptionNames;
 use Quelora\Comments\Infrastructure\Settings\SetupState;
 use Quelora\Comments\Infrastructure\Settings\WordPressOptionStore;
@@ -25,9 +27,6 @@ use WPDieException;
  */
 final class AdminPageTest extends WP_UnitTestCase
 {
-    /** Menu slug of a section of the app, followed by its tab. */
-    private const TAB_URL = 'admin.php?page=quelora-comments&tab=';
-
     private string $pluginDir = '';
 
     public function set_up(): void
@@ -56,47 +55,41 @@ final class AdminPageTest extends WP_UnitTestCase
         parent::tear_down();
     }
 
-    public function test_an_administrator_sees_the_app_and_the_status(): void
+    public function test_the_menu_is_quelora_with_the_entry_comments(): void
     {
         wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
-        $this->menu()->addMenu();
+        $menu = $this->menu();
+        $menu->addMenu();
 
-        $this->assertSame(['Quelora', AdminPage::CAPABILITY, 'dashicons-admin-comments'], $this->menuEntry());
+        $entry = $this->menuEntry();
+        $this->assertNotNull($entry);
+        $this->assertSame(['Quelora', AdminPage::CAPABILITY], array_slice($entry, 0, 2));
+        $this->assertStringStartsWith('data:image/svg+xml;base64,', $entry[2], 'WordPress recolors an SVG icon.');
         $this->assertSame(
-            [
-                AdminPage::SLUG,
-                self::TAB_URL . 'posts',
-                self::TAB_URL . 'reports',
-                self::TAB_URL . 'users',
-                self::TAB_URL . 'trash',
-                self::TAB_URL . 'analytics',
-                self::TAB_URL . 'settings',
-                self::TAB_URL . 'cloud',
-                self::TAB_URL . 'jobs',
-                self::TAB_URL . 'usage',
-                self::TAB_URL . 'gamification',
-                StatusPage::SLUG,
-            ],
+            [AdminPage::SLUG, StatusPage::SLUG],
             $this->submenuSlugs(),
-            'The gamification section is listed while gamification is off: it holds the switch.'
+            'WordPress finds the Status page, and who may open it, among the entries.'
         );
-        $this->assertSame(
-            [
-                'Dashboard',
-                'Posts',
-                'Reports',
-                'Profiles',
-                'Trash',
-                'Analytics',
-                'Settings',
-                'Quelora Cloud',
-                'Jobs',
-                'Usage',
-                'Gamification',
-                'Status',
-            ],
-            $this->submenuLabels()
-        );
+
+        $this->assertNotFalse(has_action('admin_head', [$menu, 'tidyEntries']), 'Before the menu is printed.');
+        $menu->tidyEntries();
+
+        $this->assertSame([AdminPage::SLUG], $this->submenuSlugs());
+        $this->assertSame(['Comments'], $this->submenuLabels());
+    }
+
+    public function test_the_entry_returns_when_wordpress_dropped_it_for_being_the_only_one(): void
+    {
+        wp_set_current_user(self::factory()->user->create(['role' => 'editor']));
+        $menu = $this->menu();
+        $menu->addMenu();
+        $this->assertSame([AdminPage::SLUG], $this->submenuSlugs(), 'No Status page for a moderator.');
+        // What wp-admin/includes/menu.php does to a single entry that opens the same page as its menu.
+        unset($GLOBALS['submenu'][AdminPage::SLUG]);
+
+        $menu->tidyEntries();
+
+        $this->assertSame(['Comments'], $this->submenuLabels());
     }
 
     public function test_the_bootstrap_names_the_apps_own_sections_and_the_cloud_dashboard_in_cloud_mode(): void
@@ -177,18 +170,7 @@ final class AdminPageTest extends WP_UnitTestCase
         $this->menu()->addMenu();
         $html = $this->render($this->page(true));
 
-        $this->assertSame(
-            [
-                AdminPage::SLUG,
-                self::TAB_URL . 'posts',
-                self::TAB_URL . 'reports',
-                self::TAB_URL . 'users',
-                self::TAB_URL . 'trash',
-                self::TAB_URL . 'analytics',
-            ],
-            $this->submenuSlugs(),
-            'Moderation and analytics, no settings, jobs or status (D47).'
-        );
+        $this->assertSame([AdminPage::SLUG], $this->submenuSlugs(), 'No Status page.');
         $this->assertStringContainsString('<h1 class="wp-heading-inline">Quelora Comments</h1>', $html);
         $this->assertStringContainsString(
             '<hr class="wp-header-end"><div id="quelora-comments-root"></div>',
@@ -208,16 +190,45 @@ final class AdminPageTest extends WP_UnitTestCase
         $this->render($this->page(true));
     }
 
-    public function test_the_entry_of_the_opened_section_is_highlighted(): void
+    public function test_the_entry_is_highlighted_on_every_page_of_the_menu(): void
     {
         wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
         $this->menu()->addMenu();
 
-        $this->assertNull($this->highlighted(null), 'Without a tab WordPress highlights the page, the Dashboard.');
-        $this->assertSame(self::TAB_URL . 'reports', $this->highlighted('reports'));
-        $this->assertSame(AdminPage::SLUG, $this->highlighted('dashboard'));
-        $this->assertNull($this->highlighted('nonsense'));
+        $this->assertSame(AdminPage::SLUG, apply_filters('submenu_file', null, AdminPage::SLUG));
+        $this->assertSame(AdminPage::SLUG, apply_filters('submenu_file', StatusPage::SLUG, AdminPage::SLUG));
         $this->assertSame('edit.php', apply_filters('submenu_file', 'edit.php', 'edit.php'), 'Other menus untouched.');
+    }
+
+    public function test_the_bootstrap_links_the_status_page_and_says_what_is_closed_to_administrators(): void
+    {
+        $options = new WordPressOptionStore();
+        $onlyPosts = new EnabledPostTypes($options, static fn (string $type): bool => 'post' === $type);
+        $closed = new ClosedComments($onlyPosts);
+        $page = new AdminBootstrap(
+            '1.2.3',
+            new SetupState($options),
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            $closed
+        );
+        $editors = new AdminBootstrap('1.2.3', new SetupState($options));
+        self::factory()->post->create(['comment_status' => 'closed']);
+
+        wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
+        $administrator = $page->data();
+        $this->assertSame(admin_url('admin.php?page=' . StatusPage::SLUG), $administrator['statusUrl']);
+        $this->assertTrue($administrator['commentsClosed']['published'] ?? null);
+        $this->assertArrayNotHasKey('commentsClosed', $editors->data(), 'The post editors do not say it.');
+
+        wp_set_current_user(self::factory()->user->create(['role' => 'editor']));
+        $moderator = $page->data();
+        $this->assertArrayNotHasKey('statusUrl', $moderator);
+        $this->assertArrayNotHasKey('commentsClosed', $moderator);
     }
 
     public function test_the_page_says_when_the_app_is_not_built(): void
@@ -322,22 +333,6 @@ final class AdminPageTest extends WP_UnitTestCase
         }
 
         return $html;
-    }
-
-    /**
-     * The entry WordPress highlights on the app's page with the given `tab` parameter.
-     */
-    private function highlighted(?string $tab): mixed
-    {
-        unset($_GET['tab']);
-        if (null !== $tab) {
-            $_GET['tab'] = $tab;
-        }
-        try {
-            return apply_filters('submenu_file', null, AdminPage::SLUG);
-        } finally {
-            unset($_GET['tab']);
-        }
     }
 
     /**

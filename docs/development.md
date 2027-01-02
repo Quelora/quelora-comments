@@ -51,10 +51,11 @@ so release zips and PHP-only checkouts work without Node: after changing `admin-
 (unminified; build again before committing).
 
 - React, ReactDOM and the JSX runtime are WordPress's own (WordPress 6.6 or newer), not bundled.
-- The app is enqueued only on its page (Quelora → Dashboard) and renders into `#quelora-comments-root`. Every style
-  rule it brings is scoped to that element: MUI's at run time by the emotion cache (`admin-app/src/platform/emotion/`),
-  the dashboard's CSS at build time (`admin-app/src/styles/`). wp-admin rules that reach into MUI's components are
-  undone in `admin-app/src/styles/wp-reset.css`. Popups render inside the root, above the admin bar.
+- The app is enqueued only on its page (Quelora → Comments → Dashboard) and renders into `#quelora-comments-root`. Every
+  style rule it brings is scoped to that element: MUI's at run time by the emotion cache
+  (`admin-app/src/platform/emotion/`), the dashboard's CSS at build time (`admin-app/src/styles/`). wp-admin rules that
+  reach into MUI's components are undone in `admin-app/src/styles/wp-reset.css`. Popups render inside the root, above
+  the admin bar.
 - Translations are the dashboard's i18next JSON files in `admin-app/src/locales/<language>/`, keyed
   `t('<file>.<key>')`; the user's WordPress language picks one of the 12 languages, loaded as one chunk, and Arabic
   and Hebrew are mirrored. Left-to-right content keeps its own direction there: fields and comments take the
@@ -64,11 +65,13 @@ so release zips and PHP-only checkouts work without Node: after changing `admin-
   (`tools/make-pot.sh`), from the PHP and from `build/editor-panel.js` and `build/editor-metabox.js` (the built
   files, so the JSON files `wp i18n make-json` makes from a translation carry the hash of the script WordPress
   loads). Run it after changing a gettext string and commit the result; see [Translations](#translations).
-- Sections are tabs of one page, `admin.php?page=quelora-comments&tab=<slug>`: the Quelora menu has an entry per
-  section and the app a tab bar, both limited to what the user may do (`manage_options` for Settings, Jobs and the
-  setup wizard, `moderate_comments` for the rest). The registry is `admin-app/src/app/tabs.js`, mirrored for the menu
-  in `src/Admin/App/AdminTabs.php`. The app changes section without a reload and keeps the URL, the browser history
-  and the menu highlight in step (`admin-app/src/platform/router/`); an opened section the user may not see says so.
+- Sections are tabs of one page, `admin.php?page=quelora-comments&tab=<slug>`, limited to what the user may do
+  (`manage_options` for Settings, Jobs and the setup wizard, `moderate_comments` for the rest). The registry is
+  `admin-app/src/app/tabs.js`. The app changes section without a reload and keeps the URL and the browser history in
+  step (`admin-app/src/platform/router/`); an opened section the user may not see says so. The WordPress menu has one
+  entry, Quelora → Comments (`src/Admin/AdminMenu.php`): Quelora Smart Search adds the same menu and, while both
+  plugins are active, moves the entry into its own, for which it relies on the page slugs. The tab bar links the Status
+  page, which PHP prints.
 - The app calls the admin API, `/wp-json/quelora/v1/admin/…` (`src/Infrastructure/Http/Admin/`, controllers in
   `src/Api/Admin/`), through `admin-app/src/platform/http/` with the REST nonce and the WordPress cookies; the
   modules in `admin-app/src/api/` keep the dashboard's function names and paths. Every request of the namespace needs
@@ -373,8 +376,8 @@ Where the AI Client cannot answer, the text passes unchecked: it is not a failur
 turned off: `WP_AI_SUPPORT` or the `wp_supports_ai` filter), `no_provider` (no provider with text generation and
 JSON output set up) and `prevented` (the `wp_ai_client_prevent_prompt` filter). The settings screen shows the state
 (`GET /admin/settings/ai-moderation`, `manage_options`), with a link to Settings → Connectors when no provider is set
-up, and Quelora → Status says when AI moderation is on but nothing can answer. `ModerationSettings::active()` is the
-cheap check the widget's configuration uses: the module is on and the AI Client exists with AI turned on.
+up, and Quelora → Comments → Status says when AI moderation is on but nothing can answer. `ModerationSettings::active()`
+is the cheap check the widget's configuration uses: the module is on and the AI Client exists with AI turned on.
 
 Parameters come from `configJson`: `max_tokens` (1000 by default), `timeout` in milliseconds (5000 by default, at
 most 10 seconds: a visitor waits for the answer) and, optionally, `model`, the Model field: the model the AI Client
@@ -600,10 +603,10 @@ pending requests of `GET /profile/get`. Every profile shape the widget shows car
   unfollowing again does not flood anyone. `showActivity: followers` shows a profile's activity to its followers.
   `GET /profile/following/activities` adds what followed members did themselves (comments, likes and shares of
   posts), unless they show their activity to nobody.
-- **The switch**: `config.followers.enabled` (Quelora → Settings → General, on by default). Off, `GET /config` sends
-  `followers.enabled: false` and the widget hides following; the follow routes answer 403 `{"status": "error",
-  "message": "Following is turned off on this site."}`; lists are empty, counts 0 and flags false; the feed has no
-  followed activity, and `followers` activity is shown to nobody but the owner. The rows are kept.
+- **The switch**: `config.followers.enabled` (Quelora → Comments → Settings → General, on by default). Off,
+  `GET /config` sends `followers.enabled: false` and the widget hides following; the follow routes answer 403
+  `{"status": "error", "message": "Following is turned off on this site."}`; lists are empty, counts 0 and flags false;
+  the feed has no followed activity, and `followers` activity is shown to nobody but the owner. The rows are kept.
   `followers.suggestions` is always false: there is no suggestion engine.
 
 ## Bookmarks and profile searches
@@ -621,9 +624,9 @@ pending requests of `GET /profile/get`. Every profile shape the widget shows car
 The rate limits, the captcha's `remoteip` and the providers' address fields use the connection's address
 (`REMOTE_ADDR`). Behind a reverse proxy that address is the proxy's: a site names the visitor's address with the
 `quelora_comments_client_ip` filter (an example is in `docs/faq.md`; anything but a valid IP counts as no
-address). Quelora → Status shows, under "Rate limits", where the address comes from, and warns when the request
-carries a forwarding header (`X-Forwarded-For`, `Forwarded`, `CF-Connecting-IP` and the like) while no filter is set
-(finding S-10; `ClientIp::forwardingHeaders()`).
+address). Quelora → Comments → Status shows, under "Rate limits", where the address comes from, and warns when the
+request carries a forwarding header (`X-Forwarded-For`, `Forwarded`, `CF-Connecting-IP` and the like) while no filter is
+set (finding S-10; `ClientIp::forwardingHeaders()`).
 
 ## Data on uninstall
 
@@ -726,8 +729,8 @@ trackbacks and other plugins' types are not, and the native comments are only re
   queues its continuation. A failed batch keeps what it committed and is retried with backoff; the caches of the posts
   and profiles a batch changed are bumped.
 
-Start it from **Quelora → Status** ("Import WordPress comments", administrators only, nonce-checked), from
-**Quelora → Jobs** (`comments-import`, run now), or with WP-CLI:
+Start it from **Quelora → Comments → Status** ("Import WordPress comments", administrators only, nonce-checked), from
+**Quelora → Comments → Jobs** (`comments-import`, run now), or with WP-CLI:
 
 ```sh
 wp quelora-comments import run [--batch=<n>]   # import now, in this process
@@ -839,7 +842,7 @@ nothing more, runs no more queries and its `/config` body and `configVersion` st
    `403 {"message": "…"}` on the GIF routes and on a comment that holds one.
 8. **Privacy** (`personalData()`, `PersonalDataHandler`): an exporter of its own (`quelora-comments-ext-<id>`) and an
    erasure step before the profile is anonymized, also when the account is deleted.
-9. **Admin screen** (`adminScreen()`, `AdminScreen`): a tab and submenu entry after the plugin's; its script registers
+9. **Admin screen** (`adminScreen()`, `AdminScreen`): a tab after the plugin's; its script registers
    `window.QueloraCommentsAdminScreens[slug] = { mount( element, context ) }` (`admin-app/src/app/ExtensionScreen.jsx`).
 
 A callback that throws is logged (class and place, no message) and skipped; the member's request goes on.

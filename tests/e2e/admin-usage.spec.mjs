@@ -238,7 +238,7 @@ test.describe( 'usage and capacity', GLOBAL_STATE, () => {
 			await expect( trigger ).toBeAttached();
 			await expect(
 				page.locator( `#health-check-accordion-block-${ id }` )
-			).toContainText( 'See Quelora → Usage' );
+			).toContainText( 'See Quelora → Comments → Usage' );
 		}
 		await expect(
 			page.locator(
